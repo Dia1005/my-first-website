@@ -1,0 +1,55 @@
+---
+/**
+ * Decorative image that dissolves into particles and reassembles (src/scripts/particle-image.ts).
+ * Falls back to the plain image without JS or with prefers-reduced-motion.
+ */
+interface Props {
+  src: string;
+  /** Optional portrait crop for phones and portrait tablets */
+  srcMobile?: string;
+  width: number;
+  height: number;
+  /** Side the particles drift toward */
+  dir?: 'left' | 'right' | 'up' | 'down';
+  /** How much of the image dissolves in each cycle, 0–1 */
+  amount?: number;
+  /** Focal point like object-position, 0–1 */
+  fx?: number;
+  fy?: number;
+  eager?: boolean;
+  class?: string;
+}
+const { src, srcMobile, width, height, dir = 'left', amount = 0.55, fx = 0.5, fy = 0.5, eager = false, class: cls = '' } = Astro.props;
+const portrait = '(max-width: 767px), (max-width: 1180px) and (orientation: portrait)';
+---
+
+<div class={`pimg ${cls}`} data-particle-image data-dir={dir} data-amount={amount} data-fx={fx} data-fy={fy} aria-hidden="true">
+  <picture>
+    {srcMobile && <source media={portrait} srcset={srcMobile} />}
+    <img
+      src={src}
+      alt=""
+      width={width}
+      height={height}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      decoding="async"
+      style={`object-position: ${fx * 100}% ${fy * 100}%`}
+    />
+  </picture>
+  <canvas></canvas>
+</div>
+
+<style>
+  .pimg { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: pan-y; }
+  img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img { object-fit: cover; transition: opacity 600ms var(--ease-out); }
+  canvas { opacity: 0; transition: opacity 600ms var(--ease-out); }
+  .pimg:global(.is-live) img { opacity: 0; }
+  .pimg:global(.is-live) canvas { opacity: 1; }
+</style>
+
+<script>
+  import { mountParticleImage } from '../../scripts/particle-image';
+  document.querySelectorAll<HTMLElement>('[data-particle-image]').forEach((el) => mountParticleImage(el));
+</script>

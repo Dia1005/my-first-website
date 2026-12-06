@@ -6,6 +6,7 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import ServiceGlyph from '../components/ui/ServiceGlyph.astro';
 import Button from '../components/ui/Button.astro';
 import FinalCTA from '../components/sections/FinalCTA.astro';
+import VisualBand from '../components/sections/VisualBand.astro';
 import { SERVICES, SITE_TYPES, COOPERATION_FLOW } from '../data/services';
 import { FAQ } from '../data/faq';
 ---
@@ -22,6 +23,8 @@ import { FAQ } from '../data/faq';
       {SERVICES.map((s) => <a class="mono" href={`#${s.slug}`}><span class="muted">{s.index}</span> {s.title}</a>)}
     </nav>
   </PageHero>
+
+  <VisualBand src="/images/visuals/mist.webp" width={1200} height={1607} caption="surface / detail" dir="up" amount={0.55} fx={0.5} fy={0.3} />
 
   <!-- Detailed services -->
   <section class="container" aria-label="Основные услуги">

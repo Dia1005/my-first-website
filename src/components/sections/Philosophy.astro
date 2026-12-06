@@ -1,11 +1,11 @@
 ---
-import FaceScan from '../effects/FaceScan.astro';
+import ParticleImage from '../effects/ParticleImage.astro';
 import { HOME } from '../../data/content';
 ---
 
 <section class="philo" aria-labelledby="philo-title">
   <div class="philo__visual" data-reveal="clip">
-    <FaceScan framing="eye" />
+    <ParticleImage src="/images/visuals/eye.webp" width={1800} height={1018} dir="left" amount={0.6} fx={0.75} />
     <span class="philo__mark mono" aria-hidden="true">detail / 3.1×</span>
   </div>
   <div class="philo__text container">

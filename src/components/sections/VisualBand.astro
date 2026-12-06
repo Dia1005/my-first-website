@@ -1,0 +1,30 @@
+---
+/** Full-bleed animated visual between sections, with a technical caption. */
+import ParticleImage from '../effects/ParticleImage.astro';
+interface Props {
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  dir?: 'left' | 'right' | 'up' | 'down';
+  amount?: number;
+  fx?: number;
+  fy?: number;
+}
+const { caption, ...img } = Astro.props;
+---
+
+<div class="band" data-reveal="clip">
+  <ParticleImage {...img} />
+  <span class="band__cap mono muted" aria-hidden="true">{caption}</span>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    height: clamp(22rem, 52vw, 46rem);
+    background: var(--c-black);
+    border-block: 1px solid var(--c-border);
+  }
+  .band__cap { position: absolute; left: var(--gutter); bottom: 1rem; }
+</style>
