@@ -141,6 +141,8 @@ export function mountFaceScan(canvas: HTMLCanvasElement, opts: Options) {
   const buf = document.createElement('canvas');
   const bctx = buf.getContext('2d', { willReadFrequently: true })!;
   let W = 0, H = 0, BW = 0, BH = 0, dpr = 1;
+  // Narrow screens: pull the camera back so the whole head fits the column.
+  let zoom = frame.zoom, cyOff = frame.cy;
   let img: ImageData, depth: Float32Array;
 
   const resize = () => {
@@ -157,8 +159,11 @@ export function mountFaceScan(canvas: HTMLCanvasElement, opts: Options) {
     buf.width = BW; buf.height = BH;
     img = bctx.createImageData(BW, BH);
     depth = new Float32Array(BW * BH);
+    const narrow = opts.framing === 'portrait' && (W < 640 || W / H < 0.9);
+    zoom = narrow ? frame.zoom * 0.72 : frame.zoom;
+    cyOff = narrow ? frame.cy * 0.3 : frame.cy;
     // Sample density follows the rendered scale so the splats never leave holes.
-    const scale = Math.min(BW / 1.9, BH / 3.05) * frame.zoom;
+    const scale = Math.min(BW / 1.9, BH / 3.05) * zoom;
     const step = clamp(0.8 / scale, 0.0035, 0.02);
     if (Math.abs(step - sampledFor) / step > 0.15) {
       samples = sampleFace(step);
@@ -189,9 +194,9 @@ export function mountFaceScan(canvas: HTMLCanvasElement, opts: Options) {
 
   const draw = (time: number) => {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const scale = Math.min(BW / 1.9, BH / 3.05) * frame.zoom;
+    const scale = Math.min(BW / 1.9, BH / 3.05) * zoom;
     const ox = BW / 2 - frame.cx * scale;
-    const oy = BH / 2 + frame.cy * scale;
+    const oy = BH / 2 + cyOff * scale;
     const persp = 4.2;
 
     const data = img.data;

@@ -3,6 +3,8 @@ export interface Service {
   index: string;
   title: string;
   titleRu: string;
+  /** CTA label on /services, grammatically agreed */
+  cta: string;
   short: string;
   description: string;
   solves: string[];
@@ -17,6 +19,7 @@ export const SERVICES: Service[] = [
     index: '01',
     title: 'Website Design',
     titleRu: 'Дизайн сайта',
+    cta: 'Обсудить дизайн сайта',
     short: 'Создание визуальной концепции, структуры и пользовательского интерфейса.',
     description:
       'Проектирую сайт как цельную визуальную систему: от логики страниц до типографики, сетки и состояний каждого элемента.',
@@ -38,6 +41,7 @@ export const SERVICES: Service[] = [
     index: '02',
     title: 'Website Development',
     titleRu: 'Разработка',
+    cta: 'Обсудить разработку',
     short: 'Разработка сайта с нуля с учётом дизайна, функциональности и адаптивности.',
     description:
       'Перевожу дизайн в работающий код без потери деталей. Сайт адаптируется под любые экраны и быстро загружается.',
@@ -59,6 +63,7 @@ export const SERVICES: Service[] = [
     index: '03',
     title: 'Redesign',
     titleRu: 'Редизайн',
+    cta: 'Обсудить редизайн',
     short: 'Обновление существующего сайта, визуального языка и пользовательского опыта.',
     description:
       'Пересобираю устаревший сайт: сохраняю то, что работает, и меняю то, что мешает впечатлению и пользователю.',
@@ -80,6 +85,7 @@ export const SERVICES: Service[] = [
     index: '04',
     title: 'Launch & Optimization',
     titleRu: 'Запуск и оптимизация',
+    cta: 'Обсудить запуск сайта',
     short: 'Подготовка сайта к запуску, проверка, оптимизация и техническая настройка.',
     description:
       'Довожу проект до публикации: проверяю, оптимизирую и настраиваю, чтобы запуск прошёл спокойно.',

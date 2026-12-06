@@ -175,6 +175,7 @@ const { enabled } = Astro.props;
     border-radius: var(--r-s);
     background: var(--c-charcoal);
   }
+  .status[hidden] { display: none; }
   .status[data-kind='success'] { border-color: var(--c-text); }
   .status[data-kind='error'] { border-style: dashed; border-color: var(--c-gray); }
 </style>

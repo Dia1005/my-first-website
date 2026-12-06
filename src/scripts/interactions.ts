@@ -7,18 +7,25 @@ const fine = window.matchMedia('(pointer: fine)').matches;
 /* Reveal on scroll (§10.3) ------------------------------------------------ */
 const revealables = document.querySelectorAll<HTMLElement>('[data-reveal]');
 if ('IntersectionObserver' in window && !reduce) {
+  // A clip-path of inset(0 0 100% 0) leaves no visible area to intersect, so clip reveals
+  // are observed through their parent box instead.
+  const targets = new Map<Element, HTMLElement[]>();
+  revealables.forEach((el) => {
+    const key = el.dataset.reveal === 'clip' && el.parentElement ? el.parentElement : el;
+    targets.set(key, [...(targets.get(key) ?? []), el]);
+  });
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (e.isIntersecting) {
-          e.target.classList.add('is-in');
+          targets.get(e.target)?.forEach((el) => el.classList.add('is-in'));
           io.unobserve(e.target);
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+    { threshold: 0, rootMargin: '0px 0px -8% 0px' },
   );
-  revealables.forEach((el) => io.observe(el));
+  targets.forEach((_, key) => io.observe(key));
 } else {
   revealables.forEach((el) => el.classList.add('is-in'));
 }
