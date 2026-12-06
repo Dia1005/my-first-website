@@ -4,6 +4,8 @@ import Button from '../ui/Button.astro';
 import { HOME } from '../../data/content';
 import { TELEGRAM_URL } from '../../data/site';
 import { i18n } from '../../i18n';
+import { UI } from '../../data/ui';
+import { longestWord } from '../../lib/fit';
 interface Props { heading?: string[]; sub?: string }
 const { l } = i18n(Astro.url);
 const { heading = HOME[l].final.heading, sub = HOME[l].final.sub } = Astro.props;
@@ -11,8 +13,8 @@ const { heading = HOME[l].final.heading, sub = HOME[l].final.sub } = Astro.props
 
 <section class="final" aria-labelledby="final-title" data-figure="0.85">
   <div class="container final__inner">
-    <p class="mono gray"><span class="idx">→</span> Contact</p>
-    <h2 id="final-title" class="display final__title" data-reveal="lines">
+    <p class="mono gray"><span class="idx">→</span> {UI[l].finalLabel}</p>
+    <h2 id="final-title" class="display final__title" data-reveal="lines" style={`--fit:${longestWord(heading)}`}>
       {heading.map((l) => <span class="line"><span>{l}</span></span>)}
     </h2>
     <div class="final__foot">
@@ -31,7 +33,7 @@ const { heading = HOME[l].final.heading, sub = HOME[l].final.sub } = Astro.props
     overflow: hidden;
   }
   .final__inner { position: relative; display: grid; gap: var(--space-l); padding-block: var(--space-section); }
-  .final__title { font-size: clamp(2.5rem, 0.4rem + 8vw, 8.5rem); }
+  .final__title { --fs-display-own: clamp(2.5rem, 0.4rem + 8vw, 8.5rem); font-size: var(--fs-display-own); }
   .final__title .line:nth-child(2) > span { color: var(--c-gray); padding-left: 1.2em; }
   .final__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m); }
   .final__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }

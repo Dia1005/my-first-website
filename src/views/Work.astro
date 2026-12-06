@@ -21,13 +21,13 @@ const count = String(PUBLISHED_PROJECTS.length).padStart(2, '0');
   description={t.description}>
   <PageHero
     index="01"
-    label="Work"
+    label={t.label}
     heading={t.heading}
     sub={t.sub} />
 
   <section class="container section work" aria-labelledby="projects-title">
-    <SectionHeading index={count} label="Selected projects">
-      <h2 id="projects-title" class="visually-hidden">Selected projects</h2>
+    <SectionHeading index={count} label={t.projects}>
+      <h2 id="projects-title" class="visually-hidden">{t.projects}</h2>
     </SectionHeading>
     <div class="work__body">
       {PUBLISHED_PROJECTS.length > 0 ? <ProjectGrid projects={PUBLISHED_PROJECTS} /> : <EmptyPortfolio headingLevel="h3" />}

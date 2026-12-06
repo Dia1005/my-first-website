@@ -5,13 +5,16 @@
  * content underneath is already rendered and interactive once it lifts.
  */
 import { SITE } from '../../data/site';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
+const { l } = i18n(Astro.url);
 ---
 
 <div class="preloader" aria-hidden="true" data-preloader>
   <div class="preloader__inner">
     <p class="preloader__logo">{SITE.name}</p>
     <div class="preloader__meta mono">
-      <span>initialising</span>
+      <span>{UI[l].preloader}</span>
       <span data-preloader-count>000</span>
     </div>
     <span class="preloader__bar"><span data-preloader-bar></span></span>

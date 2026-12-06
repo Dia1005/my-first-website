@@ -3,16 +3,19 @@
 import Button from '../ui/Button.astro';
 import { HOME } from '../../data/content';
 import { i18n } from '../../i18n';
+import { UI } from '../../data/ui';
 interface Props { headingLevel?: 'h2' | 'h3' }
 const { headingLevel: H = 'h3' } = Astro.props;
-const { work } = HOME[i18n(Astro.url).l];
+const { l } = i18n(Astro.url);
+const { work } = HOME[l];
+const e = UI[l].empty;
 ---
 
 <div class="empty crop" data-reveal>
   <div class="empty__scan" aria-hidden="true"></div>
   <div class="empty__meta mono muted" aria-hidden="true">
-    <span>status: in preparation</span>
-    <span>records: 000</span>
+    <span>{e.status}</span>
+    <span>{e.records}: 000</span>
   </div>
   <div class="empty__body">
     <H class="empty__title h2">{work.emptyHeading}</H>
@@ -22,7 +25,7 @@ const { work } = HOME[i18n(Astro.url).l];
   <div class="empty__grid" aria-hidden="true">
     {Array.from({ length: 3 }, (_, i) => (
       <div class="empty__slot">
-        <span class="mono muted">slot_0{i + 1}</span>
+        <span class="mono muted">{e.slot}_0{i + 1}</span>
       </div>
     ))}
   </div>

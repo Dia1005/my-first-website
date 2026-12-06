@@ -1,0 +1,56 @@
+---
+/** Not found (PROJECT.md §6.6). Rendered by pages/404.astro and pages/en/404.astro. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Coordinates from '../components/ui/Coordinates.astro';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+const { l } = i18n(Astro.url);
+const t = UI[l].notFound;
+---
+
+<BaseLayout title={t.title} description={t.description} noindex>
+  {l === 'ru' && (
+    <script is:inline>
+      // One server-side 404 for the whole site: a missing English address gets the English page
+      if (/^\/en(\/|$)/.test(location.pathname)) location.replace('/en/404/');
+    </script>
+  )}
+  <section class="nf container" aria-labelledby="nf-title" data-figure="0.9">
+    <div class="nf__frame crop" aria-hidden="true">
+      <span class="nf__tag mono muted">{t.tag}</span>
+      <span class="nf__box nf__box--a"></span>
+      <span class="nf__box nf__box--b"></span>
+      <span class="nf__line"></span>
+    </div>
+    <p class="nf__code" aria-hidden="true">404</p>
+    <h1 id="nf-title" class="h1 nf__title">{t.heading}</h1>
+    <p class="lead">{t.sub}</p>
+    <div class="nf__foot">
+      <Button href="/">{t.home}</Button>
+      <Coordinates />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
+  .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; pointer-events: none; }
+  .nf__tag { position: absolute; top: 0.75rem; left: 1rem; }
+  .nf__box { position: absolute; border: 1px solid var(--c-muted); }
+  .nf__box--a { width: 42px; height: 28px; top: 24%; right: 18%; }
+  .nf__box--b { width: 60px; height: 40px; bottom: 22%; right: 34%; }
+  .nf__line { display: none; }
+  .nf__code {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(8rem, 4rem + 22vw, 24rem);
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+    color: var(--c-charcoal);
+    -webkit-text-stroke: 1px var(--c-border);
+  }
+  .nf__title { max-width: 14ch; }
+  .nf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: var(--space-s); }
+</style>

@@ -1,14 +1,14 @@
 import type { ProjectType } from '../types/contact';
 import type { Localized } from '../i18n';
 
-export const PROJECT_TYPES: { value: ProjectType; label: string }[] = [
-  { value: 'landing', label: 'Landing Page' },
-  { value: 'business', label: 'Business Website' },
-  { value: 'corporate', label: 'Corporate Website' },
-  { value: 'portfolio', label: 'Portfolio' },
-  { value: 'ecommerce', label: 'E-commerce' },
-  { value: 'redesign', label: 'Redesign' },
-  { value: 'other', label: 'Other' },
+export const PROJECT_TYPES: { value: ProjectType; label: Localized<string> }[] = [
+  { value: 'landing', label: { ru: 'Лендинг', en: 'Landing Page' } },
+  { value: 'business', label: { ru: 'Сайт для бизнеса', en: 'Business Website' } },
+  { value: 'corporate', label: { ru: 'Корпоративный сайт', en: 'Corporate Website' } },
+  { value: 'portfolio', label: { ru: 'Портфолио', en: 'Portfolio' } },
+  { value: 'ecommerce', label: { ru: 'Интернет-магазин', en: 'E-commerce' } },
+  { value: 'redesign', label: { ru: 'Редизайн', en: 'Redesign' } },
+  { value: 'other', label: { ru: 'Другое', en: 'Other' } },
 ];
 
 /** Shared by the client-side checks and the server schema. */

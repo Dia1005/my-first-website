@@ -17,11 +17,11 @@ const PROCESS = P[l];
   description={t.description}>
   <PageHero
     index="05"
-    label="Process"
-    heading={['From idea', 'to launch.']}
+    label={t.label}
+    heading={t.heading}
     sub={t.sub} />
 
-  <VisualBand caption="structure → form" />
+  <VisualBand caption={t.band} />
 
   <section class="container timeline-sec" aria-label={t.stages}>
     <ol class="timeline" role="list" data-timeline>
@@ -32,8 +32,7 @@ const PROCESS = P[l];
           <div class="stage__head">
             <span class="mono muted">{s.index}</span>
             <h2 class="stage__title">{s.title}</h2>
-            {s.sub && <p class="mono gray">{s.sub}</p>}
-          </div>
+                      </div>
           <ul class="stage__items" role="list">
             {s.items.map((it) => <li>{it}</li>)}
           </ul>

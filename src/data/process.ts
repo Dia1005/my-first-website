@@ -3,8 +3,6 @@ import type { Localized } from '../i18n';
 export interface ProcessStage {
   index: string;
   title: string;
-  /** Small line under the English title (the Russian name on the Russian site) */
-  sub?: string;
   /** Short line used on the home page */
   summary: string;
   items: string[];
@@ -13,15 +11,13 @@ export interface ProcessStage {
 const processRu: ProcessStage[] = [
   {
     index: '01',
-    title: 'Discovery',
-    sub: 'Знакомство',
+    title: 'Знакомство',
     summary: 'Знакомство с проектом и определение задачи.',
     items: ['Обсуждение задачи', 'Определение целей', 'Анализ потребностей', 'Сбор исходных материалов'],
   },
   {
     index: '02',
-    title: 'Research & Structure',
-    sub: 'Структура',
+    title: 'Структура',
     summary: 'Разработка логики и структуры сайта.',
     items: [
       'Анализ проекта',
@@ -32,8 +28,7 @@ const processRu: ProcessStage[] = [
   },
   {
     index: '03',
-    title: 'Design',
-    sub: 'Дизайн',
+    title: 'Дизайн',
     summary: 'Создание визуальной концепции и интерфейса.',
     items: [
       'Создание визуальной концепции',
@@ -44,15 +39,13 @@ const processRu: ProcessStage[] = [
   },
   {
     index: '04',
-    title: 'Development',
-    sub: 'Разработка',
+    title: 'Разработка',
     summary: 'Программная реализация.',
     items: ['Реализация дизайна', 'Разработка функциональности', 'Интеграции', 'Адаптивная вёрстка'],
   },
   {
     index: '05',
-    title: 'Testing',
-    sub: 'Тестирование',
+    title: 'Тестирование',
     summary: 'Проверка всего, что можно проверить.',
     items: [
       'Проверка страниц',
@@ -64,8 +57,7 @@ const processRu: ProcessStage[] = [
   },
   {
     index: '06',
-    title: 'Launch',
-    sub: 'Запуск',
+    title: 'Запуск',
     summary: 'Проверка и запуск.',
     items: [
       'Подготовка к публикации',
@@ -78,11 +70,11 @@ const processRu: ProcessStage[] = [
 
 /** Five-step preview for the home page (PROJECT.md §6.1, block 8) */
 const previewRu = [
-  { index: '01', title: 'Discovery', text: 'Знакомство с проектом и определение задачи.' },
-  { index: '02', title: 'Structure', text: 'Разработка логики и структуры сайта.' },
-  { index: '03', title: 'Design', text: 'Создание визуальной концепции и интерфейса.' },
-  { index: '04', title: 'Development', text: 'Программная реализация.' },
-  { index: '05', title: 'Launch', text: 'Проверка и запуск.' },
+  { index: '01', title: 'Знакомство', text: 'Знакомство с проектом и определение задачи.' },
+  { index: '02', title: 'Структура', text: 'Разработка логики и структуры сайта.' },
+  { index: '03', title: 'Дизайн', text: 'Создание визуальной концепции и интерфейса.' },
+  { index: '04', title: 'Разработка', text: 'Программная реализация.' },
+  { index: '05', title: 'Запуск', text: 'Проверка и запуск.' },
 ];
 
 const processEn: ProcessStage[] = [

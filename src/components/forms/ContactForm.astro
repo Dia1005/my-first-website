@@ -44,7 +44,7 @@ const t = UI[l].form;
       <div class="select">
         <select id="f-type" name="projectType">
           <option value="">{t.typeNone}</option>
-          {PROJECT_TYPES.map((t) => <option value={t.value}>{t.label}</option>)}
+          {PROJECT_TYPES.map((t) => <option value={t.value}>{t.label[l]}</option>)}
         </select>
       </div>
     </div>

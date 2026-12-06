@@ -1,6 +1,7 @@
 ---
 /** Shared opening block for inner pages: index label, line-reveal H1, subtitle. */
 import Coordinates from '../ui/Coordinates.astro';
+import { longestWord } from '../../lib/fit';
 interface Props {
   index: string;
   label: string;
@@ -15,7 +16,7 @@ const { index, label, heading, sub } = Astro.props;
     <span><span class="idx">{index}</span> {label}</span>
     <Coordinates />
   </div>
-  <h1 id="page-title" class="ph__title display" data-reveal="lines">
+  <h1 id="page-title" class="ph__title display" data-reveal="lines" style={`--fit:${longestWord(heading)}`}>
     {heading.map((l) => <span class="line"><span>{l}</span></span>)}
   </h1>
   <div class="ph__foot">
@@ -31,7 +32,7 @@ const { index, label, heading, sub } = Astro.props;
     justify-content: space-between;
     gap: 1rem;
   }
-  .ph__title { margin-top: var(--space-l); font-size: clamp(2.5rem, 0.9rem + 6.6vw, 8rem); }
+  .ph__title { margin-top: var(--space-l); --fs-display-own: clamp(2.5rem, 0.9rem + 6.6vw, 8rem); font-size: var(--fs-display-own); }
   .ph__title .line:last-child > span { color: var(--c-gray); }
   .ph__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m); margin-top: var(--space-l); }
   @media (max-width: 560px) { .ph__meta :global(.coords) { display: none; } }

@@ -4,8 +4,6 @@ export interface Service {
   slug: string;
   index: string;
   title: string;
-  /** Small line under the English title (the Russian name on the Russian site) */
-  sub?: string;
   /** CTA label on /services, grammatically agreed */
   cta: string;
   short: string;
@@ -20,8 +18,7 @@ const servicesRu: Service[] = [
   {
     slug: 'design',
     index: '01',
-    title: 'Website Design',
-    sub: 'Дизайн сайта',
+    title: 'Дизайн сайта',
     cta: 'Обсудить дизайн сайта',
     short: 'Создание визуальной концепции, структуры и пользовательского интерфейса.',
     description:
@@ -34,7 +31,7 @@ const servicesRu: Service[] = [
     includes: [
       'Структура и прототипы страниц',
       'Визуальная концепция',
-      'Дизайн интерфейса для desktop и mobile',
+      'Дизайн интерфейса для компьютеров и телефонов',
       'Состояния компонентов и анимации',
     ],
     glyph: 'frame',
@@ -42,8 +39,7 @@ const servicesRu: Service[] = [
   {
     slug: 'development',
     index: '02',
-    title: 'Website Development',
-    sub: 'Разработка',
+    title: 'Разработка',
     cta: 'Обсудить разработку',
     short: 'Разработка сайта с нуля с учётом дизайна, функциональности и адаптивности.',
     description:
@@ -64,8 +60,7 @@ const servicesRu: Service[] = [
   {
     slug: 'redesign',
     index: '03',
-    title: 'Redesign',
-    sub: 'Редизайн',
+    title: 'Редизайн',
     cta: 'Обсудить редизайн',
     short: 'Обновление существующего сайта, визуального языка и пользовательского опыта.',
     description:
@@ -86,8 +81,7 @@ const servicesRu: Service[] = [
   {
     slug: 'launch',
     index: '04',
-    title: 'Launch & Optimization',
-    sub: 'Запуск и оптимизация',
+    title: 'Запуск и оптимизация',
     cta: 'Обсудить запуск сайта',
     short: 'Подготовка сайта к запуску, проверка, оптимизация и техническая настройка.',
     description:
@@ -108,14 +102,14 @@ const servicesRu: Service[] = [
 ];
 
 const siteTypesRu = [
-  { title: 'Landing Pages', note: 'Одна страница — одно предложение' },
-  { title: 'Business Websites', note: 'Сайт для компании или бизнеса' },
-  { title: 'Corporate Websites', note: 'Многостраничная структура' },
-  { title: 'Portfolio Websites', note: 'Презентация работ' },
-  { title: 'Personal Websites', note: 'Личный бренд и эксперт' },
-  { title: 'E-commerce Websites', note: 'Каталог и продажи — после оценки задачи' },
-  { title: 'Presentation Websites', note: 'Продукт, событие, запуск' },
-  { title: 'Custom Websites', note: 'Нестандартные задачи' },
+  { title: 'Лендинги', note: 'Одна страница — одно предложение' },
+  { title: 'Сайты для бизнеса', note: 'Сайт для компании или бизнеса' },
+  { title: 'Корпоративные сайты', note: 'Многостраничная структура' },
+  { title: 'Сайты-портфолио', note: 'Презентация работ' },
+  { title: 'Личные сайты', note: 'Личный бренд и эксперт' },
+  { title: 'Интернет-магазины', note: 'Каталог и продажи — после оценки задачи' },
+  { title: 'Сайты-презентации', note: 'Продукт, событие, запуск' },
+  { title: 'Нестандартные сайты', note: 'Нестандартные задачи' },
 ];
 
 const flowRu = ['Идея', 'Структура', 'Дизайн', 'Разработка', 'Тестирование', 'Запуск'];

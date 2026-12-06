@@ -26,7 +26,7 @@ export function isTelegramDeliveryConfigured(): boolean {
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function formatRequest(data: ContactInput, lang: Locale = 'ru'): string {
-  const type = PROJECT_TYPES.find((t) => t.value === data.projectType)?.label;
+  const type = PROJECT_TYPES.find((t) => t.value === data.projectType)?.label.ru;
   const lines = [
     '<b>Новая заявка — PEKELNA.WEB</b>',
     '',

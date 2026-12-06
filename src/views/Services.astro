@@ -22,15 +22,15 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
   description={t.description}>
   <PageHero
     index="02"
-    label="Services"
-    heading={['Digital solutions,', 'built from zero.']}
+    label={t.label}
+    heading={t.heading}
     sub={t.sub}>
     <nav class="svc-index" aria-label={t.indexNav}>
       {SERVICES.map((s) => <a class="mono" href={`#${s.slug}`}><span class="muted">{s.index}</span> {s.title}</a>)}
     </nav>
   </PageHero>
 
-  <VisualBand caption="surface / detail" />
+  <VisualBand caption={t.band} />
 
   <!-- Detailed services -->
   <section class="container" aria-label={t.main}>
@@ -44,8 +44,7 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
         </div>
         <div class="svc__body">
           <h2 id={`${s.slug}-title`} class="h2 svc__title" data-reveal>{s.title}</h2>
-          {s.sub && <p class="mono gray">{s.sub}</p>}
-          <p class="svc__desc" data-reveal>{s.description}</p>
+                    <p class="svc__desc" data-reveal>{s.description}</p>
           <div class="svc__lists">
             <div data-reveal>
               <h3 class="mono gray">{t.solves}</h3>
@@ -64,8 +63,8 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
 
   <!-- Types of websites -->
   <section class="container section" aria-labelledby="types-title">
-    <SectionHeading index="05" label="Types of websites">
-      <h2 id="types-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>What we can build</span></span></h2>
+    <SectionHeading index="05" label={t.typesLabel}>
+      <h2 id="types-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>{t.typesHeading}</span></span></h2>
     </SectionHeading>
     <ul class="types" role="list">
       {SITE_TYPES.map((t, i) => (
@@ -81,7 +80,7 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
 
   <!-- Cooperation format -->
   <section class="container section flow-sec" aria-labelledby="flow-title">
-    <SectionHeading index="06" label="Cooperation format">
+    <SectionHeading index="06" label={t.flowLabel}>
       <h2 id="flow-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>{t.flow}</span></span></h2>
     </SectionHeading>
     <ol class="flow" role="list">
@@ -94,7 +93,7 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
 
   <!-- FAQ -->
   <section class="container section" aria-labelledby="faq-title">
-    <SectionHeading index="07" label="FAQ">
+    <SectionHeading index="07" label={t.faqLabel}>
       <h2 id="faq-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>{t.faq}</span></span></h2>
     </SectionHeading>
     <div class="faq">
@@ -142,6 +141,7 @@ const [SERVICES, SITE_TYPES, COOPERATION_FLOW, FAQ] = [S[l], T[l], F[l], Q[l]];
     margin-top: var(--space-xl);
   }
   @media (min-width: 1024px) { .types { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .types { grid-template-columns: 1fr; } }
   .types li {
     display: grid;
     align-content: space-between;

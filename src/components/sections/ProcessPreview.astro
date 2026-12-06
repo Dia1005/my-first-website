@@ -3,6 +3,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 import { PROCESS_PREVIEW } from '../../data/process';
 import { HOME } from '../../data/content';
+import { longestWord } from '../../lib/fit';
 import { i18n } from '../../i18n';
 const { l } = i18n(Astro.url);
 ---
@@ -17,7 +18,7 @@ const { l } = i18n(Astro.url);
       <li class="pp__step" data-reveal style={`--delay:${i * 90}ms`}>
         <span class="pp__node" aria-hidden="true"></span>
         <span class="mono muted">{s.index}</span>
-        <h3 class="pp__name">{s.title}</h3>
+        <h3 class="pp__name" style={`--fit:${longestWord([s.title])}`}>{s.title}</h3>
         <p class="pp__text">{s.text}</p>
       </li>
     ))}
@@ -38,6 +39,7 @@ const { l } = i18n(Astro.url);
   .pp__step {
     position: relative;
     display: grid;
+    align-content: start; /* shorter steps keep their title on the same line as the others */
     gap: 0.5rem;
     padding: 0 0 2rem 2rem;
     border-left: 1px solid var(--c-border);
@@ -49,7 +51,8 @@ const { l } = i18n(Astro.url);
     background: var(--c-black);
     border: 1px solid var(--c-text);
   }
-  .pp__name { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.035em; }
+  .pp__step { container-type: inline-size; }
+  .pp__name { font-size: min(var(--fs-h3), calc(100cqi / (var(--fit, 1) * 0.62))); font-weight: 600; letter-spacing: -0.035em; }
   .pp__text { color: var(--c-gray); max-width: 30ch; }
 
   @media (min-width: 900px) {

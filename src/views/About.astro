@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import FinalCTA from '../components/sections/FinalCTA.astro';
+import { longestWord } from '../lib/fit';
 import { ABOUT as ABOUT_ALL } from '../data/content';
 import { UI } from '../data/ui';
 import { i18n } from '../i18n';
@@ -15,7 +16,7 @@ const t = UI[l].pages.about;
 <BaseLayout
   title={t.title}
   description={t.description}>
-  <PageHero index="03" label="About" heading={ABOUT.hero.heading} sub={ABOUT.hero.sub} />
+  <PageHero index="03" label={t.label} heading={ABOUT.hero.heading} sub={ABOUT.hero.sub} />
 
   <!-- Introduction + personal visual -->
   <section class="intro container" aria-labelledby="intro-title">
@@ -23,14 +24,14 @@ const t = UI[l].pages.about;
       <figcaption class="mono muted">{ABOUT.visualNote}</figcaption>
     </figure>
     <div class="intro__text">
-      <h2 id="intro-title" class="mono gray"><span class="idx">01</span> Introduction</h2>
+      <h2 id="intro-title" class="mono gray"><span class="idx">01</span> {t.intro}</h2>
       {ABOUT.intro.map((p, i) => <p class={i === 0 ? 'intro__first' : ''} data-reveal>{p}</p>)}
     </div>
   </section>
 
   <!-- Design philosophy -->
   <section class="container section" aria-labelledby="principles-title">
-    <SectionHeading index="02" label="Design philosophy">
+    <SectionHeading index="02" label={t.philosophy}>
       <h2 id="principles-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>{t.principles}</span></span></h2>
     </SectionHeading>
     <ol class="principles" role="list">
@@ -46,13 +47,13 @@ const t = UI[l].pages.about;
 
   <!-- What matters -->
   <section class="container section matters-sec" aria-labelledby="matters-title">
-    <SectionHeading index="03" label="What matters">
+    <SectionHeading index="03" label={t.matters}>
       <h2 id="matters-title" class="visually-hidden">{t.matters}</h2>
     </SectionHeading>
     <ul class="matters" role="list">
       {ABOUT.matters.map((m, i) => (
         <li class="crop" data-reveal style={`--delay:${i * 80}ms`}>
-          <span class="matters__word">{m.title}</span>
+          <span class="matters__word" style={`--fit:${longestWord([m.title])}`}>{m.title}</span>
           <span class="matters__text">{m.text}</span>
         </li>
       ))}
@@ -110,7 +111,12 @@ const t = UI[l].pages.about;
     transition: background var(--dur);
   }
   .matters li:hover { background: var(--c-graphite); }
-  .matters__word { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.05em; text-transform: uppercase; }
+  /* Each word fits its card whole: capped by the card width (container units) and its length */
+  .matters li { container-type: inline-size; }
+  .matters__word { font-family: var(--font-display); font-weight: 800; font-size: min(clamp(1.5rem, 1rem + 2.2vw, 3rem), calc(100cqi / (var(--fit, 1) * 0.68))); letter-spacing: -0.05em; text-transform: uppercase; }
   .matters__text { color: var(--c-gray); font-size: 0.9375rem; }
-  @media (max-width: 480px) { .matters li { aspect-ratio: auto; min-height: 10rem; } }
+  @media (max-width: 480px) {
+    .matters { grid-template-columns: 1fr; }
+    .matters li { aspect-ratio: auto; min-height: 8rem; }
+  }
 </style>

@@ -3,10 +3,13 @@
  * Dot + ring cursor (PROJECT.md §10.5). Fine pointers only, never hides the native cursor,
  * pointer-events: none, so it never blocks clicks or text selection.
  */
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
+const { l } = i18n(Astro.url);
 ---
 
 <div class="cursor" aria-hidden="true" data-cursor-root>
-  <span class="cursor__ring"><span class="cursor__label mono">view</span></span>
+  <span class="cursor__ring"><span class="cursor__label mono">{UI[l].cursor}</span></span>
   <span class="cursor__dot"></span>
 </div>
 

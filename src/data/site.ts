@@ -1,7 +1,7 @@
 import type { Localized } from '../i18n';
 /**
  * Central brand + contact configuration (PROJECT.md §3, §6.7, §26).
- * Never hardcode a Telegram username: it comes from NEXT_PUBLIC_TELEGRAM_URL.
+ * Telegram: the real link below, or NEXT_PUBLIC_TELEGRAM_URL if set (PROJECT.md §6.7).
  */
 
 function validTelegramUrl(raw: string | undefined): string | null {
@@ -16,7 +16,9 @@ function validTelegramUrl(raw: string | undefined): string | null {
   }
 }
 
-const rawTelegram = import.meta.env.NEXT_PUBLIC_TELEGRAM_URL;
+/** The designer's Telegram (given by the owner). NEXT_PUBLIC_TELEGRAM_URL overrides it. */
+const DEFAULT_TELEGRAM = 'https://t.me/modiva_web';
+const rawTelegram = import.meta.env.NEXT_PUBLIC_TELEGRAM_URL || DEFAULT_TELEGRAM;
 export const TELEGRAM_URL = validTelegramUrl(rawTelegram);
 
 if (import.meta.env.DEV && !TELEGRAM_URL) {
@@ -36,7 +38,7 @@ export const SITE = {
 export const SITE_TEXT: Localized<{ role: string; roleLabel: string; tagline: string; description: string }> = {
   ru: {
     role: 'Независимый веб-дизайнер',
-    roleLabel: 'Independent web designer',
+    roleLabel: 'Независимый веб-дизайнер',
     tagline: 'Не просто сайты. Цифровые пространства с характером.',
     description:
       'PEKELNA.WEB — независимый веб-дизайнер. Создаю сайты с нуля: от идеи и дизайна до разработки и запуска.',

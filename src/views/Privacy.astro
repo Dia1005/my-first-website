@@ -13,9 +13,9 @@ const doc = PRIVACY[l];
 ---
 
 <BaseLayout title={t.title} description={t.description}>
-  <PageHero index="—" label="Privacy" heading={t.heading} />
+  <PageHero index="—" label={t.label} heading={t.heading} />
 
-  <article class="legal container">
+  <article class="legal container" data-figure="0.1">
     <p class="mono muted">{t.updated}: <time datetime={updated}>{new Date(updated).toLocaleDateString(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
 
     {doc.sections.map((sec) => (

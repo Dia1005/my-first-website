@@ -5,6 +5,7 @@ import Coordinates from '../ui/Coordinates.astro';
 import { HOME } from '../../data/content';
 import { UI } from '../../data/ui';
 import { i18n } from '../../i18n';
+import { longestWord } from '../../lib/fit';
 
 const { l } = i18n(Astro.url);
 const { hero } = HOME[l];
@@ -18,7 +19,7 @@ const { hero } = HOME[l];
       <span>{hero.label}</span>
     </p>
 
-    <h1 id="hero-title" class="hero__title display" data-reveal="lines">
+    <h1 id="hero-title" class="hero__title display" data-reveal="lines" style={`--fit:${longestWord(hero.heading)}`}>
       {hero.heading.map((l) => <span class="line"><span>{l}</span></span>)}
     </h1>
 
@@ -32,7 +33,7 @@ const { hero } = HOME[l];
   </div>
 
   <div class="hero__bar container mono muted" aria-hidden="true">
-    <span class="hero__scroll"><span class="hero__scroll-line"></span>scroll</span>
+    <span class="hero__scroll"><span class="hero__scroll-line"></span>{UI[l].hero.scroll}</span>
     <span class="hero__caption">{UI[l].hero.caption}</span>
     <Coordinates />
   </div>

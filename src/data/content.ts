@@ -3,33 +3,33 @@ import type { Localized } from '../i18n';
 
 const homeRu = {
   hero: {
-    label: 'Independent web designer',
-    heading: ['Digital', 'experience', 'with character.'],
+    label: 'Независимый веб-дизайнер',
+    heading: ['Цифровые', 'пространства', 'с характером'],
     sub: 'Создаю современные сайты с нуля — от идеи и дизайна до полноценного запуска.',
     primary: 'Смотреть работы',
     secondary: 'Обсудить проект',
   },
   manifesto: {
-    label: 'Manifesto',
-    heading: 'Хороший сайт — это больше, чем просто интерфейс.',
+    label: 'Манифест',
+    heading: 'Хороший сайт — это больше, чем просто интерфейс',
     text: 'Это первое впечатление о бренде, способ коммуникации с аудиторией и пространство, в котором каждая деталь имеет значение.',
   },
   work: {
-    label: 'Selected work',
-    heading: 'Selected work',
-    emptyHeading: 'Портфолио в подготовке.',
+    label: 'Избранное',
+    heading: 'Избранные работы',
+    emptyHeading: 'Портфолио в подготовке',
     emptyText:
       'Здесь появятся реальные проекты — без выдуманных кейсов и чужих логотипов. Ваш может стать одним из первых.',
     emptyCta: 'Обсудить проект',
   },
-  services: { label: 'Services', heading: 'What I do' },
+  services: { label: 'Услуги', heading: 'Что я делаю' },
   philosophy: {
-    label: 'Philosophy',
+    label: 'Философия',
     quote: 'Я верю, что цифровой продукт должен не просто выполнять свою функцию. Он должен иметь собственный характер.',
   },
-  process: { label: 'Process', heading: 'From idea to launch', cta: 'Подробнее о процессе' },
+  process: { label: 'Процесс', heading: 'От идеи до запуска', cta: 'Подробнее о процессе' },
   final: {
-    heading: ["Let's create", 'something', 'different.'],
+    heading: ['Давайте', 'создадим', 'что-то другое'],
     sub: 'Есть идея для нового проекта? Давайте обсудим её.',
     telegram: 'Написать в Telegram',
     form: 'Оставить заявку',
@@ -41,20 +41,20 @@ export const HOME: Localized<typeof homeRu> = {
   en: {
     hero: {
       label: 'Independent web designer',
-      heading: ['Digital', 'experience', 'with character.'],
+      heading: ['Digital', 'experience', 'with character'],
       sub: 'I create modern websites from zero — from the idea and design to a complete launch.',
       primary: 'View work',
       secondary: 'Discuss a project',
     },
     manifesto: {
       label: 'Manifesto',
-      heading: 'A good website is more than just an interface.',
+      heading: 'A good website is more than just an interface',
       text: "It is a brand's first impression, a way to speak with its audience and a space where every detail matters.",
     },
     work: {
       label: 'Selected work',
       heading: 'Selected work',
-      emptyHeading: 'Portfolio in preparation.',
+      emptyHeading: 'Portfolio in preparation',
       emptyText:
         'Real projects will appear here — no invented case studies, no borrowed logos. Yours could be one of the first.',
       emptyCta: 'Discuss a project',
@@ -66,7 +66,7 @@ export const HOME: Localized<typeof homeRu> = {
     },
     process: { label: 'Process', heading: 'From idea to launch', cta: 'More about the process' },
     final: {
-      heading: ["Let's create", 'something', 'different.'],
+      heading: ["Let's create", 'something', 'different'],
       sub: "Have an idea for a new project? Let's talk it through.",
       telegram: 'Message on Telegram',
       form: 'Send a request',
@@ -76,7 +76,7 @@ export const HOME: Localized<typeof homeRu> = {
 
 const aboutRu = {
   hero: {
-    heading: ['The person', 'behind', 'the pixels.'],
+    heading: ['Человек', 'за пикселями'],
     sub: 'Независимый веб-дизайнер. Создаю цифровые продукты с нуля.',
   },
   intro: [
@@ -93,10 +93,10 @@ const aboutRu = {
     { title: 'Техническое качество', text: 'Чистый код, скорость и адаптивность.' },
   ],
   matters: [
-    { title: 'Design', text: 'Форма, которая запоминается.' },
-    { title: 'Function', text: 'Каждый элемент на своём месте.' },
-    { title: 'Experience', text: 'Ощущение от взаимодействия.' },
-    { title: 'Details', text: 'Из них складывается целое.' },
+    { title: 'Дизайн', text: 'Форма, которая запоминается.' },
+    { title: 'Функция', text: 'Каждый элемент на своём месте.' },
+    { title: 'Впечатление', text: 'Ощущение от взаимодействия.' },
+    { title: 'Детали', text: 'Из них складывается целое.' },
   ],
   visualNote: 'Место для авторской фотографии. Пока здесь — абстрактный визуал.',
   cta: { heading: 'Есть идея? Давайте создадим её вместе.', button: 'Связаться' },
@@ -106,7 +106,7 @@ export const ABOUT: Localized<typeof aboutRu> = {
   ru: aboutRu,
   en: {
     hero: {
-      heading: ['The person', 'behind', 'the pixels.'],
+      heading: ['The person', 'behind', 'the pixels'],
       sub: 'Independent web designer. I build digital products from zero.',
     },
     intro: [
@@ -134,7 +134,7 @@ export const ABOUT: Localized<typeof aboutRu> = {
 };
 
 const contactRu = {
-  heading: ['Have a project', 'in mind?'],
+  heading: ['Есть идея', 'для проекта?'],
   sub: 'Расскажите, что хотите создать. Обсудим идею и возможные решения.',
   intro:
     'Опишите задачу в свободной форме — этого достаточно, чтобы начать разговор. Я отвечу и задам уточняющие вопросы.',

@@ -25,8 +25,7 @@ const { l, href } = i18n(Astro.url);
           </div>
           <div class="svc__body">
             <h3 class="svc__title">{s.title}</h3>
-            {s.sub && <p class="svc__ru mono muted">{s.sub}</p>}
-            <p class="svc__text">{s.short}</p>
+                        <p class="svc__text">{s.short}</p>
           </div>
           <span class="svc__more mono">{UI[l].services.more} <ArrowRight size={14} stroke-width={1.5} aria-hidden="true" /></span>
         </a>
