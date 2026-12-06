@@ -1,0 +1,48 @@
+---
+import FaceScan from '../effects/FaceScan.astro';
+import { HOME } from '../../data/content';
+---
+
+<section class="philo" aria-labelledby="philo-title">
+  <div class="philo__visual" data-reveal="clip">
+    <FaceScan framing="eye" />
+    <span class="philo__mark mono" aria-hidden="true">detail / 3.1×</span>
+  </div>
+  <div class="philo__text container">
+    <p class="mono gray"><span class="idx">04</span> {HOME.philosophy.label}</p>
+    <h2 id="philo-title" class="visually-hidden">Философия</h2>
+    <blockquote class="philo__quote" data-reveal>
+      <p>{HOME.philosophy.quote}</p>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .philo {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--c-charcoal);
+    border-block: 1px solid var(--c-border);
+    overflow: hidden;
+  }
+  .philo__visual { position: relative; height: clamp(18rem, 55vw, 34rem); background: var(--c-black); }
+  .philo__mark { position: absolute; left: var(--gutter); bottom: 1rem; color: var(--c-muted); }
+  .philo__text { display: grid; align-content: center; gap: var(--space-l); padding-block: var(--space-xl); }
+  .philo__quote p {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+    max-width: 22ch;
+  }
+  .philo__quote p::before { content: '«'; color: var(--c-muted); }
+  .philo__quote p::after { content: '»'; color: var(--c-muted); }
+
+  @media (min-width: 1024px) {
+    .philo { grid-template-columns: 1fr 1fr; min-height: 44rem; }
+    .philo__visual { height: auto; border-right: 1px solid var(--c-border); }
+    .philo__text { padding-inline: clamp(2rem, 4vw, 5rem); max-width: none; margin: 0; }
+  }
+</style>

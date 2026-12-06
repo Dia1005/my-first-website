@@ -1,0 +1,21 @@
+---
+/** Asymmetric two-column grid alternating large and small previews (PROJECT.md §6.2). */
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../../types/project';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+---
+
+<div class="pgrid">
+  {projects.map((p, i) => <ProjectCard project={p} index={i} size={i % 4 === 1 || i % 4 === 2 ? 's' : 'l'} />)}
+</div>
+
+<style>
+  .pgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) var(--col-gap); }
+  @media (min-width: 768px) {
+    .pgrid { grid-template-columns: 1.35fr 1fr; align-items: start; }
+    .pgrid > :global(:nth-child(4n + 2)) { margin-top: 30%; }
+    .pgrid > :global(:nth-child(4n + 3)) { grid-column: 2; }
+    .pgrid > :global(:nth-child(4n + 4)) { grid-column: 1; grid-row: span 1; }
+  }
+</style>

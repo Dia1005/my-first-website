@@ -1,0 +1,17 @@
+---
+/**
+ * Live technical readout. Pointer position on fine pointers, scroll progress on touch.
+ * Updated by src/scripts/interactions.ts; static zeros without JS.
+ */
+interface Props { class?: string }
+const { class: className = '' } = Astro.props;
+---
+
+<p class={`coords mono ${className}`} aria-hidden="true">
+  <span>x:&nbsp;<span data-coord="x">0000</span></span>
+  <span>y:&nbsp;<span data-coord="y">0000</span></span>
+</p>
+
+<style>
+  .coords { display: inline-flex; gap: 1.25rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+</style>

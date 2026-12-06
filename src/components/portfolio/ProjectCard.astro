@@ -1,0 +1,40 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { Project } from '../../types/project';
+interface Props { project: Project; index: number; size?: 'l' | 's' }
+const { project, index, size = 'l' } = Astro.props;
+---
+
+<article class={`card card--${size}`} data-reveal>
+  <a href={`/work/${project.slug}/`} data-cursor="view" data-track="project_open">
+    <div class="card__media">
+      <img src={project.thumbnail} alt={`Превью проекта ${project.title}`} loading="lazy" decoding="async" />
+      <span class="card__idx mono">{String(index + 1).padStart(2, '0')}</span>
+    </div>
+    <div class="card__meta">
+      <p class="mono gray">{project.category}{project.year ? ` · ${project.year}` : ''}</p>
+      <h3 class="card__title h3">{project.title} <ArrowUpRight size={22} stroke-width={1.25} aria-hidden="true" /></h3>
+      <p class="card__desc">{project.description}</p>
+      <ul class="card__tags mono muted" role="list">{project.services.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card a { display: grid; gap: 1.25rem; }
+  .card__media { position: relative; overflow: hidden; border-radius: var(--r-m); background: var(--c-graphite); aspect-ratio: 4 / 3; }
+  .card--s .card__media { aspect-ratio: 4 / 5; }
+  .card__media img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: grayscale(1) contrast(1.05) brightness(0.85);
+    transition: transform 1200ms var(--ease-out), filter var(--dur) var(--ease-out);
+  }
+  .card a:hover img { transform: scale(1.04); filter: grayscale(0.6) contrast(1.15) brightness(1); }
+  .card__idx { position: absolute; top: 1rem; left: 1rem; color: var(--c-text); mix-blend-mode: difference; }
+  .card__meta { display: grid; gap: 0.5rem; }
+  .card__title { display: flex; align-items: center; gap: 0.5rem; }
+  .card__title :global(svg) { transition: transform var(--dur) var(--ease-out); }
+  .card a:hover .card__title :global(svg) { transform: translate(3px, -3px); }
+  .card__desc { color: var(--c-gray); max-width: 46ch; }
+  .card__tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding: 0; }
+</style>

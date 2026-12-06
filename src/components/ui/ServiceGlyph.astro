@@ -1,0 +1,45 @@
+---
+/** Minimal line glyphs for service cards (no colour, no icon library mismatch). */
+interface Props { glyph: 'frame' | 'code' | 'cycle' | 'launch' }
+const { glyph } = Astro.props;
+---
+
+<svg class={`glyph glyph--${glyph}`} viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+  {glyph === 'frame' && (
+    <g>
+      <path d="M6 16V6h10M48 6h10v10M58 48v10H48M16 58H6V48" />
+      <rect class="g-move" x="18" y="18" width="28" height="28" stroke-dasharray="3 3" />
+      <circle cx="32" cy="32" r="2" fill="currentColor" />
+    </g>
+  )}
+  {glyph === 'code' && (
+    <g>
+      <path d="M22 18 8 32l14 14M42 18l14 14-14 14" />
+      <path class="g-blink" d="M30 44h8" />
+    </g>
+  )}
+  {glyph === 'cycle' && (
+    <g class="g-spin">
+      <path d="M52 32a20 20 0 0 1-34.6 13.6M12 32a20 20 0 0 1 34.6-13.6" />
+      <path d="M46.6 10v8.4H38M17.4 54v-8.4H26" />
+    </g>
+  )}
+  {glyph === 'launch' && (
+    <g>
+      <circle cx="32" cy="32" r="22" stroke-dasharray="2 4" class="g-spin" />
+      <circle cx="32" cy="32" r="10" />
+      <path d="M32 2v14M32 48v14M2 32h14M48 32h14" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .glyph { width: 3.5rem; height: 3.5rem; color: var(--c-gray); transition: color var(--dur) var(--ease-out); overflow: visible; }
+  .g-spin { transform-origin: 32px 32px; transition: transform 1200ms var(--ease-out); }
+  .g-move { transition: transform 800ms var(--ease-out); transform-origin: 32px 32px; }
+  .g-blink { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  :global(.has-glyph:hover) .glyph { color: var(--c-text); }
+  :global(.has-glyph:hover) .g-spin { transform: rotate(180deg); }
+  :global(.has-glyph:hover) .g-move { transform: scale(0.75) rotate(45deg); }
+</style>

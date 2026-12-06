@@ -1,26 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Coordinates from '../components/ui/Coordinates.astro';
 ---
 
-<BaseLayout title="Lost" bareFooter>
-  <section class="lost wrap">
-    <h1 aria-label="404">
-      <span>4</span><span class="zero" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /><circle class="eye" cx="36" cy="44" r="7" /><circle class="eye" cx="64" cy="44" r="7" /><ellipse cx="50" cy="70" rx="10" ry="8" /></svg>
-      </span><span>4</span>
-    </h1>
-    <p>This page wandered off. It happens to the best of us.</p>
-    <a class="pill" href="/">Take me home ✺</a>
+<BaseLayout title="Страница не найдена" description="Такой страницы нет. Вернитесь на главную PEKELNA.WEB." noindex>
+  <section class="nf container" aria-labelledby="nf-title">
+    <div class="nf__frame crop" aria-hidden="true">
+      <span class="nf__tag mono muted">err / 404 · signal lost</span>
+      <span class="nf__box nf__box--a"></span>
+      <span class="nf__box nf__box--b"></span>
+      <span class="nf__line"></span>
+    </div>
+    <p class="nf__code" aria-hidden="true">404</p>
+    <h1 id="nf-title" class="h1 nf__title">This page doesn't exist.</h1>
+    <p class="lead">Страница не найдена или была перемещена.</p>
+    <div class="nf__foot">
+      <Button href="/">Вернуться на главную</Button>
+      <Coordinates />
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .lost { min-height: 90svh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 1.5rem; padding-top: 6rem; }
-  h1 { display: flex; align-items: center; font-size: var(--step-giant); line-height: 0.8; }
-  h1 span:not(.zero) { display: inline-block; animation: wobble 3s ease-in-out infinite; }
-  h1 span:last-child { animation-delay: -1.5s; }
-  .zero { display: inline-block; width: 0.75em; animation: spin 6s linear infinite; }
-  .zero svg { fill: var(--accent); stroke: var(--fg); stroke-width: 5; }
-  .zero .eye, .zero ellipse { fill: var(--fg); stroke: none; }
-  p { font-size: var(--step-2); max-width: 20ch; line-height: 1.1; }
+  .nf { position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
+  .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; border: 1px dashed rgba(240, 240, 238, 0.08); pointer-events: none; }
+  .nf__tag { position: absolute; top: 0.75rem; left: 1rem; }
+  .nf__box { position: absolute; border: 1px solid var(--c-muted); }
+  .nf__box--a { width: 42px; height: 28px; top: 24%; right: 18%; }
+  .nf__box--b { width: 60px; height: 40px; bottom: 22%; right: 34%; }
+  .nf__line { position: absolute; top: 24%; right: 18%; width: 16%; height: 1px; border-top: 1px dashed var(--c-border); transform-origin: right; transform: rotate(-24deg); }
+  .nf__code {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(8rem, 4rem + 22vw, 24rem);
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+    color: var(--c-charcoal);
+    -webkit-text-stroke: 1px var(--c-border);
+  }
+  .nf__title { max-width: 14ch; }
+  .nf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: var(--space-s); }
 </style>

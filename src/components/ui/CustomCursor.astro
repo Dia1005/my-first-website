@@ -1,0 +1,40 @@
+---
+/**
+ * Dot + ring cursor (PROJECT.md §10.5). Fine pointers only, never hides the native cursor,
+ * pointer-events: none, so it never blocks clicks or text selection.
+ */
+---
+
+<div class="cursor" aria-hidden="true" data-cursor-root>
+  <span class="cursor__ring"><span class="cursor__label mono">view</span></span>
+  <span class="cursor__dot"></span>
+</div>
+
+<style>
+  .cursor { display: none; }
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .cursor {
+      display: block;
+      position: fixed;
+      inset: 0 auto auto 0;
+      z-index: var(--z-cursor);
+      pointer-events: none;
+      mix-blend-mode: difference;
+      opacity: 0;
+      transition: opacity var(--dur-fast);
+    }
+  }
+  .cursor:global(.is-active) { opacity: 1; }
+  .cursor__dot, .cursor__ring { position: absolute; top: 0; left: 0; border-radius: 50%; will-change: transform; }
+  .cursor__dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: var(--c-white); }
+  .cursor__ring {
+    width: 36px; height: 36px; margin: -18px 0 0 -18px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    display: grid; place-items: center;
+    transition: width var(--dur) var(--ease-out), height var(--dur) var(--ease-out), margin var(--dur) var(--ease-out), background var(--dur);
+  }
+  .cursor__label { font-size: 0.625rem; color: var(--c-black); opacity: 0; transition: opacity var(--dur-fast); }
+  .cursor:global(.is-hover) .cursor__ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .cursor:global(.is-view) .cursor__ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--c-white); }
+  .cursor:global(.is-view) .cursor__label { opacity: 1; }
+</style>

@@ -1,0 +1,69 @@
+---
+/**
+ * First-visit preloader (PROJECT.md §6.1 block 1). Shown only when the inline head script
+ * sets .show-preloader (first page view of the session, no reduced motion). Max ~1.2 s,
+ * content underneath is already rendered and interactive once it lifts.
+ */
+import { SITE } from '../../data/site';
+---
+
+<div class="preloader" aria-hidden="true" data-preloader>
+  <div class="preloader__inner">
+    <p class="preloader__logo">{SITE.name}</p>
+    <div class="preloader__meta mono">
+      <span>initialising</span>
+      <span data-preloader-count>000</span>
+    </div>
+    <span class="preloader__bar"><span data-preloader-bar></span></span>
+  </div>
+</div>
+
+<style>
+  .preloader { display: none; }
+  :global(.show-preloader) .preloader {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-preloader);
+    background: var(--c-black);
+    transition: clip-path 900ms var(--ease-in-out);
+    clip-path: inset(0 0 0 0);
+  }
+  :global(.show-preloader) .preloader.is-done { clip-path: inset(0 0 100% 0); }
+  .preloader__inner { width: min(22rem, 80vw); display: grid; gap: 0.75rem; }
+  .preloader__logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    letter-spacing: -0.05em;
+    animation: logo-in 700ms var(--ease-out) both;
+  }
+  .preloader__meta { display: flex; justify-content: space-between; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  .preloader__bar { display: block; height: 1px; background: var(--c-border); }
+  .preloader__bar span { display: block; height: 100%; width: 0; background: var(--c-text); }
+  @keyframes logo-in { from { opacity: 0; transform: translateY(0.5em); filter: blur(6px); } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-preloader]');
+  if (root && document.documentElement.classList.contains('show-preloader')) {
+    const count = root.querySelector<HTMLElement>('[data-preloader-count]')!;
+    const bar = root.querySelector<HTMLElement>('[data-preloader-bar]')!;
+    const duration = 900;
+    const start = performance.now();
+    const step = (t: number) => {
+      const p = Math.min(1, (t - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      count.textContent = String(Math.round(eased * 100)).padStart(3, '0');
+      bar.style.width = `${eased * 100}%`;
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        root.classList.add('is-done');
+        try { sessionStorage.setItem('pw-preloaded', '1'); } catch {}
+        setTimeout(() => document.documentElement.classList.remove('show-preloader'), 950);
+      }
+    };
+    requestAnimationFrame(step);
+  }
+</script>

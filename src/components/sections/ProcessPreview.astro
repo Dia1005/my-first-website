@@ -1,0 +1,59 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { PROCESS_PREVIEW } from '../../data/process';
+import { HOME } from '../../data/content';
+---
+
+<section class="pp section container" aria-labelledby="pp-title">
+  <SectionHeading index="05" label={HOME.process.label}>
+    <h2 id="pp-title" class="h1 pp__title" data-reveal="lines"><span class="line"><span>{HOME.process.heading}</span></span></h2>
+  </SectionHeading>
+
+  <ol class="pp__steps" role="list">
+    {PROCESS_PREVIEW.map((s, i) => (
+      <li class="pp__step" data-reveal style={`--delay:${i * 90}ms`}>
+        <span class="pp__node" aria-hidden="true"></span>
+        <span class="mono muted">{s.index}</span>
+        <h3 class="pp__name">{s.title}</h3>
+        <p class="pp__text">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+
+  <Button href="/process/" variant="text">{HOME.process.cta}</Button>
+</section>
+
+<style>
+  .pp__title { margin-top: var(--space-l); }
+  .pp__steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-block: var(--space-xl) var(--space-l);
+  }
+  .pp__step {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    padding: 0 0 2rem 2rem;
+    border-left: 1px solid var(--c-border);
+  }
+  .pp__node {
+    position: absolute;
+    left: -4px; top: 0.35rem;
+    width: 7px; height: 7px;
+    background: var(--c-black);
+    border: 1px solid var(--c-text);
+  }
+  .pp__name { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.035em; }
+  .pp__text { color: var(--c-gray); max-width: 30ch; }
+
+  @media (min-width: 900px) {
+    .pp__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .pp__step { padding: 2rem 1.5rem 0 0; border-left: 0; border-top: 1px solid var(--c-border); }
+    .pp__node { left: 0; top: -4px; }
+    .pp__step:hover .pp__node { background: var(--c-text); }
+  }
+</style>

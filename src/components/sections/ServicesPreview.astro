@@ -1,0 +1,77 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceGlyph from '../ui/ServiceGlyph.astro';
+import { ArrowRight } from '@lucide/astro';
+import { SERVICES } from '../../data/services';
+import { HOME } from '../../data/content';
+---
+
+<section class="services section container" aria-labelledby="services-title">
+  <SectionHeading index="03" label={HOME.services.label}>
+    <h2 id="services-title" class="h1 services__title" data-reveal="lines"><span class="line"><span>{HOME.services.heading}</span></span></h2>
+  </SectionHeading>
+
+  <ol class="services__list" role="list">
+    {SERVICES.map((s, i) => (
+      <li data-reveal style={`--delay:${i * 80}ms`}>
+        <a class="svc has-glyph" href={`/services/#${s.slug}`} data-track="service_open">
+          <div class="svc__top">
+            <span class="mono muted">{s.index}</span>
+            <ServiceGlyph glyph={s.glyph} />
+          </div>
+          <div class="svc__body">
+            <h3 class="svc__title">{s.title}</h3>
+            <p class="svc__ru mono muted">{s.titleRu}</p>
+            <p class="svc__text">{s.short}</p>
+          </div>
+          <span class="svc__more mono">Подробнее <ArrowRight size={14} stroke-width={1.5} aria-hidden="true" /></span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .services__title { margin-top: var(--space-l); }
+  .services__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--c-border);
+    border-left: 1px solid var(--c-border);
+  }
+  @media (min-width: 640px) { .services__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .services__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .services__list li { border-right: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border); }
+
+  .svc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    height: 100%;
+    min-height: 22rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+    transition: background var(--dur) var(--ease-out);
+  }
+  .svc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--c-charcoal);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 600ms var(--ease-out);
+    z-index: -1;
+  }
+  .svc:hover::before, .svc:focus-visible::before { transform: scaleY(1); }
+  .svc__top { display: flex; justify-content: space-between; align-items: start; }
+  .svc__body { display: grid; gap: 0.5rem; margin-top: auto; }
+  .svc__title { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .svc__text { color: var(--c-gray); margin-top: 0.5rem; }
+  .svc__more { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--c-gray); transition: color var(--dur-fast); }
+  .svc__more :global(svg) { transition: transform var(--dur) var(--ease-out); }
+  .svc:hover .svc__more { color: var(--c-text); }
+  .svc:hover .svc__more :global(svg) { transform: translateX(4px); }
+  .services__list li { position: relative; isolation: isolate; }
+</style>

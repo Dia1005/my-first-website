@@ -1,0 +1,27 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectGrid from '../portfolio/ProjectGrid.astro';
+import EmptyPortfolio from '../portfolio/EmptyPortfolio.astro';
+import Button from '../ui/Button.astro';
+import { PUBLISHED_PROJECTS } from '../../data/projects';
+import { HOME } from '../../data/content';
+
+const featured = PUBLISHED_PROJECTS.slice(0, 4);
+---
+
+<section class="work section container" aria-labelledby="work-title">
+  <SectionHeading index="02" label={HOME.work.label}>
+    <div class="work__head">
+      <h2 id="work-title" class="h1" data-reveal="lines"><span class="line"><span>{HOME.work.heading}</span></span></h2>
+      {featured.length > 0 && <Button href="/work/" variant="text" track="work_open">Все работы</Button>}
+    </div>
+  </SectionHeading>
+  <div class="work__body">
+    {featured.length > 0 ? <ProjectGrid projects={featured} /> : <EmptyPortfolio />}
+  </div>
+</section>
+
+<style>
+  .work__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-top: var(--space-l); }
+  .work__body { margin-top: var(--space-xl); }
+</style>

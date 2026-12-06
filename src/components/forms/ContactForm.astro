@@ -1,0 +1,316 @@
+---
+/**
+ * Contact form (PROJECT.md §6.7). States: idle · validation error · loading · success · error.
+ * Success is shown only after the server confirms delivery. Without bot credentials the form
+ * runs in a clearly labelled demo mode and never pretends to send.
+ */
+import { ArrowRight } from '@lucide/astro';
+import { PROJECT_TYPES, LIMITS, MESSAGES } from '../../data/contact';
+interface Props { enabled: boolean }
+const { enabled } = Astro.props;
+---
+
+<form
+  class="form"
+  id="form"
+  novalidate
+  data-contact-form
+  data-enabled={String(enabled)}
+  data-messages={JSON.stringify(MESSAGES)}
+  data-limits={JSON.stringify(LIMITS)}
+  aria-describedby="form-note">
+  <div class="form__row">
+    <div class="field">
+      <label for="f-name">Имя <span aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength={LIMITS.name.max} aria-describedby="e-name" />
+      <p class="field__error" id="e-name" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="f-contact">Telegram или другой контакт <span aria-hidden="true">*</span></label>
+      <input id="f-contact" name="contact" type="text" autocomplete="off" required maxlength={LIMITS.contact.max}
+        placeholder="@username, телефон или e-mail" aria-describedby="e-contact" />
+      <p class="field__error" id="e-contact" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="form__row">
+    <div class="field">
+      <label for="f-type">Тип проекта <span class="muted">— необязательно</span></label>
+      <div class="select">
+        <select id="f-type" name="projectType">
+          <option value="">Не выбран</option>
+          {PROJECT_TYPES.map((t) => <option value={t.value}>{t.label}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="f-budget">Примерный бюджет <span class="muted">— необязательно</span></label>
+      <input id="f-budget" name="budget" type="text" maxlength={LIMITS.budget.max} placeholder="Например: обсудим индивидуально" aria-describedby="e-budget" />
+      <p class="field__error" id="e-budget" role="alert"></p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="f-message">Описание задачи <span aria-hidden="true">*</span></label>
+    <textarea id="f-message" name="message" rows="6" required maxlength={LIMITS.message.max}
+      placeholder="Что хотите создать? Есть ли сайт сейчас? Что важно в проекте?" aria-describedby="e-message"></textarea>
+    <p class="field__error" id="e-message" role="alert"></p>
+  </div>
+
+  <!-- Honeypot: hidden from people, bots fill it -->
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">Сайт</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field field--check">
+    <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent" />
+    <label for="f-consent">
+      Согласен(на) на обработку персональных данных в соответствии с <a href="/privacy/">политикой конфиденциальности</a>
+      <span aria-hidden="true">*</span>
+    </label>
+    <p class="field__error" id="e-consent" role="alert"></p>
+  </div>
+
+  <div class="form__foot">
+    <p id="form-note" class="form__note mono muted">
+      {enabled ? '* — обязательные поля' : 'Демо-режим: приём заявок ещё не подключён. Форма проверяет поля, но не отправляет данные.'}
+    </p>
+    <button class="submit" type="submit" data-submit>
+      <span data-submit-label>Отправить заявку</span>
+      <ArrowRight size={16} stroke-width={1.5} aria-hidden="true" />
+    </button>
+  </div>
+
+  <div class="status" role="status" aria-live="polite" data-status hidden>
+    <span class="status__icon mono" aria-hidden="true" data-status-icon></span>
+    <p data-status-text></p>
+  </div>
+</form>
+
+<style>
+  .form { display: grid; gap: var(--space-m); }
+  .form__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+  @media (min-width: 640px) { .form__row { grid-template-columns: 1fr 1fr; } }
+
+  .field { display: grid; gap: 0.5rem; }
+  .field label { font-size: 0.875rem; color: var(--c-gray); }
+  .field input[type='text'], .field textarea, .field select {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1rem;
+    font-size: 1rem; /* ≥16px: no iOS zoom */
+    background: var(--c-charcoal);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-s);
+    color: var(--c-text);
+    transition: border-color var(--dur-fast), background var(--dur-fast);
+  }
+  .field textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
+  .field ::placeholder { color: var(--c-muted); }
+  .field input:hover, .field textarea:hover, .field select:hover { border-color: #444; }
+  .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible {
+    outline: none;
+    border-color: var(--c-text);
+    background: var(--c-graphite);
+  }
+  .field [aria-invalid='true'] { border-color: var(--c-text); border-style: dashed; }
+  .field__error { min-height: 0; font-size: 0.8125rem; color: var(--c-text); }
+  .field__error:not(:empty)::before { content: '⚠ '; }
+
+  .select { position: relative; }
+  .select select { appearance: none; padding-right: 2.5rem; cursor: pointer; }
+  .select::after {
+    content: '';
+    position: absolute;
+    right: 1rem; top: 50%;
+    width: 7px; height: 7px;
+    border-right: 1px solid var(--c-gray);
+    border-bottom: 1px solid var(--c-gray);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .field--check { grid-template-columns: auto 1fr; align-items: start; column-gap: 0.75rem; }
+  .field--check input {
+    appearance: none;
+    width: 1.25rem; height: 1.25rem;
+    margin-top: 0.1rem;
+    border: 1px solid var(--c-gray);
+    border-radius: var(--r-s);
+    display: grid; place-items: center;
+    cursor: pointer;
+  }
+  .field--check input::after { content: ''; width: 0.6rem; height: 0.6rem; background: var(--c-text); transform: scale(0); transition: transform var(--dur-fast); }
+  .field--check input:checked::after { transform: scale(1); }
+  .field--check input:focus-visible { outline: 1px solid var(--c-white); outline-offset: 3px; }
+  .field--check label { line-height: 1.5; }
+  .field--check label a { color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; }
+  .field--check .field__error { grid-column: 2; }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .form__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .form__note { max-width: 34ch; }
+  .submit {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+    min-height: 3.5rem; padding: 0 1.5rem;
+    background: var(--c-text); color: var(--c-black);
+    border-radius: var(--r-s);
+    font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background var(--dur-fast), opacity var(--dur-fast);
+  }
+  .submit:hover { background: var(--c-white); }
+  .submit[aria-busy='true'] { opacity: 0.6; cursor: progress; }
+  .submit :global(svg) { transition: transform var(--dur) var(--ease-out); }
+  .submit:hover :global(svg) { transform: translateX(3px); }
+  @media (max-width: 639px) { .submit { width: 100%; } }
+
+  .status {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-s);
+    background: var(--c-charcoal);
+  }
+  .status[data-kind='success'] { border-color: var(--c-text); }
+  .status[data-kind='error'] { border-style: dashed; border-color: var(--c-gray); }
+</style>
+
+<script>
+  import { track } from '../../lib/analytics';
+
+  type Messages = {
+    required: string; consent: string; sending: string; success: string; demo: string;
+    errors: Record<string, string>;
+  };
+  type Limits = Record<'name' | 'contact' | 'message' | 'budget', { min?: number; max: number }>;
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const M = JSON.parse(form.dataset.messages!) as Messages;
+    const LIM = JSON.parse(form.dataset.limits!) as Limits;
+    const enabled = form.dataset.enabled === 'true';
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const statusText = form.querySelector<HTMLElement>('[data-status-text]')!;
+    const statusIcon = form.querySelector<HTMLElement>('[data-status-icon]')!;
+    let startedAt = 0;
+    let busy = false;
+
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null;
+    const setError = (name: string, msg: string) => {
+      const el = field(name);
+      const err = form.querySelector<HTMLElement>(`#e-${name}`);
+      if (el) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg;
+    };
+    const showStatus = (kind: 'success' | 'error' | 'info', text: string) => {
+      status.hidden = false;
+      status.dataset.kind = kind;
+      statusIcon.textContent = kind === 'success' ? '[ ok ]' : kind === 'error' ? '[ ! ]' : '[ i ]';
+      statusText.textContent = text;
+    };
+
+    const tooShort = (n: number) => {
+    const m10 = n % 10, m100 = n % 100;
+    const w = m10 === 1 && m100 !== 11 ? 'символ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'символа' : 'символов';
+    return `Минимум ${n} ${w}`;
+  };
+    const tooLong = (n: number) => `Максимум ${n} символов`;
+    const checkText = (name: 'name' | 'contact' | 'message', required = true) => {
+      const v = (field(name)?.value ?? '').trim();
+      const lim = LIM[name];
+      if (!v) return required ? M.required : '';
+      if (lim.min && v.length < lim.min) return tooShort(lim.min);
+      if (v.length > lim.max) return tooLong(lim.max);
+      return '';
+    };
+    const validate = () => {
+      const errors: Record<string, string> = {
+        name: checkText('name'),
+        contact: checkText('contact'),
+        message: checkText('message'),
+        budget: (field('budget')?.value ?? '').length > LIM.budget.max ? tooLong(LIM.budget.max) : '',
+        consent: (field('consent') as HTMLInputElement).checked ? '' : M.consent,
+      };
+      Object.entries(errors).forEach(([k, v]) => setError(k, v));
+      return errors;
+    };
+
+    form.addEventListener('focusin', () => {
+      if (!startedAt) { startedAt = Date.now(); track('contact_form_start'); }
+    });
+    // Clear a field's error as soon as it is corrected
+    form.addEventListener('input', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.getAttribute('aria-invalid') === 'true') setError(t.name, '');
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      const errors = validate();
+      const firstBad = Object.keys(errors).find((k) => errors[k]);
+      if (firstBad) {
+        showStatus('error', M.errors.validation);
+        field(firstBad)?.focus();
+        return;
+      }
+      if (!enabled) {
+        showStatus('info', M.demo);
+        return;
+      }
+
+      busy = true;
+      submit.setAttribute('aria-busy', 'true');
+      submitLabel.textContent = M.sending;
+      status.hidden = true;
+      track('contact_form_submit');
+
+      const fd = new FormData(form);
+      const payload = {
+        name: fd.get('name'),
+        contact: fd.get('contact'),
+        projectType: fd.get('projectType') || undefined,
+        budget: fd.get('budget') || undefined,
+        message: fd.get('message'),
+        consent: fd.get('consent') === 'on',
+        website: fd.get('website'),
+        startedAt: startedAt || Date.now(),
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = (await res.json().catch(() => ({ ok: false, error: 'bad_request' }))) as
+          { ok: true } | { ok: false; error: string; fields?: Record<string, string> };
+        if (data.ok) {
+          form.reset();
+          startedAt = 0;
+          showStatus('success', M.success);
+          track('contact_form_success');
+        } else {
+          if (data.error === 'validation' && data.fields) {
+            Object.entries(data.fields).forEach(([k, v]) => setError(k, v));
+          }
+          showStatus('error', M.errors[data.error] ?? M.errors.bad_request);
+          track('contact_form_error');
+        }
+      } catch {
+        showStatus('error', M.errors.network);
+        track('contact_form_error');
+      } finally {
+        busy = false;
+        submit.removeAttribute('aria-busy');
+        submitLabel.textContent = 'Отправить заявку';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,260 @@
+---
+import { Menu, X, Send } from '@lucide/astro';
+import Logo from '../ui/Logo.astro';
+import { MAIN_NAV, SECONDARY_NAV } from '../../data/navigation';
+import { TELEGRAM_URL } from '../../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+---
+
+<header class="header" data-header>
+  <div class="header__inner container">
+    <Logo />
+
+    <nav class="header__nav" aria-label="Основная навигация">
+      <ul role="list">
+        {MAIN_NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span class="mono idx-s" aria-hidden="true">{item.index}</span>
+              <span class="nav-label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__tools">
+      {TELEGRAM_URL && (
+        <a class="tg mono" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
+          <Send size={14} stroke-width={1.5} aria-hidden="true" />
+          <span>Telegram</span>
+          <span class="visually-hidden"> (откроется в новой вкладке)</span>
+        </a>
+      )}
+      <button
+        class="burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Открыть меню</span>
+        <Menu class="burger__open" size={22} stroke-width={1.5} aria-hidden="true" />
+        <X class="burger__close" size={22} stroke-width={1.5} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu (PROJECT.md §6.1 block 2): dims the page, Esc / backdrop closes it -->
+<div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" data-menu hidden>
+  <button class="menu__backdrop" type="button" tabindex="-1" aria-label="Закрыть меню" data-menu-close></button>
+  <div class="menu__panel">
+    <nav aria-label="Мобильная навигация">
+      <ul role="list" class="menu__list">
+        {[...SECONDARY_NAV.slice(0, 1), ...MAIN_NAV, ...SECONDARY_NAV.slice(1)].map((item, i) => (
+          <li style={`--i:${i}`}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span class="mono muted">{item.index}</span>
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="menu__foot">
+      {TELEGRAM_URL ? (
+        <a class="menu__tg mono" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
+          <Send size={14} stroke-width={1.5} aria-hidden="true" /> Написать в Telegram
+        </a>
+      ) : (
+        <a class="menu__tg mono" href="/contact/#form">Оставить заявку →</a>
+      )}
+      <p class="mono muted">PEKELNA.WEB — digital spaces with character</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-header);
+    transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  .header:global(.is-scrolled) {
+    background: rgba(8, 8, 8, 0.78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--c-border);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--header-h);
+    transition: height var(--dur) var(--ease-out);
+  }
+  .header:global(.is-scrolled) .header__inner { height: calc(var(--header-h) - 1rem); }
+
+  .header__nav ul { display: flex; gap: clamp(1rem, 0.5rem + 1.6vw, 2.5rem); }
+  .header__nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--c-gray);
+    transition: color var(--dur-fast);
+  }
+  .idx-s { font-size: 0.625rem; color: var(--c-muted); }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 0.55rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .header__nav a:hover, .header__nav a[aria-current='page'] { color: var(--c-text); }
+  .header__nav a:hover::after, .header__nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+
+  .header__tools { display: flex; align-items: center; gap: 0.5rem; }
+  .tg {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 2.5rem; padding: 0 0.875rem;
+    border: 1px solid var(--c-border); border-radius: var(--r-s);
+    color: var(--c-text);
+    transition: border-color var(--dur-fast), background var(--dur-fast);
+  }
+  .tg:hover { border-color: var(--c-gray); background: var(--c-graphite); }
+
+  .burger {
+    display: none;
+    width: 2.75rem; height: 2.75rem;
+    place-items: center;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-s);
+    color: var(--c-text);
+  }
+  .burger :global(.burger__close) { display: none; }
+  .burger[aria-expanded='true'] :global(.burger__open) { display: none; }
+  .burger[aria-expanded='true'] :global(.burger__close) { display: block; }
+
+  @media (max-width: 899px) {
+    .header__nav, .tg { display: none; }
+    .burger { display: grid; }
+  }
+
+  /* Mobile menu */
+  .menu { position: fixed; inset: 0; z-index: var(--z-menu); }
+  .menu[hidden] { display: none; }
+  .menu__backdrop {
+    position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease-out);
+    cursor: default;
+  }
+  .menu__panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(100%, 30rem);
+    padding: calc(var(--header-h) + 1.5rem) var(--gutter) max(var(--gutter), env(safe-area-inset-bottom));
+    background: var(--c-charcoal);
+    border-left: 1px solid var(--c-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 600ms var(--ease-out);
+  }
+  .menu:global(.is-open) .menu__backdrop { opacity: 1; }
+  .menu:global(.is-open) .menu__panel { transform: none; }
+  .menu__list li {
+    border-bottom: 1px solid var(--c-border);
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    transition-delay: calc(120ms + var(--i) * 45ms);
+  }
+  .menu:global(.is-open) .menu__list li { opacity: 1; transform: none; }
+  .menu__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.25rem);
+    letter-spacing: -0.04em;
+  }
+  .menu__list a[aria-current='page'] { color: var(--c-gray); }
+  .menu__foot { display: grid; gap: 1rem; }
+  .menu__tg {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3.25rem;
+    background: var(--c-text); color: var(--c-black);
+    border-radius: var(--r-s);
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  if (toggle && menu) {
+    let lastFocus: HTMLElement | null = null;
+    const focusables = () =>
+      [...menu.querySelectorAll<HTMLElement>('a[href], button:not([tabindex="-1"])')];
+
+    const open = () => {
+      lastFocus = document.activeElement as HTMLElement;
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      toggle.setAttribute('aria-expanded', 'true');
+      if (label) label.textContent = 'Закрыть меню';
+      document.body.classList.add('is-locked');
+      header?.classList.add('is-scrolled');
+      focusables()[0]?.focus({ preventScroll: true });
+    };
+    const close = (restoreFocus = true) => {
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (label) label.textContent = 'Открыть меню';
+      document.body.classList.remove('is-locked');
+      header?.classList.toggle('is-scrolled', window.scrollY > 24);
+      setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 600);
+      if (restoreFocus) (lastFocus ?? toggle).focus({ preventScroll: true });
+    };
+
+    toggle.addEventListener('click', () => (menu.classList.contains('is-open') ? close() : open()));
+    menu.querySelector('[data-menu-close]')?.addEventListener('click', () => close());
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => close(false)));
+    document.addEventListener('keydown', (e) => {
+      if (!menu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') {
+        // Keep focus inside the dialog, including the toggle button
+        const items = [toggle, ...focusables()];
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+      if (e.matches && menu.classList.contains('is-open')) close(false);
+    });
+  }
+</script>

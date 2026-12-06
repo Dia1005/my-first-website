@@ -1,0 +1,40 @@
+---
+/** Shared opening block for inner pages: index label, line-reveal H1, subtitle. */
+import Coordinates from '../ui/Coordinates.astro';
+interface Props {
+  index: string;
+  label: string;
+  heading: string[];
+  sub?: string;
+}
+const { index, label, heading, sub } = Astro.props;
+---
+
+<section class="ph container" aria-labelledby="page-title">
+  <div class="ph__meta mono gray">
+    <span><span class="idx">{index}</span> {label}</span>
+    <Coordinates />
+  </div>
+  <h1 id="page-title" class="ph__title display" data-reveal="lines">
+    {heading.map((l) => <span class="line"><span>{l}</span></span>)}
+  </h1>
+  <div class="ph__foot">
+    {sub && <p class="lead" data-reveal style="--delay:250ms">{sub}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ph { padding-top: calc(var(--header-h) + var(--space-xl)); padding-bottom: var(--space-xl); }
+  .ph__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .ph__title { margin-top: var(--space-l); font-size: clamp(2.5rem, 0.9rem + 6.6vw, 8rem); }
+  .ph__title .line:last-child > span { color: var(--c-gray); }
+  .ph__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m); margin-top: var(--space-l); }
+  @media (max-width: 560px) { .ph__meta :global(.coords) { display: none; } }
+</style>

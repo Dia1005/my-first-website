@@ -1,63 +1,43 @@
-# my-first-website
+# PEKELNA.WEB
 
-A bold, playful portfolio for an independent digital designer, built with [Astro](https://astro.build).
+Портфолио независимого веб-дизайнера. Тёмная редакционная эстетика, экспериментальный минимализм,
+русский язык. Главная спецификация — [`PROJECT.md`](./PROJECT.md).
 
-## Run it
+## Стек
+
+- [Astro 7](https://astro.build): статические страницы и один серверный endpoint (`src/pages/api/contact.ts`)
+- Адаптер Vercel, TypeScript (strict), `astro/zod` для валидации, `@lucide/astro` для иконок
+- Шрифты с кириллицей (Fontsource): Manrope, Inter, IBM Plex Mono
+
+## Запуск
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # static site in dist/
-npm run preview  # serve the build
+npm run lint     # astro check
+npm run build
 ```
 
-## Where things live
+## Переменные окружения
 
-| What | Where |
-| --- | --- |
-| Name, email, socials, disciplines | `src/site.ts` |
-| Colours, type scale, spacing, easing | `src/styles/tokens.css` |
-| Projects (one Markdown file each) | `src/content/projects/*.md` |
-| Project fields (schema) | `src/content.config.ts` |
-| Pages | `src/pages/` (`index`, `work/`, `work/[slug]`, `about`, `contact`, `404`) |
-| Reusable pieces | `src/components/` |
-| Cursor, scroll reveals, magnetic links, theme shuffle | `src/scripts/interactions.js` |
+Скопируйте `.env.example` в `.env` и заполните значения. Не коммитьте `.env`.
 
-## Add a project
+| Переменная | Где используется | Назначение |
+| --- | --- | --- |
+| `NEXT_PUBLIC_TELEGRAM_URL` | клиент | Ссылка `https://t.me/…`. Пока её нет, кнопки Telegram не показываются |
+| `TELEGRAM_BOT_TOKEN` | только сервер | Токен бота для заявок |
+| `TELEGRAM_CHAT_ID` | только сервер | Чат, куда приходят заявки |
+| `NEXT_PUBLIC_SITE_URL` | сборка | Канонический адрес сайта (canonical, OG, sitemap) |
 
-Create `src/content/projects/my-project.md`:
+Если токен или chat ID не заданы, форма работает в демо-режиме: проверяет поля, но ничего не отправляет
+и честно сообщает об этом. Сообщение «Заявка отправлена» появляется только после ответа Telegram API.
 
-```md
----
-title: My Project
-client: Client Name
-year: 2026
-summary: One sentence that sells it.
-tags: [Branding, Motion]
-role: [Brand identity]
-art: orbit            # orbit | stripes | grid | blob | stack | sun (placeholder cover)
-colors: { bg: '#ff9ee5', fg: '#0e0e0e', accent: '#3d3dff' }
-featured: true        # show on the home page
-order: 7
----
+## Контент
 
-Your case study in Markdown.
-```
+Все тексты лежат в `src/data/*.ts`. Проекты: `src/data/projects.ts`. Добавляйте только реальные работы
+и ставьте `published: true`, чтобы проект появился на сайте. Изображения кладите в `public/images/projects/`.
+Пока опубликованных проектов нет, показывается состояние «Портфолио в подготовке».
 
-## Experimental bits
+## Деплой
 
-- **Hero name**: each letter changes weight and width with the pointer distance (`HeroName.astro`)
-- **Generative blobs**: canvas background that follows the pointer and recolours with the theme (`HeroCanvas.astro`)
-- **Theme shuffle**: the round button in the nav cycles four accent palettes (saved in localStorage)
-- **Custom cursor**: grows over links and shows labels from `data-cursor="..."`
-- **Work index**: floating preview that follows the pointer, plus tag filters
-- **Page transitions**: native cross-document view transitions (no JS)
-
-Everything calms down under `prefers-reduced-motion`, and the cursor effects are off on touch devices.
-
-## Placeholder content to replace
-
-- All project copy and the generated cover art (use real images in `src/assets/`)
-- Bio, timeline and portrait on the About page
-- `public/cv.pdf` (linked from About, not yet added)
-- `site` in `astro.config.mjs` (your real domain)
+Импортируйте репозиторий в Vercel, задайте переменные окружения в настройках проекта и запустите деплой.

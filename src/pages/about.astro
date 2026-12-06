@@ -1,123 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Marquee from '../components/Marquee.astro';
-import { SITE } from '../site';
-
-const services = [
-  { title: 'Brand identity', text: 'Logos that move, systems that flex, and guidelines people actually read.', color: 'var(--acid)', tilt: -3 },
-  { title: 'Interfaces', text: 'Websites and product UI with personality and solid usability underneath.', color: 'var(--bubble)', tilt: 2 },
-  { title: 'Motion', text: 'Logo animations, launch films and UI micro-interactions.', color: 'var(--pop)', tilt: -1.5 },
-  { title: 'Type & code', text: 'Custom typefaces, variable fonts and generative tools for your team.', color: 'var(--volt)', tilt: 3 },
-];
-const clients = ['Plush Robotics', 'Night Bloom', 'Museum of Lost Maps', 'Forno Bravo', 'Paper Planet', 'Lua Ferro', 'Studio Hum', 'Kiosk FM'];
-const timeline = [
-  { year: '2023–now', what: 'Independent, working with studios and brands worldwide' },
-  { year: '2019–23', what: 'Senior designer at a digital agency (placeholder)' },
-  { year: '2018', what: 'BA in Communication Design (placeholder)' },
-];
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaceScan from '../components/effects/FaceScan.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import { ABOUT } from '../data/content';
 ---
 
-<BaseLayout title="About" description={`About ${SITE.name}, ${SITE.role.toLowerCase()}.`}>
-  <section class="intro wrap">
-    <p class="label">( About )</p>
-    <h1>
-      Hi, I'm {SITE.firstName}
-      <span class="face" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /><circle class="eye" cx="36" cy="42" r="6" /><circle class="eye" cx="64" cy="42" r="6" /><path d="M30 60q20 20 40 0" /></svg>
-      </span>
-      <br />I make brands <span class="hl">feel</span> like something.
-    </h1>
-    <div class="bio">
-      <div class="portrait" data-reveal>
-        <!-- Replace with a real photo: <img src="/portrait.jpg" alt="Portrait of ..." /> -->
-        <span class="mono">Your portrait here</span>
-      </div>
-      <div class="text" data-reveal style="--reveal-delay:150ms">
-        <p>
-          {SITE.name} is an independent digital designer based in {SITE.location.split(' ')[0]}. I work with startups, cultural
-          institutions and musicians who want their work to be remembered.
-        </p>
-        <p>
-          My process is half rigour and half play. Strategy and systems come first. Then I break them on purpose, until something
-          feels alive. <em>(Placeholder bio. Make it yours.)</em>
-        </p>
-        <a class="pill" href="/cv.pdf">Download CV ↓</a>
-      </div>
+<BaseLayout
+  title="Обо мне"
+  description="PEKELNA.WEB — независимый веб-дизайнер. Подход к работе, принципы дизайна и то, что важно в каждом проекте.">
+  <PageHero index="03" label="About" heading={ABOUT.hero.heading} sub={ABOUT.hero.sub} />
+
+  <!-- Introduction + personal visual -->
+  <section class="intro container" aria-labelledby="intro-title">
+    <figure class="intro__visual crop" data-reveal="clip">
+      <FaceScan framing="profile" style="scan" />
+      <figcaption class="mono muted">{ABOUT.visualNote}</figcaption>
+    </figure>
+    <div class="intro__text">
+      <h2 id="intro-title" class="mono gray"><span class="idx">01</span> Introduction</h2>
+      {ABOUT.intro.map((p, i) => <p class={i === 0 ? 'intro__first' : ''} data-reveal>{p}</p>)}
     </div>
   </section>
 
-  <section class="services wrap" aria-labelledby="services-title">
-    <p class="label">( What I do )</p>
-    <h2 id="services-title" class="visually-hidden">Services</h2>
-    <ul>
-      {services.map((s, i) => (
-        <li style={`--c:${s.color}; --t:${s.tilt}deg; --reveal-rot:${s.tilt * 3}deg; --reveal-delay:${i * 100}ms`} data-reveal>
-          <span class="mono">0{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p>{s.text}</p>
+  <!-- Design philosophy -->
+  <section class="container section" aria-labelledby="principles-title">
+    <SectionHeading index="02" label="Design philosophy">
+      <h2 id="principles-title" class="h1 block-title" data-reveal="lines"><span class="line"><span>Принципы</span></span></h2>
+    </SectionHeading>
+    <ol class="principles" role="list">
+      {ABOUT.principles.map((p, i) => (
+        <li data-reveal>
+          <span class="mono muted">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="principles__title">{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- What matters -->
+  <section class="container section matters-sec" aria-labelledby="matters-title">
+    <SectionHeading index="03" label="What matters">
+      <h2 id="matters-title" class="visually-hidden">Что важно</h2>
+    </SectionHeading>
+    <ul class="matters" role="list">
+      {ABOUT.matters.map((m, i) => (
+        <li class="crop" data-reveal style={`--delay:${i * 80}ms`}>
+          <span class="matters__word">{m.title}</span>
+          <span class="matters__text">{m.text}</span>
         </li>
       ))}
     </ul>
   </section>
 
-  <Marquee items={clients} tone="accent-2" tilt={2} speed={35} />
-
-  <section class="timeline wrap" aria-labelledby="tl-title">
-    <p class="label">( Path so far )</p>
-    <h2 id="tl-title" class="visually-hidden">Experience</h2>
-    <ol>
-      {timeline.map((t) => (
-        <li data-reveal><span class="mono">{t.year}</span><span>{t.what}</span></li>
-      ))}
-    </ol>
-  </section>
+  <FinalCTA heading={['Есть идея?', 'Давайте', 'создадим её.']} sub={ABOUT.cta.heading} />
 </BaseLayout>
 
 <style>
-  .intro { padding-top: 9rem; }
-  h1 { font-size: var(--step-4); margin-top: 1.5rem; max-width: 16ch; }
-  .hl { background: var(--accent); padding: 0 0.15em; border-radius: 0.2em; font-style: italic; font-weight: 300; }
-  .face { display: inline-block; width: 0.9em; vertical-align: -0.1em; animation: wobble 4s ease-in-out infinite; }
-  .face svg { fill: var(--bubble); stroke: var(--fg); stroke-width: 5; stroke-linecap: round; }
-  .face path { fill: none; }
-  .face .eye { fill: var(--fg); stroke: none; }
-
-  .bio { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--gutter); margin-top: 4rem; align-items: start; }
-  .portrait {
-    aspect-ratio: 4/5; border: var(--border); border-radius: 50% 50% var(--radius) var(--radius);
-    background:
-      radial-gradient(circle at 30% 30%, var(--accent) 0 18%, transparent 19%),
-      repeating-linear-gradient(-45deg, var(--fg) 0 2px, transparent 2px 14px),
-      var(--bubble);
-    display: grid; place-items: end center; padding: 1.5rem;
-    box-shadow: var(--shadow-hard); rotate: -2deg;
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  @media (min-width: 1024px) { .intro { grid-template-columns: 5fr 7fr; align-items: start; } }
+  .intro__visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: var(--c-charcoal);
+    border: 1px solid var(--c-border);
   }
-  .portrait span { background: var(--paper); border: var(--border); border-radius: var(--radius-pill); padding: 0.3rem 0.8rem; }
-  .text { font-size: var(--step-1); line-height: 1.4; display: grid; gap: 1em; justify-items: start; }
-  .text em { opacity: 0.6; }
-
-  .services { padding-block: var(--section) 6rem; }
-  .services ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem var(--gutter); margin-top: 3rem; }
-  .services li {
-    background: var(--c); color: var(--ink);
-    border: var(--border); border-radius: var(--radius); padding: 1.5rem;
-    rotate: var(--t); box-shadow: var(--shadow-hard);
-    transition: rotate 400ms var(--ease-bounce), translate 400ms var(--ease-bounce);
-    min-height: 16rem; display: flex; flex-direction: column; gap: 0.8rem;
+  .intro__visual figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; }
+  .intro__text { display: grid; gap: var(--space-m); }
+  .intro__text p { color: var(--c-gray); font-size: var(--fs-lg); line-height: 1.55; max-width: 44ch; }
+  .intro__text .intro__first {
+    color: var(--c-text);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+    max-width: 24ch;
   }
-  .services li:nth-child(4) { color: var(--paper); }
-  .services li:hover { rotate: 0deg; translate: 0 -8px; }
-  .services h3 { font-size: var(--step-2); margin-top: auto; }
+  .block-title { margin-top: var(--space-l); }
 
-  .timeline { padding-top: var(--section); }
-  .timeline ol { list-style: none; padding: 0; margin-top: 2rem; }
-  .timeline li {
-    display: grid; grid-template-columns: 10rem 1fr; gap: 1rem;
-    padding-block: 1.2rem; border-bottom: var(--border); font-size: var(--step-1);
+  .principles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--c-border);
   }
+  @media (min-width: 768px) { .principles { grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); } }
+  @media (min-width: 1200px) { .principles { grid-template-columns: repeat(3, 1fr); } }
+  .principles li { display: grid; gap: 0.75rem; padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--c-border); }
+  .principles__title { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.035em; }
+  .principles p { color: var(--c-gray); max-width: 34ch; }
 
-  @media (max-width: 800px) {
-    .bio { grid-template-columns: 1fr; }
-    .timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .matters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col-gap); margin-top: var(--space-xl); }
+  @media (min-width: 1024px) { .matters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .matters li {
+    display: grid;
+    align-content: space-between;
+    gap: 3rem;
+    aspect-ratio: 1;
+    padding: 1.25rem;
+    background: var(--c-charcoal);
+    transition: background var(--dur);
   }
+  .matters li:hover { background: var(--c-graphite); }
+  .matters__word { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 1rem + 2.2vw, 3rem); letter-spacing: -0.05em; text-transform: uppercase; }
+  .matters__text { color: var(--c-gray); font-size: 0.9375rem; }
+  @media (max-width: 480px) { .matters li { aspect-ratio: auto; min-height: 10rem; } }
 </style>

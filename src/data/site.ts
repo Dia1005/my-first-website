@@ -1,0 +1,38 @@
+/**
+ * Central brand + contact configuration (PROJECT.md §3, §6.7, §26).
+ * Never hardcode a Telegram username: it comes from NEXT_PUBLIC_TELEGRAM_URL.
+ */
+
+function validTelegramUrl(raw: string | undefined): string | null {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw.trim());
+    const okHost = ['t.me', 'telegram.me'].includes(url.hostname);
+    if (url.protocol !== 'https:' || !okHost || url.pathname.length < 2) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+const rawTelegram = import.meta.env.NEXT_PUBLIC_TELEGRAM_URL;
+export const TELEGRAM_URL = validTelegramUrl(rawTelegram);
+
+if (import.meta.env.DEV && !TELEGRAM_URL) {
+  console.warn(
+    rawTelegram
+      ? '[pekelna] NEXT_PUBLIC_TELEGRAM_URL is not a valid https://t.me/… link — Telegram buttons are hidden.'
+      : '[pekelna] NEXT_PUBLIC_TELEGRAM_URL is not set — Telegram buttons are hidden, the form is offered instead.',
+  );
+}
+
+export const SITE = {
+  name: 'PEKELNA.WEB',
+  short: 'P.W',
+  role: 'Независимый веб-дизайнер',
+  roleEn: 'Independent web designer',
+  tagline: 'Не просто сайты. Цифровые пространства с характером.',
+  description:
+    'PEKELNA.WEB — независимый веб-дизайнер. Создаю сайты с нуля: от идеи и дизайна до разработки и запуска.',
+  locale: 'ru_RU',
+} as const;

@@ -1,0 +1,104 @@
+---
+/**
+ * Button system (PROJECT.md §8): primary (light fill), secondary (outline), text (arrow link).
+ * Renders <a> when href is given, otherwise <button>.
+ */
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'primary' | 'secondary' | 'text';
+interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
+  href?: string;
+  variant?: Variant;
+  external?: boolean;
+  type?: 'button' | 'submit';
+  track?: string;
+  size?: 'm' | 's';
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  external = false,
+  type = 'button',
+  track,
+  size = 'm',
+  class: className = '',
+  ...rest
+} = Astro.props;
+const Icon = external ? ArrowUpRight : ArrowRight;
+const cls = `btn btn--${variant} btn--${size} ${className}`;
+const Tag = href ? 'a' : 'button';
+const linkProps = href
+  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  : { type };
+---
+
+<Tag class={cls} data-track={track} {...linkProps} {...rest}>
+  <span class="btn__label"><slot /></span>
+  <span class="btn__icon" aria-hidden="true"><Icon size={16} stroke-width={1.5} /></span>
+  {external && <span class="visually-hidden"> (откроется в новой вкладке)</span>}
+</Tag>
+
+<style>
+  .btn {
+    --pad-y: 1rem;
+    --pad-x: 1.375rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 3.25rem;
+    padding: var(--pad-y) var(--pad-x);
+    border-radius: var(--r-s);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out);
+  }
+  .btn--s { --pad-y: 0.75rem; --pad-x: 1rem; min-height: 2.75rem; gap: 0.75rem; font-size: 0.75rem; }
+  .btn__icon { display: inline-flex; transition: transform var(--dur) var(--ease-out); }
+  .btn:hover .btn__icon { transform: translateX(3px); }
+  .btn:hover .btn__icon:has(.lucide-arrow-up-right) { transform: translate(2px, -2px); }
+
+  /* Primary: light fill, dark text. A dark wipe slides in on hover. */
+  .btn--primary { background: var(--c-text); color: var(--c-black); }
+  .btn--primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--c-white);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .btn--primary:hover::before { transform: scaleX(1); }
+
+  /* Secondary: transparent, hairline border */
+  .btn--secondary { border: 1px solid var(--c-border); color: var(--c-text); }
+  .btn--secondary:hover { border-color: var(--c-gray); background: var(--c-graphite); }
+
+  /* Text link */
+  .btn--text {
+    --pad-x: 0;
+    --pad-y: 0.5rem;
+    min-height: 2.75rem;
+    justify-content: flex-start;
+    gap: 0.625rem;
+    color: var(--c-text);
+  }
+  .btn--text .btn__label {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size var(--dur) var(--ease-out);
+    padding-bottom: 2px;
+  }
+  .btn--text:hover .btn__label { background-size: 100% 1px; }
+</style>

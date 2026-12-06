@@ -1,0 +1,57 @@
+---
+/** Closing CTA (PROJECT.md §6.1 block 9). Telegram button only when a real URL is configured. */
+import Button from '../ui/Button.astro';
+import { HOME } from '../../data/content';
+import { TELEGRAM_URL } from '../../data/site';
+interface Props { heading?: string[]; sub?: string }
+const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
+---
+
+<section class="final" aria-labelledby="final-title">
+  <div class="final__cross" aria-hidden="true"></div>
+  <div class="container final__inner">
+    <p class="mono gray"><span class="idx">→</span> Contact</p>
+    <h2 id="final-title" class="display final__title" data-reveal="lines">
+      {heading.map((l) => <span class="line"><span>{l}</span></span>)}
+    </h2>
+    <div class="final__foot">
+      <p class="lead" data-reveal>{sub}</p>
+      <div class="final__ctas" data-reveal style="--delay:120ms">
+        {TELEGRAM_URL && <Button href={TELEGRAM_URL} external track="telegram_click">{HOME.final.telegram}</Button>}
+        <Button href="/contact/#form" variant={TELEGRAM_URL ? 'secondary' : 'primary'}>{HOME.final.form}</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final {
+    position: relative;
+    background: radial-gradient(120% 80% at 80% 0%, var(--c-graphite) 0%, var(--c-charcoal) 45%, var(--c-black) 100%);
+    border-top: 1px solid var(--c-border);
+    overflow: hidden;
+  }
+  .final__cross {
+    position: absolute;
+    top: 0; bottom: 0; right: 18%;
+    width: 1px;
+    background: linear-gradient(var(--c-border), transparent);
+  }
+  .final__cross::after {
+    content: '';
+    position: absolute;
+    top: 32%; right: -40vw;
+    width: 80vw; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--c-border), transparent);
+  }
+  .final__inner { position: relative; display: grid; gap: var(--space-l); padding-block: var(--space-section); }
+  .final__title { font-size: clamp(2.5rem, 0.4rem + 8vw, 8.5rem); }
+  .final__title .line:nth-child(2) > span { color: var(--c-gray); padding-left: 1.2em; }
+  .final__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m); }
+  .final__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (max-width: 767px) {
+    .final__title .line:nth-child(2) > span { padding-left: 0; }
+    .final__ctas { width: 100%; }
+    .final__ctas :global(.btn) { flex: 1 1 100%; }
+  }
+</style>

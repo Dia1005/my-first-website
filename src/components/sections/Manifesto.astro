@@ -1,0 +1,39 @@
+---
+import { HOME } from '../../data/content';
+const { manifesto } = HOME;
+---
+
+<section class="manifesto section container" aria-labelledby="manifesto-title">
+  <div class="grid">
+    <p class="manifesto__label mono gray"><span class="idx">01</span> {manifesto.label}</p>
+    <h2 id="manifesto-title" class="manifesto__title h2" data-reveal>{manifesto.heading}</h2>
+    <div class="manifesto__aside" data-reveal style="--delay:150ms">
+      <span class="manifesto__rule" aria-hidden="true"></span>
+      <p class="lead">{manifesto.text}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto .grid { row-gap: var(--space-l); }
+  .manifesto__label { grid-column: 1 / -1; }
+  .manifesto__title {
+    grid-column: 1 / -1;
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 4.75rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    max-width: 17ch;
+  }
+  .manifesto__aside { grid-column: 1 / -1; display: grid; gap: 1.5rem; }
+  .manifesto__rule { display: block; width: 3rem; height: 1px; background: var(--c-text); }
+
+  @media (min-width: 1024px) {
+    .manifesto__label { grid-column: 1 / span 3; padding-top: 1rem; }
+    .manifesto__title { grid-column: 4 / span 9; }
+    .manifesto__aside { grid-column: 7 / span 5; margin-top: var(--space-l); }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .manifesto__aside { grid-column: 3 / -1; }
+  }
+</style>

@@ -1,35 +1,53 @@
-/* Cross-document page transitions (no JS; supported browsers only) */
+/* Motion system (PROJECT.md §10). "Less, but better." */
+
+/* Short cross-document fade between pages (no JS, history-safe) */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 300ms var(--ease-out) both vt-out; }
-::view-transition-new(root) { animation: 500ms var(--ease-out) both vt-in; }
-@keyframes vt-out { to { opacity: 0; transform: translateY(-2rem) scale(0.98); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(3rem) rotate(1deg); } }
+::view-transition-old(root) { animation: 220ms var(--ease-in-out) both vt-out; }
+::view-transition-new(root) { animation: 380ms var(--ease-out) both vt-in; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
 
-/* Scroll reveal: elements with [data-reveal] get .is-in from interactions.js */
-[data-reveal] {
+/* Reveal on scroll. Hidden state only applies once JS is confirmed running (.js). */
+.js [data-reveal] {
   opacity: 0;
-  transform: translateY(3rem) rotate(var(--reveal-rot, 2deg));
-  transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
+  transform: translateY(1.75rem);
+  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
 }
-[data-reveal].is-in { opacity: 1; transform: none; }
-.no-js [data-reveal] { opacity: 1; transform: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
 
-@keyframes spin { to { rotate: 360deg; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes wobble {
-  0%, 100% { rotate: -12deg; }
-  50% { rotate: 8deg; }
+/* Clip / image reveal */
+.js [data-reveal='clip'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-slow) var(--ease-out);
+  transition-delay: var(--delay, 0ms);
 }
+.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
 
-/* Respect the user: kill the theatrics */
+/* Text mask reveal, line by line: <span class="line"><span>Text</span></span> */
+.line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.line > span { display: block; }
+.js [data-reveal='lines'] { opacity: 1; transform: none; }
+.js [data-reveal='lines'] .line > span {
+  transform: translateY(105%);
+  transition: transform 1000ms var(--ease-out);
+}
+.js [data-reveal='lines'] .line:nth-child(2) > span { transition-delay: 90ms; }
+.js [data-reveal='lines'] .line:nth-child(3) > span { transition-delay: 180ms; }
+.js [data-reveal='lines'] .line:nth-child(4) > span { transition-delay: 270ms; }
+.js [data-reveal='lines'].is-in .line > span { transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal] { opacity: 1; transform: none; }
+  body::before { animation: none; }
+  .js [data-reveal], .js [data-reveal='lines'] .line > span { opacity: 1; transform: none; clip-path: none; }
   @view-transition { navigation: none; }
 }

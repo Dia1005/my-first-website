@@ -1,0 +1,31 @@
+---
+/** Mono index label + optional heading, used to open sections consistently. */
+interface Props {
+  index: string;
+  label: string;
+  heading?: string;
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+const { index, label, heading, as: Tag = 'h2', class: className = '' } = Astro.props;
+---
+
+<div class={`sh ${className}`}>
+  <p class="sh__label mono gray">
+    <span class="idx">{index}</span>
+    <span>{label}</span>
+  </p>
+  {heading && <Tag class="sh__heading h1" data-reveal="lines"><span class="line"><span>{heading}</span></span></Tag>}
+  <slot />
+</div>
+
+<style>
+  .sh__label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .sh__heading { margin-top: var(--space-l); }
+</style>

@@ -1,0 +1,104 @@
+---
+import { ArrowUp } from '@lucide/astro';
+import { MAIN_NAV, SECONDARY_NAV, LEGAL_NAV } from '../../data/navigation';
+import { SITE, TELEGRAM_URL } from '../../data/site';
+import Coordinates from '../ui/Coordinates.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <p class="mono gray">{SITE.roleEn}</p>
+        <p class="footer__tagline">{SITE.tagline}</p>
+      </div>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <ul role="list">
+          {[...SECONDARY_NAV.slice(0, 1), ...MAIN_NAV, ...SECONDARY_NAV.slice(1)].map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+        <ul role="list">
+          {TELEGRAM_URL && (
+            <li>
+              <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
+                Telegram ↗<span class="visually-hidden"> (откроется в новой вкладке)</span>
+              </a>
+            </li>
+          )}
+          <li><a href="/contact/#form">Оставить заявку</a></li>
+          {LEGAL_NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer__word" aria-hidden="true">PEKELNA<span>.</span>WEB</p>
+
+    <div class="footer__bottom mono muted">
+      <span>© {year} {SITE.name}</span>
+      <Coordinates />
+      <a href="#top" class="footer__up">
+        Наверх <ArrowUp size={12} stroke-width={1.5} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--c-border); padding-top: var(--space-xl); background: var(--c-black); overflow: hidden; }
+  .footer__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+  }
+  @media (min-width: 768px) { .footer__top { grid-template-columns: 1.2fr 1fr; } }
+  .footer__tagline {
+    margin-top: 1rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-h3);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    max-width: 18ch;
+  }
+  .footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .footer__nav ul { display: grid; align-content: start; gap: 0.25rem; }
+  .footer__nav a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--c-gray);
+    transition: color var(--dur-fast);
+  }
+  .footer__nav a:hover { color: var(--c-text); }
+
+  .footer__word {
+    margin-top: var(--space-xl);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, -0.2rem + 13.4vw, 13.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.065em;
+    color: var(--c-graphite);
+    -webkit-text-stroke: 1px var(--c-border);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .footer__word span { color: var(--c-border); }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--c-border);
+    margin-top: var(--space-m);
+  }
+  .footer__up { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; color: var(--c-gray); }
+  .footer__up:hover { color: var(--c-text); }
+  @media (max-width: 560px) { .footer__bottom :global(.coords) { display: none; } }
+</style>

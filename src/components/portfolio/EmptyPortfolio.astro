@@ -1,0 +1,66 @@
+---
+/** Honest empty state while no real projects exist (PROJECT.md §6.1 block 5). */
+import Button from '../ui/Button.astro';
+import { HOME } from '../../data/content';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const { headingLevel: H = 'h3' } = Astro.props;
+const { work } = HOME;
+---
+
+<div class="empty crop" data-reveal>
+  <div class="empty__scan" aria-hidden="true"></div>
+  <div class="empty__meta mono muted" aria-hidden="true">
+    <span>status: in preparation</span>
+    <span>records: 000</span>
+  </div>
+  <div class="empty__body">
+    <H class="empty__title h2">{work.emptyHeading}</H>
+    <p class="empty__text">{work.emptyText}</p>
+    <Button href="/contact/" track="hero_cta_click">{work.emptyCta}</Button>
+  </div>
+  <div class="empty__grid" aria-hidden="true">
+    {Array.from({ length: 3 }, (_, i) => (
+      <div class="empty__slot">
+        <span class="mono muted">slot_0{i + 1}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .empty {
+    position: relative;
+    display: grid;
+    gap: var(--space-l);
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+    border: 1px solid var(--c-border);
+    background: linear-gradient(180deg, var(--c-charcoal), var(--c-black));
+    overflow: hidden;
+  }
+  .empty__scan {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 30%;
+    background: linear-gradient(180deg, transparent, rgba(240, 240, 238, 0.035), transparent);
+    animation: sweep 7s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(380%); } }
+  .empty__meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .empty__body { display: grid; gap: 1.25rem; justify-items: start; max-width: 40rem; }
+  .empty__title { font-weight: 700; }
+  .empty__text { color: var(--c-gray); font-size: var(--fs-lg); line-height: 1.5; }
+  .empty__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .empty__slot {
+    aspect-ratio: 4 / 3;
+    border: 1px dashed var(--c-border);
+    border-radius: var(--r-m);
+    padding: 0.75rem;
+    background:
+      linear-gradient(to top right, transparent calc(50% - 0.5px), var(--c-border) 50%, transparent calc(50% + 0.5px));
+  }
+  @media (max-width: 767px) {
+    .empty__grid { grid-template-columns: 1fr 1fr; }
+    .empty__slot:last-child { display: none; }
+  }
+</style>
