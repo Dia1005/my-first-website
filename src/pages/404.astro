@@ -2,14 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Coordinates from '../components/ui/Coordinates.astro';
-import ParticleImage from '../components/effects/ParticleImage.astro';
 ---
 
 <BaseLayout title="Страница не найдена" description="Такой страницы нет. Вернитесь на главную PEKELNA.WEB." noindex>
-  <section class="nf container" aria-labelledby="nf-title">
-    <div class="nf__visual">
-      <ParticleImage src="/images/visuals/fragments.webp" video="/videos/fragments.mp4" width={1200} height={1607} dir="up" amount={0.7} fx={0.5} fy={0.25} eager />
-    </div>
+  <section class="nf container" aria-labelledby="nf-title" data-figure="0.9">
     <div class="nf__frame crop" aria-hidden="true">
       <span class="nf__tag mono muted">err / 404 · signal lost</span>
       <span class="nf__box nf__box--a"></span>
@@ -27,14 +23,7 @@ import ParticleImage from '../components/effects/ParticleImage.astro';
 </BaseLayout>
 
 <style>
-  .nf__visual {
-    position: absolute; z-index: -1; top: 0; right: 0; bottom: 0;
-    width: min(62%, 46rem);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 40%);
-  }
-  @media (max-width: 767px) { .nf__visual { width: 100%; opacity: 0.45; } }
-  .nf { isolation: isolate; background: var(--c-black); position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
+  .nf { position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
   .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; pointer-events: none; }
   .nf__tag { position: absolute; top: 0.75rem; left: 1rem; }
   .nf__box { position: absolute; border: 1px solid var(--c-muted); }

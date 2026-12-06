@@ -1,18 +1,13 @@
 ---
 /** Closing CTA (PROJECT.md §6.1 block 9). Telegram button only when a real URL is configured. */
 import Button from '../ui/Button.astro';
-import ParticleImage from '../effects/ParticleImage.astro';
 import { HOME } from '../../data/content';
 import { TELEGRAM_URL } from '../../data/site';
 interface Props { heading?: string[]; sub?: string }
 const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
 ---
 
-<section class="final" aria-labelledby="final-title">
-  <div class="final__visual">
-    <ParticleImage src="/images/visuals/tracking.webp" video="/videos/tracking.mp4" width={2000} height={1131} dir="left" amount={0.45} fx={0.85} fy={0.35} />
-  </div>
-  <div class="final__cross" aria-hidden="true"></div>
+<section class="final" aria-labelledby="final-title" data-figure="0.85">
   <div class="container final__inner">
     <p class="mono gray"><span class="idx">→</span> Contact</p>
     <h2 id="final-title" class="display final__title" data-reveal="lines">
@@ -31,20 +26,8 @@ const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
 <style>
   .final {
     position: relative;
-    /* Same black as everything above: the light comes from the figure itself */
-    background: var(--c-black);
     overflow: hidden;
   }
-  .final__visual {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: min(100%, 72rem);
-    opacity: 0.6;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 45%);
-  }
-  @media (max-width: 767px) { .final__visual { opacity: 0.35; } }
-  .final__cross { display: none; }
   .final__inner { position: relative; display: grid; gap: var(--space-l); padding-block: var(--space-section); }
   .final__title { font-size: clamp(2.5rem, 0.4rem + 8vw, 8.5rem); }
   .final__title .line:nth-child(2) > span { color: var(--c-gray); padding-left: 1.2em; }

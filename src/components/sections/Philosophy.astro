@@ -1,12 +1,10 @@
 ---
-import ParticleImage from '../effects/ParticleImage.astro';
 import { HOME } from '../../data/content';
 ---
 
-<section class="philo" aria-labelledby="philo-title">
-  <div class="philo__visual" data-reveal="clip">
-    <ParticleImage src="/images/visuals/eye.webp" video="/videos/eye.mp4" width={1800} height={1018} dir="left" amount={0.6} fx={0.75} />
-    <span class="philo__mark mono" aria-hidden="true">detail / 3.1×</span>
+<section class="philo" aria-labelledby="philo-title" data-figure="1">
+  <div class="philo__visual" aria-hidden="true">
+    <span class="philo__mark mono">detail / 3.1×</span>
   </div>
   <div class="philo__text container">
     <p class="mono gray"><span class="idx">04</span> {HOME.philosophy.label}</p>
@@ -22,16 +20,8 @@ import { HOME } from '../../data/content';
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    background: var(--c-black);
-    overflow: hidden;
-    isolation: isolate;
   }
-  .philo__visual {
-    position: relative;
-    height: clamp(18rem, 55vw, 34rem);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
-  }
+  .philo__visual { position: relative; height: clamp(16rem, 50vw, 30rem); }
   .philo__mark { position: absolute; left: var(--gutter); bottom: 1rem; color: var(--c-muted); }
   .philo__text { display: grid; align-content: center; gap: var(--space-l); padding-block: var(--space-xl); }
   .philo__quote p {
@@ -47,14 +37,7 @@ import { HOME } from '../../data/content';
 
   @media (min-width: 1024px) {
     .philo { grid-template-columns: 1fr 1fr; min-height: 44rem; }
-    .philo__visual {
-      height: auto;
-      --fade: linear-gradient(to right, transparent 0%, #000 25%, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
-      -webkit-mask-image: var(--fade);
-      -webkit-mask-composite: source-in;
-      mask-image: var(--fade);
-      mask-composite: intersect;
-    }
+    .philo__visual { height: auto; order: 2; } /* text on the left, the figure breathes on the right */
     .philo__text { padding-inline: clamp(2rem, 4vw, 5rem); max-width: none; margin: 0; }
   }
 </style>

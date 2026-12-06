@@ -34,7 +34,9 @@ const { work } = HOME;
     gap: var(--space-l);
     padding: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
     border-radius: var(--r-l);
-    background: radial-gradient(90% 80% at 20% 0%, var(--c-charcoal), var(--c-black) 80%);
+    background: radial-gradient(90% 80% at 20% 0%, rgba(25, 25, 25, 0.7), rgba(8, 8, 8, 0.35) 80%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     overflow: hidden;
   }
   .empty__scan {

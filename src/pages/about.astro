@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import ParticleImage from '../components/effects/ParticleImage.astro';
 import FinalCTA from '../components/sections/FinalCTA.astro';
 import { ABOUT } from '../data/content';
 ---
@@ -14,8 +13,7 @@ import { ABOUT } from '../data/content';
 
   <!-- Introduction + personal visual -->
   <section class="intro container" aria-labelledby="intro-title">
-    <figure class="intro__visual" data-reveal="clip">
-      <ParticleImage src="/images/visuals/profile.webp" video="/videos/profile.mp4" width={1200} height={1607} dir="left" amount={0.6} fx={0.6} />
+    <figure class="intro__visual" data-figure="1">
       <figcaption class="mono muted">{ABOUT.visualNote}</figcaption>
     </figure>
     <div class="intro__text">
@@ -64,12 +62,6 @@ import { ABOUT } from '../data/content';
   .intro__visual {
     position: relative;
     aspect-ratio: 4 / 5;
-    background: var(--c-black);
-  }
-  /* The portrait melts into the page: no frame, no edge */
-  .intro__visual :global(.pimg) {
-    -webkit-mask-image: radial-gradient(78% 72% at 55% 45%, #000 50%, transparent 100%);
-    mask-image: radial-gradient(78% 72% at 55% 45%, #000 50%, transparent 100%);
   }
   .intro__visual figcaption {
     position: absolute; left: 0; right: 0; bottom: 0;

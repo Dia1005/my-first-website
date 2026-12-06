@@ -7,7 +7,7 @@ import Coordinates from '../ui/Coordinates.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer" data-figure="0.08">
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { padding-top: var(--space-xl); background: var(--c-black); overflow: hidden; }
+  .footer { padding-top: var(--space-xl); overflow: hidden; }
   .footer__top {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

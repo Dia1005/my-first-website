@@ -1,22 +1,10 @@
 ---
-/** Full-bleed animated visual between sections, with a technical caption. */
-import ParticleImage from '../effects/ParticleImage.astro';
-interface Props {
-  src: string;
-  video?: string;
-  width: number;
-  height: number;
-  caption: string;
-  dir?: 'left' | 'right' | 'up' | 'down';
-  amount?: number;
-  fx?: number;
-  fy?: number;
-}
-const { caption, ...img } = Astro.props;
+/** A pause between sections: the page opens and the living figure behind it is seen whole. */
+interface Props { caption: string }
+const { caption } = Astro.props;
 ---
 
-<div class="band" data-reveal="clip">
-  <ParticleImage {...img} />
+<div class="band" data-figure="1">
   <span class="band__cap mono muted" aria-hidden="true">{caption}</span>
 </div>
 
@@ -24,8 +12,6 @@ const { caption, ...img } = Astro.props;
   .band {
     position: relative;
     height: clamp(22rem, 52vw, 46rem);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
   }
   .band__cap { position: absolute; left: var(--gutter); bottom: 1rem; }
 </style>

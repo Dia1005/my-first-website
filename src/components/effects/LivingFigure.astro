@@ -1,0 +1,82 @@
+---
+/**
+ * One living figure behind the whole site. A single continuous video in which the figure
+ * slowly flows from one state into the next and back (a closed loop, no cuts), with its own
+ * breath and an unhurried reaction to scrolling (src/scripts/living-figure.ts).
+ *
+ * The page is one body: sections are transparent and the figure shows through them,
+ * brighter in the pauses between blocks and quieter under dense text.
+ *
+ * Decorative only. Without JS or with prefers-reduced-motion it is a still picture.
+ */
+const portrait = '(max-width: 767px), (max-width: 1180px) and (orientation: portrait)';
+---
+
+<div class="living" aria-hidden="true" data-living data-portrait={portrait}>
+  <div class="living__body">
+    <picture>
+      <source media={portrait} srcset="/images/visuals/hero-mobile.webp" />
+      <img class="living__poster" src="/images/visuals/hero.webp" alt="" width="2400" height="1357" fetchpriority="high" decoding="async" />
+    </picture>
+    <video class="living__video" muted loop playsinline preload="auto" data-landscape="/videos/body-landscape.mp4" data-portrait-src="/videos/body-portrait.mp4"></video>
+  </div>
+  <div class="living__veil"></div>
+</div>
+
+<style>
+  .living {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: var(--c-black);
+    /* Set by the script: how present the figure is right now (0–1), its breath and drift */
+    --presence: 1;
+    --k: 1;
+    --y: 0px;
+  }
+  .living__body {
+    position: absolute;
+    inset: -4%;
+    opacity: calc(0.14 + 0.86 * var(--presence));
+    transform: translate3d(0, var(--y), 0) scale(var(--k));
+    transform-origin: 68% 42%;
+    will-change: transform, opacity;
+  }
+  .living__poster, .living__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 30%;
+  }
+  .living__video { opacity: 0; transition: opacity 1600ms var(--ease-breath); }
+  .living:global(.is-playing) .living__video { opacity: 1; }
+
+  /* Legibility without edges: the dark gathers where the text lives and thins toward the figure */
+  .living__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.55) 38%, rgba(8, 8, 8, 0.08) 72%, rgba(8, 8, 8, 0) 100%),
+      radial-gradient(120% 90% at 70% 40%, transparent 40%, rgba(8, 8, 8, 0.75) 100%);
+  }
+
+  @media (max-width: 767px), (max-width: 1180px) and (orientation: portrait) {
+    .living__poster, .living__video { object-position: 50% 22%; }
+    .living__body { transform-origin: 50% 35%; }
+    .living__veil {
+      background:
+        linear-gradient(180deg, rgba(8, 8, 8, 0.35) 0%, rgba(8, 8, 8, 0) 18%, rgba(8, 8, 8, 0) 45%, rgba(8, 8, 8, 0.7) 100%),
+        radial-gradient(110% 80% at 50% 35%, transparent 45%, rgba(8, 8, 8, 0.7) 100%);
+    }
+  }
+</style>
+
+<script>
+  import { mountLivingFigure } from '../../scripts/living-figure';
+  const root = document.querySelector<HTMLElement>('[data-living]');
+  if (root) mountLivingFigure(root);
+</script>
