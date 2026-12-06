@@ -1,6 +1,8 @@
 // Site-wide behaviour, loaded once by BaseLayout. Small and dependency-free.
 import { track, type AnalyticsEvent } from '../lib/analytics';
 
+(window as Window & { __pwReady?: boolean }).__pwReady = true;
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = window.matchMedia('(pointer: fine)').matches;
 

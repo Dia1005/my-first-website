@@ -1,10 +1,9 @@
 /* Motion system (PROJECT.md §10). "Less, but better." */
 
-/* Pages flow into each other: the page exhales before leaving and inhales on arrival
+/* Pages flow into each other: the page exhales before leaving. It is never hidden on arrival:
+   a page must show even where animations are held back
    (scripts/interactions.ts). Plain navigation underneath, so links always work. */
-.js body { animation: page-in 760ms var(--ease-organic) backwards; }
 .js body.is-leaving { opacity: 0; transition: opacity 320ms var(--ease-breath); }
-@keyframes page-in { from { opacity: 0; } }
 /* (opacity only: a filter on body would unpin the fixed header and figure) */
 
 /* Breathing (one rhythm for the whole site) */
@@ -59,5 +58,5 @@
   }
   body::before { animation: none; }
   .js [data-reveal], .js [data-reveal='lines'] .line > span { opacity: 1; transform: none; filter: none; }
-  .js body, .js body.is-leaving { animation: none; opacity: 1; }
+  .js body.is-leaving { opacity: 1; }
 }

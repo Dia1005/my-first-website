@@ -81,6 +81,11 @@ const jsonLd = {
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (preloader && !reduce && !sessionStorage.getItem('pw-preloaded')) d.classList.add('show-preloader');
       } catch (e) {}
+      // Safety net: if the page scripts never start (old browser, blocked script), show the page
+      // as it is without JS instead of leaving it behind the loader or hidden reveals.
+      setTimeout(function () {
+        if (!window.__pwReady) d.classList.remove('js', 'show-preloader');
+      }, 3000);
     </script>
   </head>
   <body>
