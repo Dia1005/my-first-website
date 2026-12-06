@@ -1,0 +1,35 @@
+/* Cross-document page transitions (no JS; supported browsers only) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 300ms var(--ease-out) both vt-out; }
+::view-transition-new(root) { animation: 500ms var(--ease-out) both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-2rem) scale(0.98); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(3rem) rotate(1deg); } }
+
+/* Scroll reveal: elements with [data-reveal] get .is-in from interactions.js */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(3rem) rotate(var(--reveal-rot, 2deg));
+  transition: opacity 800ms var(--ease-out), transform 900ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+.no-js [data-reveal] { opacity: 1; transform: none; }
+
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes wobble {
+  0%, 100% { rotate: -12deg; }
+  50% { rotate: 8deg; }
+}
+
+/* Respect the user: kill the theatrics */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  @view-transition { navigation: none; }
+}

@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverArt from '../../components/CoverArt.astro';
+import Marquee from '../../components/Marquee.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { title, client, year, role, tags, summary, art, colors } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article style={`--p-bg:${colors.bg}; --p-fg:${colors.fg}; --p-ac:${colors.accent}`}>
+    <header class="hero">
+      <div class="wrap">
+        <a href="/work/" class="back mono">← All work</a>
+        <h1>{title}</h1>
+        <p class="summary">{summary}</p>
+      </div>
+      <div class="cover-wrap wrap" data-reveal>
+        <div class="cover">
+          <CoverArt art={art} colors={colors} label={`Cover art for ${title}`} />
+        </div>
+      </div>
+    </header>
+
+    <Marquee items={[title, client, ...tags]} tone="ink" tilt={-1.5} speed={25} />
+
+    <div class="body wrap">
+      <dl class="facts">
+        <div><dt class="mono">Client</dt><dd>{client}</dd></div>
+        <div><dt class="mono">Year</dt><dd>{year}</dd></div>
+        <div><dt class="mono">Role</dt><dd>{role.join(', ')}</dd></div>
+        <div><dt class="mono">Disciplines</dt><dd>{tags.join(', ')}</dd></div>
+      </dl>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <!-- Placeholder gallery: replace with real images/video -->
+    <section class="gallery wrap" aria-label="Project images">
+      <div class="shot wide" data-reveal><CoverArt art={art} colors={{ bg: colors.accent, fg: colors.fg, accent: colors.bg }} /></div>
+      <div class="shot" data-reveal style="--reveal-delay:100ms"><CoverArt art={art} colors={{ bg: colors.fg, fg: colors.bg, accent: colors.accent }} /></div>
+      <div class="shot" data-reveal style="--reveal-delay:200ms"><CoverArt art={art} colors={colors} /></div>
+    </section>
+  </article>
+
+  <a class="next" href={`/work/${next.id}/`} style={`--n-bg:${next.data.colors.bg}; --n-fg:${next.data.colors.fg}`} data-cursor="next!">
+    <span class="mono">Next project →</span>
+    <span class="next-title">{next.data.title}</span>
+  </a>
+</BaseLayout>
+
+<style>
+  .hero { background: var(--p-bg); color: var(--p-fg); padding-top: 8rem; border-bottom: var(--border); }
+  .back { display: inline-block; text-decoration: none; border: 2px solid currentColor; border-radius: var(--radius-pill); padding: 0.3rem 0.9rem; }
+  .back:hover { background: var(--p-fg); color: var(--p-bg); }
+  h1 { font-size: var(--step-giant); text-transform: uppercase; letter-spacing: -0.06em; margin-top: 1.5rem; line-height: 0.82; font-variation-settings: 'wdth' 75; }
+  .summary { font-size: var(--step-2); line-height: 1.15; max-width: 30ch; margin-top: 1.5rem; font-weight: 500; }
+  .cover-wrap { padding-block: 3rem 0; }
+  .cover {
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--p-fg);
+    border-bottom: 0;
+    border-radius: var(--radius) var(--radius) 0 0;
+    overflow: hidden;
+  }
+
+  .body {
+    display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: var(--gutter);
+    padding-top: var(--section);
+  }
+  .facts { display: grid; gap: 1.2rem; align-content: start; position: sticky; top: 6rem; }
+  .facts div { border-top: var(--border); padding-top: 0.5rem; }
+  dt { opacity: 0.6; }
+  dd { font-weight: 600; }
+
+  .prose { max-width: 62ch; font-size: var(--step-1); line-height: 1.45; }
+  .prose :global(h2) { font-size: var(--step-3); margin-block: 3rem 1rem; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p + p) { margin-top: 1em; }
+  .prose :global(ul) { margin-top: 1em; padding-left: 1.2em; }
+  .prose :global(li::marker) { content: '✺  '; color: var(--p-ac); }
+  .prose :global(blockquote) {
+    margin-top: 2.5rem; padding: 1rem 1.3rem; border: var(--border); border-radius: var(--radius);
+    background: var(--accent); font-family: var(--font-mono); font-size: var(--step--1); rotate: -1deg;
+  }
+
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); padding-top: var(--section); }
+  .shot { aspect-ratio: 4/5; border: var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-hard); }
+  .shot.wide { grid-column: 1 / -1; aspect-ratio: 16/8; }
+
+  .next {
+    display: block; text-decoration: none;
+    margin: var(--section) var(--gutter) 0;
+    padding: 3rem var(--gutter);
+    background: var(--n-bg); color: var(--n-fg);
+    border: var(--border); border-radius: 2rem;
+    box-shadow: var(--shadow-hard);
+    transition: rotate 400ms var(--ease-bounce), box-shadow 300ms;
+  }
+  .next:hover { rotate: -1.5deg; box-shadow: 14px 14px 0 var(--fg); }
+  .next-title { display: block; font-size: var(--step-4); font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; margin-top: 1rem; text-transform: uppercase; }
+
+  @media (max-width: 800px) {
+    .body { grid-template-columns: 1fr; }
+    .facts { position: static; grid-template-columns: 1fr 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .cover { aspect-ratio: 4/3; }
+  }
+</style>

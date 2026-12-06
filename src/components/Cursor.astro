@@ -1,0 +1,39 @@
+---
+// Blob that trails the pointer; grows over links and shows a label over [data-cursor] items.
+// Driven by src/scripts/interactions.js. Hidden on touch devices and with reduced motion.
+---
+
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<style>
+  #cursor {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 9999;
+    width: 0; height: 0;
+    pointer-events: none;
+    display: none;
+  }
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    #cursor { display: block; }
+  }
+  #cursor span {
+    position: absolute;
+    width: 1.1rem; height: 1.1rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0;
+    transition: width 350ms var(--ease-bounce), height 350ms var(--ease-bounce), opacity 200ms, font-size 200ms, background 200ms;
+  }
+  #cursor:global(.is-active) span { opacity: 1; }
+  #cursor:global(.is-hover) span { width: 3.2rem; height: 3.2rem; background: transparent; }
+  #cursor:global(.is-label) span { width: 6rem; height: 6rem; font-size: 0.75rem; background: var(--accent); }
+</style>

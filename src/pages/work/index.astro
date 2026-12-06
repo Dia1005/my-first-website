@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoverArt from '../../components/CoverArt.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort();
+---
+
+<BaseLayout title="Work" description="Selected projects: branding, interfaces, motion and type.">
+  <section class="head wrap">
+    <p class="label">( Index — {projects.length} projects )</p>
+    <h1>W<span class="o">o</span>rk<sup class="mono">({projects.length})</sup></h1>
+
+    <div class="filters" role="group" aria-label="Filter projects by discipline">
+      <button class="filter" aria-pressed="true" data-filter="all">All</button>
+      {tags.map((t) => <button class="filter" aria-pressed="false" data-filter={t}>{t}</button>)}
+    </div>
+  </section>
+
+  <ol class="list wrap" data-list>
+    {
+      projects.map((p, i) => (
+        <li class="row" data-tags={p.data.tags.join('|')} style={`--row-bg:${p.data.colors.bg}`}>
+          <a href={`/work/${p.id}/`} data-cursor="open">
+            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t">{p.data.title}</span>
+            <span class="c mono">{p.data.client}</span>
+            <span class="g mono">{p.data.tags.join(' / ')}</span>
+            <span class="y mono">{p.data.year}</span>
+            <span class="thumb" aria-hidden="true">
+              <CoverArt art={p.data.art} colors={p.data.colors} />
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="empty wrap mono" hidden data-empty>Nothing here yet ¯\_(ツ)_/¯</p>
+</BaseLayout>
+
+<style>
+  .head { padding-top: 9rem; }
+  h1 { font-size: var(--step-giant); text-transform: uppercase; letter-spacing: -0.06em; margin-top: 1rem; }
+  .o { display: inline-block; color: var(--accent-2); animation: spin 8s linear infinite; }
+  sup { font-size: var(--step-1); vertical-align: top; letter-spacing: 0; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 2rem 3rem; }
+  .filter {
+    border: var(--border); border-radius: var(--radius-pill);
+    padding: 0.45rem 1rem; font-weight: 600;
+    transition: background 200ms, rotate 300ms var(--ease-bounce);
+  }
+  .filter:hover { rotate: -3deg; }
+  .filter[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+
+  .list { list-style: none; border-top: var(--border); }
+  .row { border-bottom: var(--border); position: relative; }
+  .row[hidden] { display: none; }
+  .row a {
+    display: grid;
+    grid-template-columns: 3rem 1fr 12rem 14rem 4rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem 0.5rem;
+    text-decoration: none;
+    position: relative;
+    isolation: isolate;
+  }
+  .row a::before {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background: var(--row-bg);
+    clip-path: inset(50% 0 50% 0);
+    transition: clip-path 450ms var(--ease-out);
+  }
+  .row a:hover::before, .row a:focus-visible::before { clip-path: inset(0 0 0 0); }
+  .t {
+    font-size: var(--step-3); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+    transition: translate 400ms var(--ease-bounce), font-variation-settings 400ms;
+  }
+  .row a:hover .t { translate: 1.5rem 0; font-variation-settings: 'wdth' 75; }
+  .y { text-align: right; }
+
+  /* Floating preview that follows the pointer */
+  .thumb {
+    position: fixed; top: 0; left: 0; z-index: 50;
+    width: 16rem; aspect-ratio: 4/5;
+    border: var(--border); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-hard);
+    pointer-events: none;
+    opacity: 0; scale: 0.6; rotate: -8deg;
+    transition: opacity 250ms, scale 400ms var(--ease-bounce), rotate 400ms var(--ease-bounce);
+    translate: var(--mx, -100vw) var(--my, 0);
+  }
+  .row a:hover .thumb { opacity: 1; scale: 1; rotate: 4deg; }
+
+  .empty { padding-block: 3rem; }
+
+  @media (max-width: 900px) {
+    .row a { grid-template-columns: 2.5rem 1fr auto; }
+    .c, .g { display: none; }
+    .thumb { display: none; }
+  }
+</style>
+
+<script>
+  // Filtering
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-tags]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      rows.forEach((row) => {
+        const match = f === 'all' || row.dataset.tags!.split('|').includes(f);
+        row.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }),
+  );
+
+  // Preview follows pointer (offset so it doesn't cover the title)
+  const list = document.querySelector<HTMLElement>('[data-list]');
+  list?.addEventListener('pointermove', (e) => {
+    list.style.setProperty('--mx', `${e.clientX + 30}px`);
+    list.style.setProperty('--my', `${e.clientY - 160}px`);
+  }, { passive: true });
+</script>

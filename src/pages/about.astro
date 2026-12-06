@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Marquee from '../components/Marquee.astro';
+import { SITE } from '../site';
+
+const services = [
+  { title: 'Brand identity', text: 'Logos that move, systems that flex, and guidelines people actually read.', color: 'var(--acid)', tilt: -3 },
+  { title: 'Interfaces', text: 'Websites and product UI with personality and solid usability underneath.', color: 'var(--bubble)', tilt: 2 },
+  { title: 'Motion', text: 'Logo animations, launch films and UI micro-interactions.', color: 'var(--pop)', tilt: -1.5 },
+  { title: 'Type & code', text: 'Custom typefaces, variable fonts and generative tools for your team.', color: 'var(--volt)', tilt: 3 },
+];
+const clients = ['Plush Robotics', 'Night Bloom', 'Museum of Lost Maps', 'Forno Bravo', 'Paper Planet', 'Lua Ferro', 'Studio Hum', 'Kiosk FM'];
+const timeline = [
+  { year: '2023–now', what: 'Independent, working with studios and brands worldwide' },
+  { year: '2019–23', what: 'Senior designer at a digital agency (placeholder)' },
+  { year: '2018', what: 'BA in Communication Design (placeholder)' },
+];
+---
+
+<BaseLayout title="About" description={`About ${SITE.name}, ${SITE.role.toLowerCase()}.`}>
+  <section class="intro wrap">
+    <p class="label">( About )</p>
+    <h1>
+      Hi, I'm {SITE.firstName}
+      <span class="face" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" /><circle class="eye" cx="36" cy="42" r="6" /><circle class="eye" cx="64" cy="42" r="6" /><path d="M30 60q20 20 40 0" /></svg>
+      </span>
+      <br />I make brands <span class="hl">feel</span> like something.
+    </h1>
+    <div class="bio">
+      <div class="portrait" data-reveal>
+        <!-- Replace with a real photo: <img src="/portrait.jpg" alt="Portrait of ..." /> -->
+        <span class="mono">Your portrait here</span>
+      </div>
+      <div class="text" data-reveal style="--reveal-delay:150ms">
+        <p>
+          {SITE.name} is an independent digital designer based in {SITE.location.split(' ')[0]}. I work with startups, cultural
+          institutions and musicians who want their work to be remembered.
+        </p>
+        <p>
+          My process is half rigour and half play. Strategy and systems come first. Then I break them on purpose, until something
+          feels alive. <em>(Placeholder bio. Make it yours.)</em>
+        </p>
+        <a class="pill" href="/cv.pdf">Download CV ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services wrap" aria-labelledby="services-title">
+    <p class="label">( What I do )</p>
+    <h2 id="services-title" class="visually-hidden">Services</h2>
+    <ul>
+      {services.map((s, i) => (
+        <li style={`--c:${s.color}; --t:${s.tilt}deg; --reveal-rot:${s.tilt * 3}deg; --reveal-delay:${i * 100}ms`} data-reveal>
+          <span class="mono">0{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Marquee items={clients} tone="accent-2" tilt={2} speed={35} />
+
+  <section class="timeline wrap" aria-labelledby="tl-title">
+    <p class="label">( Path so far )</p>
+    <h2 id="tl-title" class="visually-hidden">Experience</h2>
+    <ol>
+      {timeline.map((t) => (
+        <li data-reveal><span class="mono">{t.year}</span><span>{t.what}</span></li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { padding-top: 9rem; }
+  h1 { font-size: var(--step-4); margin-top: 1.5rem; max-width: 16ch; }
+  .hl { background: var(--accent); padding: 0 0.15em; border-radius: 0.2em; font-style: italic; font-weight: 300; }
+  .face { display: inline-block; width: 0.9em; vertical-align: -0.1em; animation: wobble 4s ease-in-out infinite; }
+  .face svg { fill: var(--bubble); stroke: var(--fg); stroke-width: 5; stroke-linecap: round; }
+  .face path { fill: none; }
+  .face .eye { fill: var(--fg); stroke: none; }
+
+  .bio { display: grid; grid-template-columns: 1fr 1.3fr; gap: var(--gutter); margin-top: 4rem; align-items: start; }
+  .portrait {
+    aspect-ratio: 4/5; border: var(--border); border-radius: 50% 50% var(--radius) var(--radius);
+    background:
+      radial-gradient(circle at 30% 30%, var(--accent) 0 18%, transparent 19%),
+      repeating-linear-gradient(-45deg, var(--fg) 0 2px, transparent 2px 14px),
+      var(--bubble);
+    display: grid; place-items: end center; padding: 1.5rem;
+    box-shadow: var(--shadow-hard); rotate: -2deg;
+  }
+  .portrait span { background: var(--paper); border: var(--border); border-radius: var(--radius-pill); padding: 0.3rem 0.8rem; }
+  .text { font-size: var(--step-1); line-height: 1.4; display: grid; gap: 1em; justify-items: start; }
+  .text em { opacity: 0.6; }
+
+  .services { padding-block: var(--section) 6rem; }
+  .services ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem var(--gutter); margin-top: 3rem; }
+  .services li {
+    background: var(--c); color: var(--ink);
+    border: var(--border); border-radius: var(--radius); padding: 1.5rem;
+    rotate: var(--t); box-shadow: var(--shadow-hard);
+    transition: rotate 400ms var(--ease-bounce), translate 400ms var(--ease-bounce);
+    min-height: 16rem; display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .services li:nth-child(4) { color: var(--paper); }
+  .services li:hover { rotate: 0deg; translate: 0 -8px; }
+  .services h3 { font-size: var(--step-2); margin-top: auto; }
+
+  .timeline { padding-top: var(--section); }
+  .timeline ol { list-style: none; padding: 0; margin-top: 2rem; }
+  .timeline li {
+    display: grid; grid-template-columns: 10rem 1fr; gap: 1rem;
+    padding-block: 1.2rem; border-bottom: var(--border); font-size: var(--step-1);
+  }
+
+  @media (max-width: 800px) {
+    .bio { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site';
+---
+
+<BaseLayout title="Contact" description={`Get in touch with ${SITE.name}.`} bareFooter>
+  <section class="contact wrap">
+    <p class="label">( Contact )</p>
+    <h1>
+      Say <span class="bubble">hi</span><span class="wave" aria-hidden="true">👋</span>
+    </h1>
+
+    <button class="email" data-copy={SITE.email} data-cursor="copy!">
+      <span class="addr">{SITE.email}</span>
+      <span class="hint mono" aria-live="polite" data-copy-hint>Click to copy</span>
+    </button>
+
+    <div class="cols">
+      <div>
+        <p class="mono k">What I'm into</p>
+        <p>Brand identities, websites, motion systems and anything that needs a bit of play. Small budgets with big ideas are welcome.</p>
+      </div>
+      <div>
+        <p class="mono k">Elsewhere</p>
+        <ul>
+          {SITE.socials.map((s) => (
+            <li><a href={s.href} target="_blank" rel="noopener noreferrer" data-magnetic="0.2">{s.label} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="mono k">Based in</p>
+        <p>{SITE.location}<br />Usually online 10:00–18:00 WET</p>
+      </div>
+    </div>
+    <span class="sticker contact-sticker" aria-hidden="true">No<br />boring<br />briefs ✺</span>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { padding-top: 9rem; position: relative; min-height: 80svh; }
+  h1 { font-size: var(--step-giant); text-transform: uppercase; letter-spacing: -0.06em; margin-top: 1rem; }
+  .bubble { color: var(--accent-2); font-style: italic; font-weight: 300; }
+  .wave { display: inline-block; font-size: 0.6em; transform-origin: 70% 70%; animation: wave 2s ease-in-out infinite; }
+  @keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20%, 40% { rotate: -10deg; } }
+
+  .email {
+    display: block; width: 100%; text-align: left;
+    margin-top: 2rem; padding: 2rem var(--gutter);
+    background: var(--accent); color: var(--ink);
+    border: var(--border); border-radius: 2rem; box-shadow: var(--shadow-hard);
+    transition: rotate 400ms var(--ease-bounce), box-shadow 300ms;
+  }
+  .email:hover { rotate: -1deg; box-shadow: 12px 12px 0 var(--fg); }
+  .email:active { rotate: 0deg; box-shadow: 2px 2px 0 var(--fg); }
+  .addr { display: block; font-size: clamp(1.5rem, 0.5rem + 5vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; word-break: break-all; line-height: 1; }
+  .hint { display: block; margin-top: 1rem; }
+
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem var(--gutter); margin-top: 4rem; }
+  .cols > div { border-top: var(--border); padding-top: 0.8rem; }
+  .k { opacity: 0.6; margin-bottom: 0.6rem; }
+  ul { list-style: none; padding: 0; display: grid; gap: 0.3rem; }
+  ul a { font-weight: 700; font-size: var(--step-1); text-decoration: none; display: inline-block; transition: translate 300ms var(--ease-out); }
+  ul a:hover { color: var(--accent-2); }
+  .contact-sticker { position: absolute; right: var(--gutter); top: 8rem; animation: wobble 5s ease-in-out infinite; }
+  @media (max-width: 700px) { .contact-sticker { display: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const hint = document.querySelector<HTMLElement>('[data-copy-hint]');
+  btn?.addEventListener('click', async () => {
+    const email = btn.dataset.copy!;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (hint) hint.textContent = 'Copied! ✺ Talk soon';
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+    setTimeout(() => { if (hint) hint.textContent = 'Click to copy'; }, 2500);
+  });
+</script>

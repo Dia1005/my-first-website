@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroName from '../components/HeroName.astro';
+import HeroCanvas from '../components/HeroCanvas.astro';
+import Marquee from '../components/Marquee.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE } from '../site';
+
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout>
+  <!-- 01 HERO ------------------------------------------------------ -->
+  <section class="hero">
+    <HeroCanvas />
+    <div class="hero-inner wrap">
+      <p class="intro mono" data-reveal>
+        ✺ {SITE.role}<br />{SITE.location}
+      </p>
+      <HeroName lines={[SITE.firstName, SITE.lastName]} />
+      <div class="hero-foot">
+        <p class="tagline" data-reveal style="--reveal-delay:300ms">
+          I design <mark>loud identities</mark>, <em>strange</em> interfaces and type that refuses to sit still.
+        </p>
+        <a class="pill" href="/work/" data-magnetic>See the work ↓</a>
+      </div>
+      <span class="sticker hero-sticker" aria-hidden="true">Currently<br />booking<br />Spring '27</span>
+    </div>
+  </section>
+
+  <Marquee items={SITE.disciplines} tone="accent" tilt={-2} />
+  <Marquee items={['Branding', 'Websites', 'Motion', 'Typefaces', 'Weird stuff']} tone="ink" tilt={1.5} reverse speed={40} />
+
+  <!-- 02 SELECTED WORK -------------------------------------------- -->
+  <section class="work wrap" aria-labelledby="work-title">
+    <p class="label">( 01 — Selected work )</p>
+    <div class="work-head">
+      <h2 id="work-title" data-reveal>Things I<br /><span class="outline">made</span> lately</h2>
+      <a href="/work/" class="pill">All projects →</a>
+    </div>
+    <div class="grid">
+      {featured.map((project, i) => <ProjectCard project={project} index={i} />)}
+    </div>
+  </section>
+
+  <!-- 03 ABOUT TEASER --------------------------------------------- -->
+  <section class="teaser wrap" aria-labelledby="teaser-title">
+    <p class="label">( 02 — Hello )</p>
+    <h2 id="teaser-title" class="statement" data-reveal>
+      A one-person studio <span class="chip chip-a">✺ obsessed</span> with the space where
+      <span class="chip chip-b">brand</span> meets <span class="chip chip-c">code</span> and
+      things get a little <em>wobbly</em>.
+    </h2>
+    <a href="/about/" class="pill">More about me →</a>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    padding-block: 7rem 3rem;
+  }
+  .hero-inner { position: relative; z-index: 1; width: 100%; }
+  .intro { margin-bottom: 2rem; }
+  .hero-foot {
+    display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .tagline { font-size: var(--step-2); line-height: 1.1; max-width: 22ch; font-weight: 500; letter-spacing: -0.02em; }
+  mark { background: var(--fg); color: var(--accent); padding: 0 0.2em; border-radius: 0.2em; }
+  .tagline em { font-variation-settings: 'wdth' 75; font-weight: 300; }
+  .hero-sticker { position: absolute; right: calc(var(--gutter) + 4vw); top: -1rem; animation: wobble 6s ease-in-out infinite; }
+
+  /* Work */
+  .work { padding-top: var(--section); }
+  .work-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; margin-block: 2rem 4rem; }
+  .work-head h2 { font-size: var(--step-4); }
+  .outline { color: var(--accent-2); font-weight: 300; font-style: italic; font-variation-settings: 'wdth' 75; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5rem var(--gutter);
+  }
+  /* Broken, asymmetric grid */
+  .grid > :global(:nth-child(4n + 1)) { grid-column: 1 / span 6; }
+  .grid > :global(:nth-child(4n + 2)) { grid-column: 8 / span 5; margin-top: 10rem; }
+  .grid > :global(:nth-child(4n + 3)) { grid-column: 2 / span 5; }
+  .grid > :global(:nth-child(4n + 4)) { grid-column: 7 / span 6; margin-top: 6rem; }
+
+  /* Teaser */
+  .teaser { padding-top: var(--section); }
+  .statement { font-size: var(--step-3); line-height: 1.1; font-weight: 600; margin-block: 2rem 2.5rem; max-width: 24ch; }
+  .statement em { font-weight: 300; font-variation-settings: 'wdth' 75; }
+  .chip {
+    display: inline-block; padding: 0 0.3em; border: var(--border); border-radius: var(--radius-pill);
+    font-size: 0.85em; line-height: 1.15; transition: rotate 400ms var(--ease-bounce);
+  }
+  .chip:hover { rotate: 0deg !important; }
+  .chip-a { background: var(--accent); rotate: -4deg; }
+  .chip-b { background: var(--bubble); rotate: 3deg; }
+  .chip-c { background: var(--accent-2); color: var(--paper); rotate: -2deg; }
+
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; gap: 4rem; }
+    .grid > :global(*) { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+    .hero-sticker { top: -6rem; right: var(--gutter); width: 6.5rem; }
+  }
+</style>
