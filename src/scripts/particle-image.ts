@@ -38,7 +38,6 @@ export function mountParticleImage(root: HTMLElement) {
   let W = 0, H = 0, dpr = 1;
   let rect = { x: 0, y: 0, w: 0, h: 0 }; // where the image is drawn (object-fit: cover)
   let n = 0;
-  let box = { x0: 0, y0: 0, x1: 1, y1: 1 }; // bounds of the subject (bright pixels)
   let hx = new Float32Array(0), hy = hx, br = hx, uu = hx, dist = hx, seed = hx;
 
   // Floating dust
@@ -46,15 +45,10 @@ export function mountParticleImage(root: HTMLElement) {
   const dust = Array.from({ length: DUST }, () => ({ x: Math.random(), y: Math.random(), s: 0.2 + Math.random() * 0.8 }));
 
   /** u: position of a point along the wave axis (0 = where dissolving starts). */
-  // The wave runs across the subject itself, not the whole frame.
-  const axisU = (x: number, y: number) => {
-    const bw = box.x1 - box.x0 || 1, bh = box.y1 - box.y0 || 1;
-    return dir === 'left' ? (x - box.x0) / bw : dir === 'right' ? (box.x1 - x) / bw : dir === 'up' ? (y - box.y0) / bh : (box.y1 - y) / bh;
-  };
-  const axisPoint = (u: number): [number, number] => {
-    const bw = box.x1 - box.x0, bh = box.y1 - box.y0;
-    return dir === 'left' ? [box.x0 + u * bw, 0] : dir === 'right' ? [box.x1 - u * bw, 0] : dir === 'up' ? [0, box.y0 + u * bh] : [0, box.y1 - u * bh];
-  };
+  const axisU = (x: number, y: number) =>
+    dir === 'left' ? x / W : dir === 'right' ? 1 - x / W : dir === 'up' ? y / H : 1 - y / H;
+  const axisPoint = (u: number): [number, number] =>
+    dir === 'left' ? [u * W, 0] : dir === 'right' ? [(1 - u) * W, 0] : dir === 'up' ? [0, u * H] : [0, (1 - u) * H];
 
   const layout = () => {
     const r = root.getBoundingClientRect();
@@ -77,7 +71,7 @@ export function mountParticleImage(root: HTMLElement) {
     const octx = off.getContext('2d', { willReadFrequently: true })!;
     octx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
     const src = octx.getImageData(0, 0, W, H).data;
-    const target = small ? 16000 : 42000;
+    const target = small ? 7000 : 16000;
     const step = Math.max(1, Math.ceil(Math.sqrt((W * H * 0.3) / target)));
     const ax: number[] = [], ay: number[] = [], ab: number[] = [];
     for (let y = 0; y < H; y += step) {
@@ -85,15 +79,11 @@ export function mountParticleImage(root: HTMLElement) {
         const px = Math.min(W - 1, x + ((Math.random() * step) | 0));
         const py = Math.min(H - 1, y + ((Math.random() * step) | 0));
         const b = src[(py * W + px) * 4] / 255;
-        if (b < 0.07 || Math.random() > b * 2.2) continue;
+        if (b < 0.09 || Math.random() > b * 1.6) continue;
         ax.push(px); ay.push(py); ab.push(b);
       }
     }
     n = ax.length;
-    if (n) {
-      const q = (arr: number[], f: number) => { const v = [...arr].sort((a, b) => a - b); return v[Math.floor((v.length - 1) * f)]; };
-      box = { x0: q(ax, 0.02), x1: q(ax, 0.98), y0: q(ay, 0.02), y1: q(ay, 0.98) };
-    }
     hx = Float32Array.from(ax); hy = Float32Array.from(ay); br = Float32Array.from(ab);
     uu = new Float32Array(n); dist = new Float32Array(n); seed = new Float32Array(n);
     const reach = Math.max(W, H);
@@ -108,8 +98,6 @@ export function mountParticleImage(root: HTMLElement) {
   const INTRO = 2600, HOLD = 3800, OUT = 3200, REST = 1400, BACK = 3000;
   const LOOP = HOLD + OUT + REST + BACK;
   let started = -1;
-  // The first-visit preloader covers the page for ~1 s: let the assembly start after it.
-  const lead = document.documentElement.classList.contains('show-preloader') ? 1100 : 0;
   const frontAt = (t: number) => {
     const full = 1 + EDGE;
     if (t < INTRO) return full * (1 - ease(t / INTRO));
@@ -135,8 +123,8 @@ export function mountParticleImage(root: HTMLElement) {
   const R = () => Math.max(70, Math.min(W, H) * (fine ? 0.16 : 0.22));
 
   const draw = (now: number) => {
-    if (started < 0) started = now + lead;
-    const t = Math.max(0, now - started);
+    if (started < 0) started = now;
+    const t = now - started;
 
     // Scroll-out scatter: as the block leaves through the top, more of it dissolves.
     const top = root.getBoundingClientRect().top;
@@ -190,8 +178,8 @@ export function mountParticleImage(root: HTMLElement) {
           const l = Math.sqrt(dd) || 1;
           q = (1 - l / rad) * pIn;
           q *= q * (3 - 2 * q);
-          ox = (dx / l) * q * rad * 0.9;
-          oy = (dy / l) * q * rad * 0.9;
+          ox = (dx / l) * q * rad * 0.55;
+          oy = (dy / l) * q * rad * 0.55;
           if (q > p) p = q * 0.95;
         }
       }
@@ -202,14 +190,10 @@ export function mountParticleImage(root: HTMLElement) {
       const x = hx[i] + vx * m - vy * wob + ox + Math.cos(s + time * 1.7) * p * 3;
       const y = hy[i] + vy * m + vx * wob + oy + Math.sin(s + time * 1.3) * p * 3;
       if (x < 0 || y < 0 || x >= W || y >= H) continue;
-      const a = Math.min(1, br[i] * 1.5) * (p < 0.06 ? p / 0.06 : 1) * (1 - 0.3 * p) * 255;
+      const a = br[i] * (p < 0.08 ? p / 0.08 : 1) * (1 - 0.55 * p) * 255;
       const k = (((y | 0) * W + (x | 0)) << 2);
       d[k] = d[k + 1] = d[k + 2] = 255;
       d[k + 3] = Math.min(255, d[k + 3] + a);
-      if (br[i] > 0.45 && x < W - 1) { // bright points get a little weight
-        d[k + 4] = d[k + 5] = d[k + 6] = 255;
-        d[k + 7] = Math.min(255, d[k + 7] + a * 0.7);
-      }
     }
     pctx.putImageData(pdata, 0, 0);
     ctx.drawImage(pcanvas, 0, 0, W, H);
