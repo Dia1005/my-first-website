@@ -88,3 +88,21 @@ document.addEventListener('click', (e) => {
   const name = el?.dataset.track as AnalyticsEvent | undefined;
   if (name) track(name);
 });
+
+/* Page transitions -------------------------------------------------------- */
+// Internal links: fade the page out, then navigate explicitly. Navigation itself never
+// depends on the animation (it happens on a timer), so a tap always leads somewhere.
+const isInternal = (a: HTMLAnchorElement) =>
+  a.origin === location.origin && !a.hasAttribute('download') && (!a.target || a.target === '_self') &&
+  !(a.pathname === location.pathname && a.hash);
+document.addEventListener('click', (e) => {
+  if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+  if (!a || !isInternal(a)) return;
+  e.preventDefault();
+  const href = a.href;
+  document.body.classList.add('is-leaving');
+  window.setTimeout(() => location.assign(href), 320);
+});
+// Coming back through the history cache: show the page again.
+window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));

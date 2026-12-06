@@ -26,6 +26,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 body.is-locked { overflow: hidden; }
+/* Taps act at once (no double-tap-zoom wait on iOS) */
+a, button, summary, label, [role='button'] { touch-action: manipulation; }
 
 /* Film grain + vignette (§11.5) */
 body::before {
