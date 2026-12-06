@@ -24,8 +24,8 @@ const { caption, ...img } = Astro.props;
   .band {
     position: relative;
     height: clamp(22rem, 52vw, 46rem);
-    background: var(--c-black);
-    border-block: 1px solid var(--c-border);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
   }
   .band__cap { position: absolute; left: var(--gutter); bottom: 1rem; }
 </style>

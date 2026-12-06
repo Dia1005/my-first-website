@@ -63,6 +63,13 @@
   --dur-fast: 200ms;
   --dur: 450ms;
   --dur-slow: 1100ms;
+  /* Breathing: one rhythm for the whole site. Slow inhale, longer exhale (~10 breaths a minute) */
+  --breath: 6.4s;
+  --ease-breath: cubic-bezier(0.37, 0, 0.18, 1);
+  --ease-organic: cubic-bezier(0.22, 0.61, 0.24, 1);
+
+  /* Hairline that fades at both ends: dividers never cut the page like a seam */
+  --hair: linear-gradient(90deg, transparent, var(--c-border) 14%, var(--c-border) 86%, transparent);
 
   --z-header: 100;
   --z-menu: 200;

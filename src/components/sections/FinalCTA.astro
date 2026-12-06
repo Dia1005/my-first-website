@@ -31,8 +31,8 @@ const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
 <style>
   .final {
     position: relative;
-    background: radial-gradient(120% 80% at 80% 0%, var(--c-graphite) 0%, var(--c-charcoal) 45%, var(--c-black) 100%);
-    border-top: 1px solid var(--c-border);
+    /* Same black as everything above: the light comes from the figure itself */
+    background: var(--c-black);
     overflow: hidden;
   }
   .final__visual {
@@ -44,19 +44,7 @@ const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
     mask-image: linear-gradient(to right, transparent 0%, #000 45%);
   }
   @media (max-width: 767px) { .final__visual { opacity: 0.35; } }
-  .final__cross {
-    position: absolute;
-    top: 0; bottom: 0; right: 18%;
-    width: 1px;
-    background: linear-gradient(var(--c-border), transparent);
-  }
-  .final__cross::after {
-    content: '';
-    position: absolute;
-    top: 32%; right: -40vw;
-    width: 80vw; height: 1px;
-    background: linear-gradient(90deg, transparent, var(--c-border), transparent);
-  }
+  .final__cross { display: none; }
   .final__inner { position: relative; display: grid; gap: var(--space-l); padding-block: var(--space-section); }
   .final__title { font-size: clamp(2.5rem, 0.4rem + 8vw, 8.5rem); }
   .final__title .line:nth-child(2) > span { color: var(--c-gray); padding-left: 1.2em; }

@@ -1,43 +1,53 @@
 /* Motion system (PROJECT.md §10). "Less, but better." */
 
-/* Short cross-document fade between pages (no JS, history-safe) */
+/* Pages flow into each other: one slow exhale / inhale, no cut (no JS, history-safe) */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 220ms var(--ease-in-out) both vt-out; }
-::view-transition-new(root) { animation: 380ms var(--ease-out) both vt-in; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
+::view-transition-old(root) { animation: 520ms var(--ease-breath) both vt-out; }
+::view-transition-new(root) { animation: 820ms var(--ease-organic) 120ms both vt-in; }
+@keyframes vt-out { to { opacity: 0; filter: blur(6px); transform: scale(0.992); } }
+@keyframes vt-in { from { opacity: 0; filter: blur(8px); transform: scale(1.008); } }
 
-/* Reveal on scroll. Hidden state only applies once JS is confirmed running (.js). */
+/* Breathing (one rhythm for the whole site) */
+@keyframes breathe-glow {
+  0%, 100% { opacity: 0.55; }
+  40% { opacity: 1; }
+}
+
+/* Reveal on scroll: things surface like breath on glass, never pop.
+   Hidden state only applies once JS is confirmed running (.js). */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(1.75rem);
-  transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+  transform: translateY(1.25rem);
+  filter: blur(6px);
+  transition: opacity 1400ms var(--ease-organic), transform 1600ms var(--ease-organic), filter 1400ms var(--ease-organic);
   transition-delay: var(--delay, 0ms);
 }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
-/* Clip / image reveal */
+/* Image reveal: emerges out of the dark and settles, no wipe edge */
 .js [data-reveal='clip'] {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path var(--dur-slow) var(--ease-out);
+  opacity: 0;
+  transform: scale(1.04);
+  filter: blur(14px);
+  transition: opacity 1800ms var(--ease-organic), transform 2400ms var(--ease-organic), filter 1800ms var(--ease-organic);
   transition-delay: var(--delay, 0ms);
 }
-.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
+.js [data-reveal='clip'].is-in { opacity: 1; transform: none; filter: none; }
 
 /* Text mask reveal, line by line: <span class="line"><span>Text</span></span> */
 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .line > span { display: block; }
 .js [data-reveal='lines'] { opacity: 1; transform: none; }
+.js [data-reveal='lines'] { filter: none; }
 .js [data-reveal='lines'] .line > span {
-  transform: translateY(105%);
-  transition: transform 1000ms var(--ease-out);
+  opacity: 0;
+  transform: translateY(70%);
+  transition: transform 1400ms var(--ease-organic), opacity 1200ms var(--ease-organic);
 }
-.js [data-reveal='lines'] .line:nth-child(2) > span { transition-delay: 90ms; }
-.js [data-reveal='lines'] .line:nth-child(3) > span { transition-delay: 180ms; }
-.js [data-reveal='lines'] .line:nth-child(4) > span { transition-delay: 270ms; }
-.js [data-reveal='lines'].is-in .line > span { transform: none; }
+.js [data-reveal='lines'] .line:nth-child(2) > span { transition-delay: 140ms; }
+.js [data-reveal='lines'] .line:nth-child(3) > span { transition-delay: 280ms; }
+.js [data-reveal='lines'] .line:nth-child(4) > span { transition-delay: 420ms; }
+.js [data-reveal='lines'].is-in .line > span { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -48,6 +58,6 @@
     scroll-behavior: auto !important;
   }
   body::before { animation: none; }
-  .js [data-reveal], .js [data-reveal='lines'] .line > span { opacity: 1; transform: none; clip-path: none; }
+  .js [data-reveal], .js [data-reveal='lines'] .line > span { opacity: 1; transform: none; filter: none; }
   @view-transition { navigation: none; }
 }

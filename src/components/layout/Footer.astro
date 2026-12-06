@@ -47,7 +47,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer { border-top: 1px solid var(--c-border); padding-top: var(--space-xl); background: var(--c-black); overflow: hidden; }
+  .footer { padding-top: var(--space-xl); background: var(--c-black); overflow: hidden; }
   .footer__top {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -95,7 +95,6 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     padding-block: 1.5rem max(1.5rem, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--c-border);
     margin-top: var(--space-m);
   }
   .footer__up { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; color: var(--c-gray); }

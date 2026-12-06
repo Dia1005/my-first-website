@@ -36,15 +36,12 @@ body::before {
   pointer-events: none;
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
+  /* Grain drifts slowly instead of flickering */
+  animation: grain 24s linear infinite alternate;
 }
 @keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-6%, 4%, 0); }
 }
 
 h1, h2, h3, h4 {
@@ -118,8 +115,8 @@ strong { font-weight: 600; color: var(--c-white); }
 .idx::before { content: '[\00a0'; color: var(--c-muted); }
 .idx::after { content: '\00a0]'; color: var(--c-muted); }
 
-/* Hairline rule */
-.rule { height: 1px; background: var(--c-border); border: 0; }
+/* Hairline rule, fading at both ends */
+.rule { height: 1px; background: var(--hair); border: 0; }
 
 /* Corner crop marks for "tracking frames" */
 .crop { position: relative; }

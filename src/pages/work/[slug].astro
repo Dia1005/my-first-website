@@ -97,14 +97,14 @@ const blocks = [
   .cs-cover img { width: 100%; border-radius: var(--r-l); }
   .cs-blocks { display: grid; gap: var(--space-l); }
   @media (min-width: 900px) { .cs-blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .cs-block { display: grid; gap: 0.75rem; border-top: 1px solid var(--c-border); padding-top: 1rem; }
+  .cs-block { display: grid; gap: 0.75rem; border-top: 1px solid transparent; border-image: var(--hair) 1; padding-top: 1rem; }
   .cs-block p { color: var(--c-gray); }
-  .cs-solutions ol { margin-top: var(--space-l); display: grid; border-top: 1px solid var(--c-border); }
-  .cs-solutions li { display: flex; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--c-border); font-size: var(--fs-lg); }
+  .cs-solutions ol { margin-top: var(--space-l); display: grid; border-top: 1px solid transparent; border-image: var(--hair) 1; }
+  .cs-solutions li { display: flex; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; font-size: var(--fs-lg); }
   .cs-gallery { display: grid; gap: var(--col-gap); }
   .cs-gallery img { width: 100%; border-radius: var(--r-l); }
   .cs-responsive div { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--col-gap); margin-top: 1rem; }
   .cs-responsive img { border-radius: var(--r-m); }
-  .cs-next { display: grid; gap: 1rem; padding-block: var(--space-xl); border-top: 1px solid var(--c-border); }
+  .cs-next { display: grid; gap: 1rem; padding-block: var(--space-xl); }
   .cs-next:hover .h1 { color: var(--c-gray); }
 </style>

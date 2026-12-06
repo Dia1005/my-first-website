@@ -51,6 +51,7 @@ const { hero } = HOME;
     padding-top: var(--header-h);
     overflow: hidden;
     isolation: isolate;
+    background: var(--c-black);
   }
 
   /* The face is part of the composition: right-hand column, faded into the black */
@@ -75,7 +76,6 @@ const { hero } = HOME;
     right: var(--gutter);
     width: min(38vw, 640px);
     height: calc(100% - var(--header-h) - 7rem);
-    border: 1px dashed rgba(240, 240, 238, 0.09);
     pointer-events: none;
   }
   .hero__tag { position: absolute; top: -0.65rem; right: 1rem; padding-inline: 0.5rem; background: var(--c-black); color: var(--c-muted); }
@@ -107,7 +107,6 @@ const { hero } = HOME;
     align-items: center;
     gap: 1rem;
     padding-block: 1.25rem max(1.25rem, env(safe-area-inset-bottom));
-    border-top: 1px solid var(--c-border);
   }
   .hero__bar > :global(:last-child) { justify-self: end; }
   .hero__scroll { display: inline-flex; align-items: center; gap: 0.75rem; }
@@ -118,7 +117,7 @@ const { hero } = HOME;
     left: 0; top: -50%;
     width: 1px; height: 50%;
     background: var(--c-text);
-    animation: scroll-hint 2.2s var(--ease-in-out) infinite;
+    animation: scroll-hint var(--breath) var(--ease-breath) infinite;
   }
   @keyframes scroll-hint { to { top: 100%; } }
 

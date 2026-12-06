@@ -34,13 +34,13 @@ import ParticleImage from '../components/effects/ParticleImage.astro';
     mask-image: linear-gradient(to right, transparent 0%, #000 40%);
   }
   @media (max-width: 767px) { .nf__visual { width: 100%; opacity: 0.45; } }
-  .nf { isolation: isolate; position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
-  .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; border: 1px dashed rgba(240, 240, 238, 0.08); pointer-events: none; }
+  .nf { isolation: isolate; background: var(--c-black); position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
+  .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; pointer-events: none; }
   .nf__tag { position: absolute; top: 0.75rem; left: 1rem; }
   .nf__box { position: absolute; border: 1px solid var(--c-muted); }
   .nf__box--a { width: 42px; height: 28px; top: 24%; right: 18%; }
   .nf__box--b { width: 60px; height: 40px; bottom: 22%; right: 34%; }
-  .nf__line { position: absolute; top: 24%; right: 18%; width: 16%; height: 1px; border-top: 1px dashed var(--c-border); transform-origin: right; transform: rotate(-24deg); }
+  .nf__line { display: none; }
   .nf__code {
     font-family: var(--font-display);
     font-weight: 800;

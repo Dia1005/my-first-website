@@ -50,7 +50,6 @@ import { PROCESS } from '../data/process';
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-m);
     padding-block: var(--space-l);
-    border-top: 1px solid var(--c-border);
   }
   .stage__node {
     position: absolute;
@@ -62,8 +61,8 @@ import { PROCESS } from '../data/process';
   }
   .stage__head { display: grid; gap: 0.5rem; align-content: start; }
   .stage__title { font-size: var(--fs-h2); font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.95; }
-  .stage__items { display: grid; border-top: 1px solid var(--c-border); align-self: start; }
-  .stage__items li { padding-block: 0.875rem; border-bottom: 1px solid var(--c-border); color: var(--c-gray); font-size: var(--fs-lg); }
+  .stage__items { display: grid; border-top: 1px solid transparent; border-image: var(--hair) 1; align-self: start; }
+  .stage__items li { padding-block: 0.875rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; color: var(--c-gray); font-size: var(--fs-lg); }
   .stage__items li::before { content: '+ '; color: var(--c-muted); font-family: var(--font-mono); }
 
   @media (min-width: 1024px) {

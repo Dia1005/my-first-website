@@ -114,7 +114,6 @@ import { FAQ } from '../data/faq';
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-m);
     padding-block: var(--space-xl);
-    border-top: 1px solid var(--c-border);
     scroll-margin-top: var(--header-h);
   }
   @media (min-width: 1024px) { .svc { grid-template-columns: 3fr 9fr; } }
@@ -124,8 +123,8 @@ import { FAQ } from '../data/faq';
   .svc__desc { font-size: var(--fs-lg); line-height: 1.5; max-width: 42ch; }
   .svc__lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-l); width: 100%; margin-top: var(--space-s); }
   @media (min-width: 768px) { .svc__lists { grid-template-columns: 1fr 1fr; } }
-  .svc__lists h3 { padding-bottom: 0.75rem; border-bottom: 1px solid var(--c-border); }
-  .svc__lists li { padding-block: 0.75rem; border-bottom: 1px solid var(--c-border); color: var(--c-gray); }
+  .svc__lists h3 { padding-bottom: 0.75rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; }
+  .svc__lists li { padding-block: 0.75rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; color: var(--c-gray); }
   .svc__lists li::before { content: '— '; color: var(--c-muted); }
 
   .block-title { margin-top: var(--space-l); }
@@ -133,9 +132,8 @@ import { FAQ } from '../data/faq';
   .types {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
     margin-top: var(--space-xl);
-    border-top: 1px solid var(--c-border);
-    border-left: 1px solid var(--c-border);
   }
   @media (min-width: 1024px) { .types { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .types li {
@@ -144,9 +142,9 @@ import { FAQ } from '../data/faq';
     gap: 2.5rem;
     min-height: 11rem;
     padding: 1.25rem;
-    border-right: 1px solid var(--c-border);
-    border-bottom: 1px solid var(--c-border);
-    transition: background var(--dur);
+    border-radius: var(--r-l);
+    background: radial-gradient(120% 90% at 0% 0%, rgba(240, 240, 238, 0.04), transparent 70%);
+    transition: background 900ms var(--ease-breath);
   }
   .types li:hover { background: var(--c-charcoal); }
   .types__title { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.5rem); letter-spacing: -0.03em; line-height: 1.1; }
@@ -166,7 +164,7 @@ import { FAQ } from '../data/faq';
     display: grid;
     gap: 0.75rem;
     padding: 1.25rem 1.25rem 1.25rem 0;
-    border-top: 1px solid var(--c-border);
+    border-top: 1px solid transparent; border-image: var(--hair) 1;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: var(--fs-h3);
@@ -181,8 +179,8 @@ import { FAQ } from '../data/faq';
     color: var(--c-muted);
   }
 
-  .faq { margin-top: var(--space-xl); border-top: 1px solid var(--c-border); }
-  .faq details { border-bottom: 1px solid var(--c-border); }
+  .faq { margin-top: var(--space-xl); border-top: 1px solid transparent; border-image: var(--hair) 1; }
+  .faq details { border-bottom: 1px solid transparent; border-image: var(--hair) 1; }
   .faq summary {
     display: flex;
     justify-content: space-between;

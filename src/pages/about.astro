@@ -14,7 +14,7 @@ import { ABOUT } from '../data/content';
 
   <!-- Introduction + personal visual -->
   <section class="intro container" aria-labelledby="intro-title">
-    <figure class="intro__visual crop" data-reveal="clip">
+    <figure class="intro__visual" data-reveal="clip">
       <ParticleImage src="/images/visuals/profile.webp" video="/videos/profile.mp4" width={1200} height={1607} dir="left" amount={0.6} fx={0.6} />
       <figcaption class="mono muted">{ABOUT.visualNote}</figcaption>
     </figure>
@@ -64,13 +64,16 @@ import { ABOUT } from '../data/content';
   .intro__visual {
     position: relative;
     aspect-ratio: 4 / 5;
-    background: var(--c-charcoal);
-    border: 1px solid var(--c-border);
+    background: var(--c-black);
+  }
+  /* The portrait melts into the page: no frame, no edge */
+  .intro__visual :global(.pimg) {
+    -webkit-mask-image: radial-gradient(78% 72% at 55% 45%, #000 50%, transparent 100%);
+    mask-image: radial-gradient(78% 72% at 55% 45%, #000 50%, transparent 100%);
   }
   .intro__visual figcaption {
     position: absolute; left: 0; right: 0; bottom: 0;
     padding: 2.5rem 1rem 1rem;
-    background: linear-gradient(to top, rgba(8, 8, 8, 0.92) 30%, transparent);
   }
   .intro__text { display: grid; gap: var(--space-m); }
   .intro__text p { color: var(--c-gray); font-size: var(--fs-lg); line-height: 1.55; max-width: 44ch; }
@@ -89,11 +92,11 @@ import { ABOUT } from '../data/content';
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin-top: var(--space-xl);
-    border-top: 1px solid var(--c-border);
+    border-top: 1px solid transparent; border-image: var(--hair) 1;
   }
   @media (min-width: 768px) { .principles { grid-template-columns: 1fr 1fr; column-gap: var(--col-gap); } }
   @media (min-width: 1200px) { .principles { grid-template-columns: repeat(3, 1fr); } }
-  .principles li { display: grid; gap: 0.75rem; padding: 1.5rem 0 2rem; border-bottom: 1px solid var(--c-border); }
+  .principles li { display: grid; gap: 0.75rem; padding: 1.5rem 0 2rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; }
   .principles__title { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.035em; }
   .principles p { color: var(--c-gray); max-width: 34ch; }
 

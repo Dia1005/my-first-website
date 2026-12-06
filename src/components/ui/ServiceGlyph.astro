@@ -37,8 +37,8 @@ const { glyph } = Astro.props;
   .glyph { width: 3.5rem; height: 3.5rem; color: var(--c-gray); transition: color var(--dur) var(--ease-out); overflow: visible; }
   .g-spin { transform-origin: 32px 32px; transition: transform 1200ms var(--ease-out); }
   .g-move { transition: transform 800ms var(--ease-out); transform-origin: 32px 32px; }
-  .g-blink { animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
+  .g-blink { animation: blink var(--breath) var(--ease-breath) infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
   :global(.has-glyph:hover) .glyph { color: var(--c-text); }
   :global(.has-glyph:hover) .g-spin { transform: rotate(180deg); }
   :global(.has-glyph:hover) .g-move { transform: scale(0.75) rotate(45deg); }

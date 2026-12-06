@@ -4,7 +4,7 @@
  * The picture itself stays crisp at rest. A wave front sweeps across it: behind the front the
  * picture is erased and its pixels continue as particles that drift away, then fly back.
  * Extra effects: assembly on first view, a pointer/touch "brush" that blows particles aside,
- * scatter on scroll-out, floating dust and a faint scan line.
+ * scatter on scroll-out and floating dust.
  *
  * With a <video> inside, its frames are drawn instead of the still, so the figure itself moves.
  *
@@ -13,7 +13,7 @@
 
 type Dir = 'left' | 'right' | 'up' | 'down';
 
-const EDGE = 0.22; // softness of the wave front, in fractions of the image
+const EDGE = 0.3; // softness of the wave front, in fractions of the image (wide = no visible edge)
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
@@ -26,6 +26,7 @@ export function mountParticleImage(root: HTMLElement) {
   if (!img || !canvas || !ctx) return;
 
   const dir = (root.dataset.dir as Dir) || 'left';
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--c-black').trim() || '#080808';
   const amount = Number(root.dataset.amount ?? 0.55);
   const fx = Number(root.dataset.fx ?? 0.5);
   const fy = Number(root.dataset.fy ?? 0.5);
@@ -131,6 +132,7 @@ export function mountParticleImage(root: HTMLElement) {
 
   // ---- Optional looping video: the figure itself moves; drawn in place of the still ----
   let videoOk = false;
+  let videoSince = 0; // when the video took over: the still dissolves into it, no cut
   let pickVideo = () => {};
   if (video) {
     const mq = window.matchMedia(video.dataset.portrait || '(max-width: 767px)');
@@ -142,13 +144,20 @@ export function mountParticleImage(root: HTMLElement) {
       video.load();
       if (visible) video.play().catch(() => {});
     };
-    video.addEventListener('playing', () => { videoOk = true; });
+    video.addEventListener('playing', () => { if (!videoOk) videoSince = performance.now(); videoOk = true; });
     video.addEventListener('error', () => { videoOk = false; });
     // Loaded only once the block comes into view (see the observer below).
     mq.addEventListener('change', () => { if (video.getAttribute('src')) pick(); });
     pickVideo = pick;
   }
   const playing = () => !!video && videoOk && video.readyState >= 2;
+
+  // ---- Breathing: one rhythm for the whole site (matches --breath in tokens.css) ----
+  const BREATH = 6400;
+  const breathAt = (now: number) => {
+    const ph = (now % BREATH) / BREATH;
+    return ph < 0.4 ? ease(ph / 0.4) : 1 - ease((ph - 0.4) / 0.6);
+  };
 
   // ---- Pointer / touch brush ----
   let pxT = -1e4, pyT = -1e4, px = -1e4, py = -1e4, pIn = 0, pInT = 0;
@@ -183,10 +192,25 @@ export function mountParticleImage(root: HTMLElement) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, W, H);
+    // Breath: the figure swells a little on the inhale and settles on the longer exhale.
+    const k = 1 + 0.022 * breathAt(now);
+    const ox = W * 0.6, oy = H * 0.4;
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox * (1 - k), dpr * oy * (1 - k));
 
     // 1. The picture, erased behind the wave front and under the brush.
     if (F < 1 + EDGE) {
-      ctx.drawImage(playing() ? video! : img, rect.x, rect.y, rect.w, rect.h);
+      const vmix = playing() ? clamp01((now - videoSince) / 1400) : 0;
+      if (vmix < 1) ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
+      if (vmix > 0) {
+        ctx.globalAlpha = vmix * vmix * (3 - 2 * vmix);
+        ctx.drawImage(video!, rect.x, rect.y, rect.w, rect.h);
+        ctx.globalAlpha = 1;
+      }
+      // Lift the picture's black to the page black, so the dissolved part and the solid part
+      // share one background: no box, no edge where the wave passes.
+      ctx.globalCompositeOperation = 'lighten';
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
       ctx.globalCompositeOperation = 'destination-out';
       if (F > 0) {
         const [x0, y0] = axisPoint(F - EDGE);
@@ -256,26 +280,11 @@ export function mountParticleImage(root: HTMLElement) {
       ctx.fillRect(p.x * W, p.y * H, p.s > 0.8 ? 1.5 : 1, p.s > 0.8 ? 1.5 : 1);
     }
     ctx.globalAlpha = 1;
-
-    // 4. Faint scan line, once every ~9 s.
-    const sk = (t % 9000) / 1800;
-    if (sk < 1) {
-      const y = ease(sk) * H;
-      ctx.globalCompositeOperation = 'lighter';
-      const g = ctx.createLinearGradient(0, y - 40, 0, y);
-      g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(1, 'rgba(255,255,255,0.05)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, y - 40, W, 40);
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(0, y, W, 1);
-      ctx.globalCompositeOperation = 'source-over';
-    }
   };
 
   // ---- Loop control: only while visible ----
   let visible = false, raf = 0, last = 0, ready = false, pausedAt = 0;
-  const minFrame = small ? 1000 / 40 : 1000 / 60;
+  const minFrame = 1000 / 60; // every display frame: a lower cap judders against scrolling
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
     if (!visible || document.hidden || now - last < minFrame - 1) return;

@@ -52,7 +52,7 @@ import { HOME } from '../../data/content';
 
   @media (min-width: 900px) {
     .pp__steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .pp__step { padding: 2rem 1.5rem 0 0; border-left: 0; border-top: 1px solid var(--c-border); }
+    .pp__step { padding: 2rem 1.5rem 0 0; border-left: 0; border-top: 1px solid transparent; border-image: var(--hair) 1; }
     .pp__node { left: 0; top: -4px; }
     .pp__step:hover .pp__node { background: var(--c-text); }
   }

@@ -22,11 +22,16 @@ import { HOME } from '../../data/content';
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    background: var(--c-charcoal);
-    border-block: 1px solid var(--c-border);
+    background: var(--c-black);
     overflow: hidden;
+    isolation: isolate;
   }
-  .philo__visual { position: relative; height: clamp(18rem, 55vw, 34rem); background: var(--c-black); }
+  .philo__visual {
+    position: relative;
+    height: clamp(18rem, 55vw, 34rem);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 70%, transparent 100%);
+  }
   .philo__mark { position: absolute; left: var(--gutter); bottom: 1rem; color: var(--c-muted); }
   .philo__text { display: grid; align-content: center; gap: var(--space-l); padding-block: var(--space-xl); }
   .philo__quote p {
@@ -42,7 +47,14 @@ import { HOME } from '../../data/content';
 
   @media (min-width: 1024px) {
     .philo { grid-template-columns: 1fr 1fr; min-height: 44rem; }
-    .philo__visual { height: auto; border-right: 1px solid var(--c-border); }
+    .philo__visual {
+      height: auto;
+      --fade: linear-gradient(to right, transparent 0%, #000 25%, #000 60%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%);
+      -webkit-mask-image: var(--fade);
+      -webkit-mask-composite: source-in;
+      mask-image: var(--fade);
+      mask-composite: intersect;
+    }
     .philo__text { padding-inline: clamp(2rem, 4vw, 5rem); max-width: none; margin: 0; }
   }
 </style>

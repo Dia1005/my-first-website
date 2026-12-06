@@ -81,14 +81,12 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     position: fixed;
     inset: 0 0 auto;
     z-index: var(--z-header);
-    transition: background var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
-    border-bottom: 1px solid transparent;
+    transition: background 900ms var(--ease-breath), transform var(--dur) var(--ease-out);
   }
   .header:global(.is-scrolled) {
     background: rgba(8, 8, 8, 0.78);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border-bottom-color: var(--c-border);
   }
   .header__inner {
     display: flex;
@@ -181,7 +179,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .menu:global(.is-open) .menu__backdrop { opacity: 1; }
   .menu:global(.is-open) .menu__panel { transform: none; }
   .menu__list li {
-    border-bottom: 1px solid var(--c-border);
+    border-bottom: 1px solid transparent; border-image: var(--hair) 1;
     opacity: 0;
     transform: translateY(1rem);
     transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
