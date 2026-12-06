@@ -4,7 +4,7 @@ import Button from '../components/ui/Button.astro';
 import Coordinates from '../components/ui/Coordinates.astro';
 ---
 
-<BaseLayout title="Страница не найдена" description="Такой страницы нет. Вернитесь на главную PEKELNA.WEB." noindex>
+<BaseLayout title="Страница не найдена · Page not found" description="Такой страницы нет. Вернитесь на главную PEKELNA.WEB." noindex>
   <section class="nf container" aria-labelledby="nf-title" data-figure="0.9">
     <div class="nf__frame crop" aria-hidden="true">
       <span class="nf__tag mono muted">err / 404 · signal lost</span>
@@ -14,15 +14,19 @@ import Coordinates from '../components/ui/Coordinates.astro';
     </div>
     <p class="nf__code" aria-hidden="true">404</p>
     <h1 id="nf-title" class="h1 nf__title">This page doesn't exist.</h1>
-    <p class="lead">Страница не найдена или была перемещена.</p>
+    <p class="lead">Страница не найдена или была перемещена.<br /><span class="gray" lang="en">The page was not found or has moved.</span></p>
     <div class="nf__foot">
-      <Button href="/">Вернуться на главную</Button>
+      <div class="nf__ctas">
+        <Button href="/">Вернуться на главную</Button>
+        <Button href="/en/" variant="secondary"><span lang="en">English home</span></Button>
+      </div>
       <Coordinates />
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .nf__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .nf { position: relative; min-height: 100svh; display: grid; align-content: center; gap: var(--space-m); padding-top: var(--header-h); padding-bottom: var(--space-xl); }
   .nf__frame { position: absolute; inset: calc(var(--header-h) + 1rem) var(--gutter) 2rem; pointer-events: none; }
   .nf__tag { position: absolute; top: 0.75rem; left: 1rem; }

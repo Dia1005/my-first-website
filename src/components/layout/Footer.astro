@@ -1,8 +1,13 @@
 ---
 import { ArrowUp } from '@lucide/astro';
 import { MAIN_NAV, SECONDARY_NAV, LEGAL_NAV } from '../../data/navigation';
-import { SITE, TELEGRAM_URL } from '../../data/site';
+import { SITE, SITE_TEXT, TELEGRAM_URL } from '../../data/site';
 import Coordinates from '../ui/Coordinates.astro';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
+
+const { l, href } = i18n(Astro.url);
+const t = UI[l];
 
 const year = new Date().getFullYear();
 ---
@@ -11,25 +16,25 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="mono gray">{SITE.roleEn}</p>
-        <p class="footer__tagline">{SITE.tagline}</p>
+        <p class="mono gray">{SITE_TEXT[l].roleLabel}</p>
+        <p class="footer__tagline">{SITE_TEXT[l].tagline}</p>
       </div>
-      <nav class="footer__nav" aria-label="Навигация в подвале">
+      <nav class="footer__nav" aria-label={t.footer.nav}>
         <ul role="list">
-          {[...SECONDARY_NAV.slice(0, 1), ...MAIN_NAV, ...SECONDARY_NAV.slice(1)].map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
+          {[...SECONDARY_NAV[l].slice(0, 1), ...MAIN_NAV[l], ...SECONDARY_NAV[l].slice(1)].map((item) => (
+            <li><a href={href(item.href)}>{item.label}</a></li>
           ))}
         </ul>
         <ul role="list">
           {TELEGRAM_URL && (
             <li>
               <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
-                Telegram ↗<span class="visually-hidden"> (откроется в новой вкладке)</span>
+                Telegram ↗<span class="visually-hidden">{t.newTab}</span>
               </a>
             </li>
           )}
-          <li><a href="/contact/#form">Оставить заявку</a></li>
-          {LEGAL_NAV.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href={href('/contact/#form')}>{t.footer.request}</a></li>
+          {LEGAL_NAV[l].map((item) => <li><a href={href(item.href)}>{item.label}</a></li>)}
         </ul>
       </nav>
     </div>
@@ -40,7 +45,7 @@ const year = new Date().getFullYear();
       <span>© {year} {SITE.name}</span>
       <Coordinates />
       <a href="#top" class="footer__up">
-        Наверх <ArrowUp size={12} stroke-width={1.5} aria-hidden="true" />
+        {t.footer.up} <ArrowUp size={12} stroke-width={1.5} aria-hidden="true" />
       </a>
     </div>
   </div>

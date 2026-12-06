@@ -1,37 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/sections/PageHero.astro';
-import SectionHeading from '../../components/ui/SectionHeading.astro';
-import ProjectGrid from '../../components/portfolio/ProjectGrid.astro';
-import EmptyPortfolio from '../../components/portfolio/EmptyPortfolio.astro';
-import FinalCTA from '../../components/sections/FinalCTA.astro';
-import { PUBLISHED_PROJECTS } from '../../data/projects';
-
-const count = String(PUBLISHED_PROJECTS.length).padStart(2, '0');
+import View from '../../views/Work.astro';
 ---
 
-<BaseLayout
-  title="Работы"
-  description="Портфолио PEKELNA.WEB: реальные проекты сайтов — дизайн, разработка и запуск. Только настоящие работы, без выдуманных кейсов.">
-  <PageHero
-    index="01"
-    label="Work"
-    heading={['Работы']}
-    sub="Каждый проект — отдельная визуальная система. Здесь собраны только реальные работы." />
-
-  <section class="container section work" aria-labelledby="projects-title">
-    <SectionHeading index={count} label="Selected projects">
-      <h2 id="projects-title" class="visually-hidden">Selected projects</h2>
-    </SectionHeading>
-    <div class="work__body">
-      {PUBLISHED_PROJECTS.length > 0 ? <ProjectGrid projects={PUBLISHED_PROJECTS} /> : <EmptyPortfolio headingLevel="h3" />}
-    </div>
-  </section>
-
-  <FinalCTA heading={['Ваш проект', 'может быть', 'следующим.']} sub="Расскажите о задаче — обсудим идею и возможные решения." />
-</BaseLayout>
-
-<style>
-  .work { padding-top: 0; }
-  .work__body { margin-top: var(--space-l); }
-</style>
+<View />

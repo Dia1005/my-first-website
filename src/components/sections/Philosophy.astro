@@ -1,5 +1,8 @@
 ---
 import { HOME } from '../../data/content';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
+const { l } = i18n(Astro.url);
 ---
 
 <section class="philo" aria-labelledby="philo-title" data-figure="1">
@@ -7,10 +10,10 @@ import { HOME } from '../../data/content';
     <span class="philo__mark mono">detail / 3.1×</span>
   </div>
   <div class="philo__text container">
-    <p class="mono gray"><span class="idx">04</span> {HOME.philosophy.label}</p>
-    <h2 id="philo-title" class="visually-hidden">Философия</h2>
+    <p class="mono gray"><span class="idx">04</span> {HOME[l].philosophy.label}</p>
+    <h2 id="philo-title" class="visually-hidden">{UI[l].philosophy}</h2>
     <blockquote class="philo__quote" data-reveal>
-      <p>{HOME.philosophy.quote}</p>
+      <p>{HOME[l].philosophy.quote}</p>
     </blockquote>
   </div>
 </section>
@@ -34,6 +37,8 @@ import { HOME } from '../../data/content';
   }
   .philo__quote p::before { content: '«'; color: var(--c-muted); }
   .philo__quote p::after { content: '»'; color: var(--c-muted); }
+  :global(html[lang='en']) .philo__quote p::before { content: '“'; }
+  :global(html[lang='en']) .philo__quote p::after { content: '”'; }
 
   @media (min-width: 1024px) {
     .philo { grid-template-columns: 1fr 1fr; min-height: 44rem; }

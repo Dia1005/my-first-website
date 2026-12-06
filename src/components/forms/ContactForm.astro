@@ -6,8 +6,12 @@
  */
 import { ArrowRight } from '@lucide/astro';
 import { PROJECT_TYPES, LIMITS, MESSAGES } from '../../data/contact';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
 interface Props { enabled: boolean }
 const { enabled } = Astro.props;
+const { l, href } = i18n(Astro.url);
+const t = UI[l].form;
 ---
 
 <form
@@ -16,57 +20,58 @@ const { enabled } = Astro.props;
   novalidate
   data-contact-form
   data-enabled={String(enabled)}
-  data-messages={JSON.stringify(MESSAGES)}
+  data-lang={l}
+  data-messages={JSON.stringify(MESSAGES[l])}
   data-limits={JSON.stringify(LIMITS)}
   aria-describedby="form-note">
   <div class="form__row">
     <div class="field">
-      <label for="f-name">Имя <span aria-hidden="true">*</span></label>
+      <label for="f-name">{t.name} <span aria-hidden="true">*</span></label>
       <input id="f-name" name="name" type="text" autocomplete="name" required maxlength={LIMITS.name.max} aria-describedby="e-name" />
       <p class="field__error" id="e-name" role="alert"></p>
     </div>
     <div class="field">
-      <label for="f-contact">Telegram или другой контакт <span aria-hidden="true">*</span></label>
+      <label for="f-contact">{t.contact} <span aria-hidden="true">*</span></label>
       <input id="f-contact" name="contact" type="text" autocomplete="off" required maxlength={LIMITS.contact.max}
-        placeholder="@username, телефон или e-mail" aria-describedby="e-contact" />
+        placeholder={t.contactPh} aria-describedby="e-contact" />
       <p class="field__error" id="e-contact" role="alert"></p>
     </div>
   </div>
 
   <div class="form__row">
     <div class="field">
-      <label for="f-type">Тип проекта <span class="muted">— необязательно</span></label>
+      <label for="f-type">{t.type} <span class="muted">{t.optional}</span></label>
       <div class="select">
         <select id="f-type" name="projectType">
-          <option value="">Не выбран</option>
+          <option value="">{t.typeNone}</option>
           {PROJECT_TYPES.map((t) => <option value={t.value}>{t.label}</option>)}
         </select>
       </div>
     </div>
     <div class="field">
-      <label for="f-budget">Примерный бюджет <span class="muted">— необязательно</span></label>
-      <input id="f-budget" name="budget" type="text" maxlength={LIMITS.budget.max} placeholder="Например: обсудим индивидуально" aria-describedby="e-budget" />
+      <label for="f-budget">{t.budget} <span class="muted">{t.optional}</span></label>
+      <input id="f-budget" name="budget" type="text" maxlength={LIMITS.budget.max} placeholder={t.budgetPh} aria-describedby="e-budget" />
       <p class="field__error" id="e-budget" role="alert"></p>
     </div>
   </div>
 
   <div class="field">
-    <label for="f-message">Описание задачи <span aria-hidden="true">*</span></label>
+    <label for="f-message">{t.message} <span aria-hidden="true">*</span></label>
     <textarea id="f-message" name="message" rows="6" required maxlength={LIMITS.message.max}
-      placeholder="Что хотите создать? Есть ли сайт сейчас? Что важно в проекте?" aria-describedby="e-message"></textarea>
+      placeholder={t.messagePh} aria-describedby="e-message"></textarea>
     <p class="field__error" id="e-message" role="alert"></p>
   </div>
 
   <!-- Honeypot: hidden from people, bots fill it -->
   <div class="hp" aria-hidden="true">
-    <label for="f-website">Сайт</label>
+    <label for="f-website">{t.honeypot}</label>
     <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="field field--check">
     <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent" />
     <label for="f-consent">
-      Согласен(на) на обработку персональных данных в соответствии с <a href="/privacy/">политикой конфиденциальности</a>
+      {t.consent} <a href={href('/privacy/')}>{t.consentLink}</a>
       <span aria-hidden="true">*</span>
     </label>
     <p class="field__error" id="e-consent" role="alert"></p>
@@ -74,10 +79,10 @@ const { enabled } = Astro.props;
 
   <div class="form__foot">
     <p id="form-note" class="form__note mono muted">
-      {enabled ? '* — обязательные поля' : 'Демо-режим: приём заявок ещё не подключён. Форма проверяет поля, но не отправляет данные.'}
+      {enabled ? t.required : t.demo}
     </p>
     <button class="submit" type="submit" data-submit>
-      <span data-submit-label>Отправить заявку</span>
+      <span data-submit-label>{t.submit}</span>
       <ArrowRight size={16} stroke-width={1.5} aria-hidden="true" />
     </button>
   </div>
@@ -216,12 +221,15 @@ const { enabled } = Astro.props;
       statusText.textContent = text;
     };
 
+    const en = form.dataset.lang === 'en';
+    const submitText = submitLabel.textContent ?? '';
     const tooShort = (n: number) => {
-    const m10 = n % 10, m100 = n % 100;
-    const w = m10 === 1 && m100 !== 11 ? 'символ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'символа' : 'символов';
-    return `Минимум ${n} ${w}`;
-  };
-    const tooLong = (n: number) => `Максимум ${n} символов`;
+      if (en) return `At least ${n} character${n === 1 ? '' : 's'}`;
+      const m10 = n % 10, m100 = n % 100;
+      const w = m10 === 1 && m100 !== 11 ? 'символ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'символа' : 'символов';
+      return `Минимум ${n} ${w}`;
+    };
+    const tooLong = (n: number) => (en ? `No more than ${n} characters` : `Максимум ${n} символов`);
     const checkText = (name: 'name' | 'contact' | 'message', required = true) => {
       const v = (field(name)?.value ?? '').trim();
       const lim = LIM[name];
@@ -282,6 +290,7 @@ const { enabled } = Astro.props;
         consent: fd.get('consent') === 'on',
         website: fd.get('website'),
         startedAt: startedAt || Date.now(),
+        lang: en ? 'en' : 'ru',
       };
 
       try {
@@ -298,9 +307,8 @@ const { enabled } = Astro.props;
           showStatus('success', M.success);
           track('contact_form_success');
         } else {
-          if (data.error === 'validation' && data.fields) {
-            Object.entries(data.fields).forEach(([k, v]) => setError(k, v));
-          }
+          // The server answers with neutral codes; the same checks here word them in the page's language
+          if (data.error === 'validation') validate();
           showStatus('error', M.errors[data.error] ?? M.errors.bad_request);
           track('contact_form_error');
         }
@@ -310,7 +318,7 @@ const { enabled } = Astro.props;
       } finally {
         busy = false;
         submit.removeAttribute('aria-busy');
-        submitLabel.textContent = 'Отправить заявку';
+        submitLabel.textContent = submitText;
       }
     });
   }

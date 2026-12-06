@@ -1,3 +1,4 @@
+import type { Localized } from '../i18n';
 /**
  * Central brand + contact configuration (PROJECT.md §3, §6.7, §26).
  * Never hardcode a Telegram username: it comes from NEXT_PUBLIC_TELEGRAM_URL.
@@ -29,10 +30,22 @@ if (import.meta.env.DEV && !TELEGRAM_URL) {
 export const SITE = {
   name: 'PEKELNA.WEB',
   short: 'P.W',
-  role: 'Независимый веб-дизайнер',
-  roleEn: 'Independent web designer',
-  tagline: 'Не просто сайты. Цифровые пространства с характером.',
-  description:
-    'PEKELNA.WEB — независимый веб-дизайнер. Создаю сайты с нуля: от идеи и дизайна до разработки и запуска.',
-  locale: 'ru_RU',
 } as const;
+
+/** Brand copy per language (PROJECT.md §3). */
+export const SITE_TEXT: Localized<{ role: string; roleLabel: string; tagline: string; description: string }> = {
+  ru: {
+    role: 'Независимый веб-дизайнер',
+    roleLabel: 'Independent web designer',
+    tagline: 'Не просто сайты. Цифровые пространства с характером.',
+    description:
+      'PEKELNA.WEB — независимый веб-дизайнер. Создаю сайты с нуля: от идеи и дизайна до разработки и запуска.',
+  },
+  en: {
+    role: 'Independent web designer',
+    roleLabel: 'Independent web designer',
+    tagline: 'Not just websites. Digital spaces with character.',
+    description:
+      'PEKELNA.WEB is an independent web designer. Websites built from zero: from the idea and design to development and launch.',
+  },
+};

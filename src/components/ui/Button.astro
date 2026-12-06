@@ -5,6 +5,8 @@
  */
 import { ArrowUpRight, ArrowRight } from '@lucide/astro';
 import type { HTMLAttributes } from 'astro/types';
+import { i18n } from '../../i18n';
+import { UI } from '../../data/ui';
 
 type Variant = 'primary' | 'secondary' | 'text';
 interface Props extends Omit<HTMLAttributes<'a'>, 'type'> {
@@ -27,18 +29,20 @@ const {
   class: className = '',
   ...rest
 } = Astro.props;
+// Internal paths follow the page's language (/work/ → /en/work/ on English pages)
+const { l, href: localize } = i18n(Astro.url);
 const Icon = external ? ArrowUpRight : ArrowRight;
 const cls = `btn btn--${variant} btn--${size} ${className}`;
 const Tag = href ? 'a' : 'button';
 const linkProps = href
-  ? { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+  ? { href: href.startsWith('/') ? localize(href) : href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
   : { type };
 ---
 
 <Tag class={cls} data-track={track} {...linkProps} {...rest}>
   <span class="btn__label"><slot /></span>
   <span class="btn__icon" aria-hidden="true"><Icon size={16} stroke-width={1.5} /></span>
-  {external && <span class="visually-hidden"> (откроется в новой вкладке)</span>}
+  {external && <span class="visually-hidden">{UI[l].newTab}</span>}
 </Tag>
 
 <style>

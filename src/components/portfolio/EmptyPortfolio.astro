@@ -2,9 +2,10 @@
 /** Honest empty state while no real projects exist (PROJECT.md §6.1 block 5). */
 import Button from '../ui/Button.astro';
 import { HOME } from '../../data/content';
+import { i18n } from '../../i18n';
 interface Props { headingLevel?: 'h2' | 'h3' }
 const { headingLevel: H = 'h3' } = Astro.props;
-const { work } = HOME;
+const { work } = HOME[i18n(Astro.url).l];
 ---
 
 <div class="empty crop" data-reveal>

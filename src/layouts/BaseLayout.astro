@@ -11,7 +11,9 @@ import Footer from '../components/layout/Footer.astro';
 import CustomCursor from '../components/ui/CustomCursor.astro';
 import Preloader from '../components/effects/Preloader.astro';
 import LivingFigure from '../components/effects/LivingFigure.astro';
-import { SITE } from '../data/site';
+import { SITE, SITE_TEXT } from '../data/site';
+import { UI } from '../data/ui';
+import { HTML_LANG, OG_LOCALE, i18n, localizePath, stripLocale } from '../i18n';
 
 interface Props {
   /** Page title without the brand suffix. Omit on the home page. */
@@ -25,26 +27,32 @@ interface Props {
 }
 
 const { title, description, noindex = false, preloader = false } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
+const { l } = i18n(Astro.url);
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE_TEXT[l].role}`;
+// Language versions of this page, for search engines
+const basePath = stripLocale(Astro.url.pathname);
+const alternates = noindex ? [] : (['ru', 'en'] as const).map((x) => ({ lang: x, href: new URL(localizePath(basePath, x), Astro.site).toString() }));
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL('/og.png', Astro.site).toString();
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
-  url: new URL('/', Astro.site).toString(),
-  inLanguage: 'ru',
+  url: new URL(localizePath('/', l), Astro.site).toString(),
+  inLanguage: HTML_LANG[l],
 };
 ---
 
 <!doctype html>
-<html lang="ru" id="top">
+<html lang={HTML_LANG[l]} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#080808" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -53,7 +61,7 @@ const jsonLd = {
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={OG_LOCALE[l]} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -76,7 +84,7 @@ const jsonLd = {
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <a class="skip-link" href="#main">{UI[l].skip}</a>
     <LivingFigure />
     {preloader && <Preloader />}
     <Header />

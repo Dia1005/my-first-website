@@ -1,6 +1,7 @@
 ---
 import { HOME } from '../../data/content';
-const { manifesto } = HOME;
+import { i18n } from '../../i18n';
+const { manifesto } = HOME[i18n(Astro.url).l];
 ---
 
 <section class="manifesto section container" aria-labelledby="manifesto-title" data-figure="0.5">

@@ -1,0 +1,14 @@
+---
+import View from '../../../views/CaseStudy.astro';
+import { publishedProjects } from '../../../data/projects';
+
+export function getStaticPaths() {
+  const projects = publishedProjects('en');
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+---
+
+<View {...Astro.props} />

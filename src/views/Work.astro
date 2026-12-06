@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProjectGrid from '../components/portfolio/ProjectGrid.astro';
+import EmptyPortfolio from '../components/portfolio/EmptyPortfolio.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import { publishedProjects } from '../data/projects';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+const { l } = i18n(Astro.url);
+const t = UI[l].pages.work;
+const PUBLISHED_PROJECTS = publishedProjects(l);
+
+const count = String(PUBLISHED_PROJECTS.length).padStart(2, '0');
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}>
+  <PageHero
+    index="01"
+    label="Work"
+    heading={t.heading}
+    sub={t.sub} />
+
+  <section class="container section work" aria-labelledby="projects-title">
+    <SectionHeading index={count} label="Selected projects">
+      <h2 id="projects-title" class="visually-hidden">Selected projects</h2>
+    </SectionHeading>
+    <div class="work__body">
+      {PUBLISHED_PROJECTS.length > 0 ? <ProjectGrid projects={PUBLISHED_PROJECTS} /> : <EmptyPortfolio headingLevel="h3" />}
+    </div>
+  </section>
+
+  <FinalCTA heading={t.final} sub={t.finalSub} />
+</BaseLayout>
+
+<style>
+  .work { padding-top: 0; }
+  .work__body { margin-top: var(--space-l); }
+</style>

@@ -57,7 +57,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const key = clientAddress || request.headers.get('x-forwarded-for') || 'anonymous';
   if (!rateLimit(key)) return json({ ok: false, error: 'rate_limited' }, 429);
 
-  const delivered = await sendToTelegram(parsed.data);
+  const delivered = await sendToTelegram(parsed.data, raw.lang === 'en' ? 'en' : 'ru');
   return delivered ? json({ ok: true }, 200) : json({ ok: false, error: 'delivery_failed' }, 502);
 };
 

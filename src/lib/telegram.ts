@@ -4,6 +4,7 @@
  */
 import { PROJECT_TYPES } from '../data/contact';
 import type { ContactInput } from './validations';
+import type { Locale } from '../i18n';
 
 function serverEnv(name: 'TELEGRAM_BOT_TOKEN' | 'TELEGRAM_CHAT_ID'): string | undefined {
   // process.env at runtime (Vercel functions), import.meta.env during dev/build.
@@ -24,7 +25,7 @@ export function isTelegramDeliveryConfigured(): boolean {
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function formatRequest(data: ContactInput): string {
+export function formatRequest(data: ContactInput, lang: Locale = 'ru'): string {
   const type = PROJECT_TYPES.find((t) => t.value === data.projectType)?.label;
   const lines = [
     '<b>Новая заявка — PEKELNA.WEB</b>',
@@ -33,6 +34,7 @@ export function formatRequest(data: ContactInput): string {
     `<b>Контакт:</b> ${escapeHtml(data.contact)}`,
     type ? `<b>Тип проекта:</b> ${escapeHtml(type)}` : null,
     data.budget ? `<b>Бюджет:</b> ${escapeHtml(data.budget)}` : null,
+    `<b>Версия сайта:</b> ${lang === 'en' ? 'English' : 'Русская'}`,
     '',
     `<b>Задача:</b>`,
     escapeHtml(data.message),
@@ -41,7 +43,7 @@ export function formatRequest(data: ContactInput): string {
 }
 
 /** Returns true only when Telegram confirms the message was accepted. */
-export async function sendToTelegram(data: ContactInput): Promise<boolean> {
+export async function sendToTelegram(data: ContactInput, lang: Locale = 'ru'): Promise<boolean> {
   const config = telegramConfig();
   if (!config) return false;
   try {
@@ -50,7 +52,7 @@ export async function sendToTelegram(data: ContactInput): Promise<boolean> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chat_id: config.chatId,
-        text: formatRequest(data),
+        text: formatRequest(data, lang),
         parse_mode: 'HTML',
         disable_web_page_preview: true,
       }),

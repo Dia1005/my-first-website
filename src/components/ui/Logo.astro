@@ -1,11 +1,14 @@
 ---
 /** Text logo (PROJECT.md §3.4). Compact "P.W" form on narrow screens via CSS. */
 import { SITE } from '../../data/site';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
 interface Props { class?: string }
 const { class: className = '' } = Astro.props;
+const { l, href } = i18n(Astro.url);
 ---
 
-<a href="/" class={`logo ${className}`} aria-label={`${SITE.name} — на главную`}>
+<a href={href('/')} class={`logo ${className}`} aria-label={`${SITE.name} — ${UI[l].toHome}`}>
   <span class="logo__full" aria-hidden="true">PEKELNA<span class="logo__dot">.</span><span class="logo__web">WEB</span></span>
 </a>
 

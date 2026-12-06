@@ -4,27 +4,31 @@ import ServiceGlyph from '../ui/ServiceGlyph.astro';
 import { ArrowRight } from '@lucide/astro';
 import { SERVICES } from '../../data/services';
 import { HOME } from '../../data/content';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
+
+const { l, href } = i18n(Astro.url);
 ---
 
 <section class="services section container" aria-labelledby="services-title" data-figure="0.25">
-  <SectionHeading index="03" label={HOME.services.label}>
-    <h2 id="services-title" class="h1 services__title" data-reveal="lines"><span class="line"><span>{HOME.services.heading}</span></span></h2>
+  <SectionHeading index="03" label={HOME[l].services.label}>
+    <h2 id="services-title" class="h1 services__title" data-reveal="lines"><span class="line"><span>{HOME[l].services.heading}</span></span></h2>
   </SectionHeading>
 
   <ol class="services__list" role="list">
-    {SERVICES.map((s, i) => (
+    {SERVICES[l].map((s, i) => (
       <li data-reveal style={`--delay:${i * 80}ms`}>
-        <a class="svc has-glyph" href={`/services/#${s.slug}`} data-track="service_open">
+        <a class="svc has-glyph" href={href(`/services/#${s.slug}`)} data-track="service_open">
           <div class="svc__top">
             <span class="mono muted">{s.index}</span>
             <ServiceGlyph glyph={s.glyph} />
           </div>
           <div class="svc__body">
             <h3 class="svc__title">{s.title}</h3>
-            <p class="svc__ru mono muted">{s.titleRu}</p>
+            {s.sub && <p class="svc__ru mono muted">{s.sub}</p>}
             <p class="svc__text">{s.short}</p>
           </div>
-          <span class="svc__more mono">Подробнее <ArrowRight size={14} stroke-width={1.5} aria-hidden="true" /></span>
+          <span class="svc__more mono">{UI[l].services.more} <ArrowRight size={14} stroke-width={1.5} aria-hidden="true" /></span>
         </a>
       </li>
     ))}

@@ -3,8 +3,10 @@
 import Button from '../ui/Button.astro';
 import { HOME } from '../../data/content';
 import { TELEGRAM_URL } from '../../data/site';
+import { i18n } from '../../i18n';
 interface Props { heading?: string[]; sub?: string }
-const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
+const { l } = i18n(Astro.url);
+const { heading = HOME[l].final.heading, sub = HOME[l].final.sub } = Astro.props;
 ---
 
 <section class="final" aria-labelledby="final-title" data-figure="0.85">
@@ -16,8 +18,8 @@ const { heading = HOME.final.heading, sub = HOME.final.sub } = Astro.props;
     <div class="final__foot">
       <p class="lead" data-reveal>{sub}</p>
       <div class="final__ctas" data-reveal style="--delay:120ms">
-        {TELEGRAM_URL && <Button href={TELEGRAM_URL} external track="telegram_click">{HOME.final.telegram}</Button>}
-        <Button href="/contact/#form" variant={TELEGRAM_URL ? 'secondary' : 'primary'}>{HOME.final.form}</Button>
+        {TELEGRAM_URL && <Button href={TELEGRAM_URL} external track="telegram_click">{HOME[l].final.telegram}</Button>}
+        <Button href="/contact/#form" variant={TELEGRAM_URL ? 'secondary' : 'primary'}>{HOME[l].final.form}</Button>
       </div>
     </div>
   </div>

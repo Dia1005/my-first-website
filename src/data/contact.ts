@@ -1,4 +1,5 @@
 import type { ProjectType } from '../types/contact';
+import type { Localized } from '../i18n';
 
 export const PROJECT_TYPES: { value: ProjectType; label: string }[] = [
   { value: 'landing', label: 'Landing Page' },
@@ -18,14 +19,9 @@ export const LIMITS = {
   budget: { max: 80 },
 };
 
-export const MESSAGES = {
+/** Form messages. Plural forms live in the form script (they differ per language). */
+const messagesRu = {
   required: 'Заполните это поле',
-  tooShort: (n: number) => {
-    const m10 = n % 10, m100 = n % 100;
-    const w = m10 === 1 && m100 !== 11 ? 'символ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'символа' : 'символов';
-    return `Минимум ${n} ${w}`;
-  },
-  tooLong: (n: number) => `Максимум ${n} символов`,
   consent: 'Нужно согласие на обработку данных',
   sending: 'Отправка…',
   success: 'Заявка отправлена. Я свяжусь с вами по указанному контакту.',
@@ -38,4 +34,23 @@ export const MESSAGES = {
     network: 'Нет соединения с сервером. Заявка не отправлена.',
   },
   demo: 'Демо-режим: приём заявок ещё не подключён, поэтому заявка не отправлена.',
+};
+
+export const MESSAGES: Localized<typeof messagesRu> = {
+  ru: messagesRu,
+  en: {
+    required: 'Please fill in this field',
+    consent: 'Consent to data processing is required',
+    sending: 'Sending…',
+    success: 'Your request has been sent. I’ll get back to you via the contact you provided.',
+    errors: {
+      validation: 'Please check the fields marked below.',
+      rate_limited: 'Too many attempts. Please try again in a few minutes.',
+      not_configured: 'Request delivery is not set up yet. Your request was not sent.',
+      delivery_failed: 'The request could not be delivered. Please try again a little later.',
+      bad_request: 'The request could not be processed. Please reload the page and try again.',
+      network: 'No connection to the server. Your request was not sent.',
+    },
+    demo: 'Demo mode: request delivery is not connected yet, so your request was not sent.',
+  },
 };

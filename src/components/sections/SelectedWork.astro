@@ -3,17 +3,22 @@ import SectionHeading from '../ui/SectionHeading.astro';
 import ProjectGrid from '../portfolio/ProjectGrid.astro';
 import EmptyPortfolio from '../portfolio/EmptyPortfolio.astro';
 import Button from '../ui/Button.astro';
-import { PUBLISHED_PROJECTS } from '../../data/projects';
+import { publishedProjects } from '../../data/projects';
 import { HOME } from '../../data/content';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
 
-const featured = PUBLISHED_PROJECTS.slice(0, 4);
+const { l } = i18n(Astro.url);
+const { work } = HOME[l];
+const featured = publishedProjects(l).slice(0, 4);
+
 ---
 
 <section class="work section container" aria-labelledby="work-title" data-figure="0.2">
-  <SectionHeading index="02" label={HOME.work.label}>
+  <SectionHeading index="02" label={work.label}>
     <div class="work__head">
-      <h2 id="work-title" class="h1" data-reveal="lines"><span class="line"><span>{HOME.work.heading}</span></span></h2>
-      {featured.length > 0 && <Button href="/work/" variant="text" track="work_open">Все работы</Button>}
+      <h2 id="work-title" class="h1" data-reveal="lines"><span class="line"><span>{work.heading}</span></span></h2>
+      {featured.length > 0 && <Button href="/work/" variant="text" track="work_open">{UI[l].work.all}</Button>}
     </div>
   </SectionHeading>
   <div class="work__body">

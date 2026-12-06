@@ -1,0 +1,107 @@
+---
+/**
+ * Case study template (PROJECT.md §6.3). Only published, real projects get a page.
+ * Every optional block is skipped when its data is missing. Rendered by
+ * pages/work/[slug].astro and pages/en/work/[slug].astro, which pass the project in.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import type { Project } from '../types/project';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+interface Props { project: Project; next: Project }
+const { project, next } = Astro.props;
+const { l, href } = i18n(Astro.url);
+const t = UI[l].pages.case;
+const blocks = [
+  { label: t.task, text: project.task },
+  { label: t.goal, text: project.goal },
+  { label: t.concept, text: project.concept },
+].filter((b) => b.text);
+---
+
+<BaseLayout title={project.title} description={project.description}>
+  <article>
+    <header class="cs-hero container">
+      <p class="mono gray"><a href={href('/work/')}>{UI[l].pages.work.title}</a> / {project.category}{project.year ? ` / ${project.year}` : ''}</p>
+      <h1 class="display cs-title" data-reveal="lines"><span class="line"><span>{project.title}</span></span></h1>
+      <p class="lead">{project.description}</p>
+      <ul class="cs-tags mono muted" role="list">{project.services.map((s) => <li>{s}</li>)}</ul>
+      {project.url && <Button href={project.url} external variant="secondary">{t.open}</Button>}
+    </header>
+
+    <figure class="cs-cover container" data-reveal="clip">
+      <img src={project.cover} alt={`${t.cover}: ${project.title}`} />
+    </figure>
+
+    {blocks.length > 0 && (
+      <section class="cs-blocks container section" aria-label={t.about}>
+        {blocks.map((b) => (
+          <div class="cs-block" data-reveal>
+            <h2 class="mono gray">{b.label}</h2>
+            <p>{b.text}</p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {project.solutions && project.solutions.length > 0 && (
+      <section class="container cs-solutions" aria-labelledby="solutions-title">
+        <h2 id="solutions-title" class="h2">{t.solutions}</h2>
+        <ol role="list">{project.solutions.map((s, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ol>
+      </section>
+    )}
+
+    {project.gallery.length > 0 && (
+      <section class="container cs-gallery section" aria-label={t.images}>
+        {project.gallery.map((src, i) => (
+          <img src={src} alt={`${project.title} — ${t.image} ${i + 1}`} loading="lazy" decoding="async" data-reveal="clip" />
+        ))}
+      </section>
+    )}
+
+    {project.responsive && project.responsive.length > 0 && (
+      <section class="container cs-responsive" aria-labelledby="resp-title">
+        <h2 id="resp-title" class="mono gray">{t.responsive}</h2>
+        <div>{project.responsive.map((src, i) => <img src={src} alt={`${project.title} — ${t.responsiveOne} ${i + 1}`} loading="lazy" />)}</div>
+      </section>
+    )}
+
+    {project.result && (
+      <section class="container section cs-result" aria-labelledby="result-title">
+        <h2 id="result-title" class="mono gray">{t.result}</h2>
+        <p class="h3">{project.result}</p>
+      </section>
+    )}
+  </article>
+
+  {next && next.slug !== project.slug && (
+    <a class="cs-next container" href={href(`/work/${next.slug}/`)} data-cursor="view" data-track="project_open">
+      <span class="mono gray">{t.next}</span>
+      <span class="h1">{next.title}</span>
+    </a>
+  )}
+
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .cs-hero { display: grid; gap: var(--space-m); padding-top: calc(var(--header-h) + var(--space-xl)); padding-bottom: var(--space-l); justify-items: start; }
+  .cs-title { font-size: clamp(2.5rem, 0.9rem + 6.6vw, 8rem); }
+  .cs-tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .cs-cover img { width: 100%; border-radius: var(--r-l); }
+  .cs-blocks { display: grid; gap: var(--space-l); }
+  @media (min-width: 900px) { .cs-blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cs-block { display: grid; gap: 0.75rem; border-top: 1px solid transparent; border-image: var(--hair) 1; padding-top: 1rem; }
+  .cs-block p { color: var(--c-gray); }
+  .cs-solutions ol { margin-top: var(--space-l); display: grid; border-top: 1px solid transparent; border-image: var(--hair) 1; }
+  .cs-solutions li { display: flex; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; font-size: var(--fs-lg); }
+  .cs-gallery { display: grid; gap: var(--col-gap); }
+  .cs-gallery img { width: 100%; border-radius: var(--r-l); }
+  .cs-responsive div { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--col-gap); margin-top: 1rem; }
+  .cs-responsive img { border-radius: var(--r-m); }
+  .cs-next { display: grid; gap: 1rem; padding-block: var(--space-xl); }
+  .cs-next:hover .h1 { color: var(--c-gray); }
+</style>

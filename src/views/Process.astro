@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import VisualBand from '../components/sections/VisualBand.astro';
+import { PROCESS as P } from '../data/process';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+const { l } = i18n(Astro.url);
+const t = UI[l].pages.process;
+const PROCESS = P[l];
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}>
+  <PageHero
+    index="05"
+    label="Process"
+    heading={['From idea', 'to launch.']}
+    sub={t.sub} />
+
+  <VisualBand caption="structure → form" />
+
+  <section class="container timeline-sec" aria-label={t.stages}>
+    <ol class="timeline" role="list" data-timeline>
+      <span class="timeline__track" aria-hidden="true"><span data-timeline-fill></span></span>
+      {PROCESS.map((s) => (
+        <li class="stage" data-reveal>
+          <span class="stage__node" aria-hidden="true"></span>
+          <div class="stage__head">
+            <span class="mono muted">{s.index}</span>
+            <h2 class="stage__title">{s.title}</h2>
+            {s.sub && <p class="mono gray">{s.sub}</p>}
+          </div>
+          <ul class="stage__items" role="list">
+            {s.items.map((it) => <li>{it}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <FinalCTA heading={t.final} sub={t.finalSub} />
+</BaseLayout>
+
+<style>
+  .timeline-sec { padding-bottom: var(--space-section); }
+  .timeline { position: relative; display: grid; padding-left: 2rem; }
+  .timeline__track { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--c-border); }
+  .timeline__track span { position: absolute; inset: 0 0 auto; height: 0; background: var(--c-text); }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-m);
+    padding-block: var(--space-l);
+  }
+  .stage__node {
+    position: absolute;
+    left: calc(-2rem - 4px);
+    top: calc(var(--space-l) + 0.4rem);
+    width: 9px; height: 9px;
+    background: var(--c-black);
+    border: 1px solid var(--c-text);
+  }
+  .stage__head { display: grid; gap: 0.5rem; align-content: start; }
+  .stage__title { font-size: var(--fs-h2); font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; line-height: 0.95; }
+  .stage__items { display: grid; border-top: 1px solid transparent; border-image: var(--hair) 1; align-self: start; }
+  .stage__items li { padding-block: 0.875rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; color: var(--c-gray); font-size: var(--fs-lg); }
+  .stage__items li::before { content: '+ '; color: var(--c-muted); font-family: var(--font-mono); }
+
+  @media (min-width: 1024px) {
+    .timeline { padding-left: 4rem; }
+    .stage__node { left: calc(-4rem - 4px); }
+    .stage { grid-template-columns: 6fr 5fr; column-gap: var(--space-xl); padding-block: var(--space-xl); }
+    .stage__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+    .stage__node { top: calc(var(--space-xl) + 0.4rem); }
+  }
+</style>
+
+<script>
+  // Fill the timeline track as the page scrolls (decorative; static under reduced motion)
+  const list = document.querySelector<HTMLElement>('[data-timeline]');
+  const fill = document.querySelector<HTMLElement>('[data-timeline-fill]');
+  if (list && fill && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const r = list.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+      fill.style.height = `${p * 100}%`;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>

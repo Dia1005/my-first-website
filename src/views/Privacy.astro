@@ -1,0 +1,42 @@
+---
+/** Privacy notice (PROJECT.md §19); the text lives in data/legal.ts. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import { TELEGRAM_URL } from '../data/site';
+import { PRIVACY, PRIVACY_UPDATED as updated } from '../data/legal';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+const { l } = i18n(Astro.url);
+const t = UI[l].pages.privacy;
+const doc = PRIVACY[l];
+---
+
+<BaseLayout title={t.title} description={t.description}>
+  <PageHero index="—" label="Privacy" heading={t.heading} />
+
+  <article class="legal container">
+    <p class="mono muted">{t.updated}: <time datetime={updated}>{new Date(updated).toLocaleDateString(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+
+    {doc.sections.map((sec) => (
+      <>
+        <h2>{sec.h}</h2>
+        <p>{sec.p}</p>
+      </>
+    ))}
+
+    <h2>{doc.rights.h}</h2>
+    <p>{doc.rights.p}{TELEGRAM_URL ? <>: <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">Telegram</a></> : ''}.</p>
+
+    <p class="legal__note mono muted">{doc.note}</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal { display: grid; gap: 1rem; max-width: 52rem; margin-inline: 0; padding-bottom: var(--space-section); }
+  .legal h2 { margin-top: var(--space-l); font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.03em; }
+  .legal p { color: var(--c-gray); font-size: var(--fs-lg); line-height: 1.6; max-width: 62ch; }
+  .legal a { color: var(--c-text); text-decoration: underline; text-underline-offset: 3px; }
+  .legal__note { margin-top: var(--space-l); }
+  @media (min-width: 1024px) { .legal { margin-left: calc((100% - var(--container)) / 2); } }
+</style>

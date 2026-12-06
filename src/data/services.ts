@@ -1,8 +1,11 @@
+import type { Localized } from '../i18n';
+
 export interface Service {
   slug: string;
   index: string;
   title: string;
-  titleRu: string;
+  /** Small line under the English title (the Russian name on the Russian site) */
+  sub?: string;
   /** CTA label on /services, grammatically agreed */
   cta: string;
   short: string;
@@ -13,12 +16,12 @@ export interface Service {
   glyph: 'frame' | 'code' | 'cycle' | 'launch';
 }
 
-export const SERVICES: Service[] = [
+const servicesRu: Service[] = [
   {
     slug: 'design',
     index: '01',
     title: 'Website Design',
-    titleRu: 'Дизайн сайта',
+    sub: 'Дизайн сайта',
     cta: 'Обсудить дизайн сайта',
     short: 'Создание визуальной концепции, структуры и пользовательского интерфейса.',
     description:
@@ -40,7 +43,7 @@ export const SERVICES: Service[] = [
     slug: 'development',
     index: '02',
     title: 'Website Development',
-    titleRu: 'Разработка',
+    sub: 'Разработка',
     cta: 'Обсудить разработку',
     short: 'Разработка сайта с нуля с учётом дизайна, функциональности и адаптивности.',
     description:
@@ -62,7 +65,7 @@ export const SERVICES: Service[] = [
     slug: 'redesign',
     index: '03',
     title: 'Redesign',
-    titleRu: 'Редизайн',
+    sub: 'Редизайн',
     cta: 'Обсудить редизайн',
     short: 'Обновление существующего сайта, визуального языка и пользовательского опыта.',
     description:
@@ -84,7 +87,7 @@ export const SERVICES: Service[] = [
     slug: 'launch',
     index: '04',
     title: 'Launch & Optimization',
-    titleRu: 'Запуск и оптимизация',
+    sub: 'Запуск и оптимизация',
     cta: 'Обсудить запуск сайта',
     short: 'Подготовка сайта к запуску, проверка, оптимизация и техническая настройка.',
     description:
@@ -104,7 +107,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export const SITE_TYPES = [
+const siteTypesRu = [
   { title: 'Landing Pages', note: 'Одна страница — одно предложение' },
   { title: 'Business Websites', note: 'Сайт для компании или бизнеса' },
   { title: 'Corporate Websites', note: 'Многостраничная структура' },
@@ -115,4 +118,112 @@ export const SITE_TYPES = [
   { title: 'Custom Websites', note: 'Нестандартные задачи' },
 ];
 
-export const COOPERATION_FLOW = ['Идея', 'Структура', 'Дизайн', 'Разработка', 'Тестирование', 'Запуск'];
+const flowRu = ['Идея', 'Структура', 'Дизайн', 'Разработка', 'Тестирование', 'Запуск'];
+
+const servicesEn: Service[] = [
+  {
+    slug: 'design',
+    index: '01',
+    title: 'Website Design',
+    cta: 'Discuss website design',
+    short: 'Visual concept, structure and user interface.',
+    description:
+      'I design a website as one visual system: from the logic of its pages to typography, grid and the state of every element.',
+    solves: [
+      'The site looks like everyone else’s and is easy to forget',
+      'It is unclear how to structure and present the content',
+      'You need a visual language that reflects the brand’s character',
+    ],
+    includes: [
+      'Page structure and prototypes',
+      'Visual concept',
+      'Interface design for desktop and mobile',
+      'Component states and animation',
+    ],
+    glyph: 'frame',
+  },
+  {
+    slug: 'development',
+    index: '02',
+    title: 'Website Development',
+    cta: 'Discuss development',
+    short: 'A website built from zero with design, functionality and responsiveness in mind.',
+    description:
+      'I turn the design into working code without losing the details. The site adapts to any screen and loads fast.',
+    solves: [
+      'A finished design needs a careful implementation',
+      'Website builders don’t give the flexibility you need',
+      'The site has to be fast, on phones too',
+    ],
+    includes: [
+      'Responsive layout',
+      'Animation and interactive elements',
+      'Forms and basic integrations — after assessing the task',
+      'Preparation for search indexing',
+    ],
+    glyph: 'code',
+  },
+  {
+    slug: 'redesign',
+    index: '03',
+    title: 'Redesign',
+    cta: 'Discuss a redesign',
+    short: 'Renewing an existing website, its visual language and user experience.',
+    description:
+      'I rebuild an outdated site: keeping what works and changing what gets in the way of the impression and the user.',
+    solves: [
+      'The site is visually or technically outdated',
+      'It is hard to use on a phone',
+      'Visitors can’t find the information they need',
+    ],
+    includes: [
+      'Review of the current site',
+      'New structure and visual concept',
+      'Updated interface and responsiveness',
+      'Content migration',
+    ],
+    glyph: 'cycle',
+  },
+  {
+    slug: 'launch',
+    index: '04',
+    title: 'Launch & Optimization',
+    cta: 'Discuss a launch',
+    short: 'Getting the site ready for launch: testing, optimization and technical setup.',
+    description:
+      'I take the project through to publication: testing, optimizing and configuring so the launch goes calmly.',
+    solves: [
+      'The site is ready, but it’s unclear how to publish it',
+      'Pages load slowly',
+      'The site needs checking before launch',
+    ],
+    includes: [
+      'Checking pages, forms and responsiveness',
+      'Load speed optimization',
+      'Basic SEO setup',
+      'Publishing and connecting a domain once the details are available',
+    ],
+    glyph: 'launch',
+  },
+];
+
+export const SERVICES: Localized<Service[]> = { ru: servicesRu, en: servicesEn };
+
+export const SITE_TYPES: Localized<typeof siteTypesRu> = {
+  ru: siteTypesRu,
+  en: [
+    { title: 'Landing Pages', note: 'One page — one offer' },
+    { title: 'Business Websites', note: 'A site for a company or business' },
+    { title: 'Corporate Websites', note: 'Multi-page structure' },
+    { title: 'Portfolio Websites', note: 'Presenting your work' },
+    { title: 'Personal Websites', note: 'Personal brand and expertise' },
+    { title: 'E-commerce Websites', note: 'Catalogue and sales — after assessing the task' },
+    { title: 'Presentation Websites', note: 'A product, an event, a launch' },
+    { title: 'Custom Websites', note: 'Non-standard tasks' },
+  ],
+};
+
+export const COOPERATION_FLOW: Localized<string[]> = {
+  ru: flowRu,
+  en: ['Idea', 'Structure', 'Design', 'Development', 'Testing', 'Launch'],
+};

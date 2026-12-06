@@ -3,8 +3,11 @@
 import Button from '../ui/Button.astro';
 import Coordinates from '../ui/Coordinates.astro';
 import { HOME } from '../../data/content';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
 
-const { hero } = HOME;
+const { l } = i18n(Astro.url);
+const { hero } = HOME[l];
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-figure="1">
@@ -30,7 +33,7 @@ const { hero } = HOME;
 
   <div class="hero__bar container mono muted" aria-hidden="true">
     <span class="hero__scroll"><span class="hero__scroll-line"></span>scroll</span>
-    <span class="hero__caption">Дизайн · Разработка · Запуск</span>
+    <span class="hero__caption">{UI[l].hero.caption}</span>
     <Coordinates />
   </div>
 </section>

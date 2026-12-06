@@ -25,4 +25,6 @@ export interface Project {
   url?: string;
   year?: number;
   published: boolean;
+  /** English text for the /en/ site. Fields left out fall back to the Russian ones. */
+  en?: Partial<Pick<Project, 'title' | 'category' | 'description' | 'services' | 'task' | 'goal' | 'concept' | 'solutions' | 'result'>>;
 }

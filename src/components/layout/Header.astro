@@ -3,20 +3,32 @@ import { Menu, X, Send } from '@lucide/astro';
 import Logo from '../ui/Logo.astro';
 import { MAIN_NAV, SECONDARY_NAV } from '../../data/navigation';
 import { TELEGRAM_URL } from '../../data/site';
+import { UI } from '../../data/ui';
+import { i18n, localizePath, stripLocale } from '../../i18n';
 
-const path = Astro.url.pathname;
-const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
+const { l, href } = i18n(Astro.url);
+const t = UI[l];
+const path = stripLocale(Astro.url.pathname);
+const isActive = (item: string) => (item === '/' ? path === '/' : path.startsWith(item.replace(/\/$/, '')));
+const main = MAIN_NAV[l];
+const secondary = SECONDARY_NAV[l];
+// The same page in the other language (the 404 page has no twin, so it leads home)
+const twin = /404/.test(path) ? '/' : path;
+const langs = [
+  { code: 'ru', label: 'RU', name: t.lang.ru, href: localizePath(twin, 'ru') },
+  { code: 'en', label: 'EN', name: t.lang.en, href: localizePath(twin, 'en') },
+] as const;
 ---
 
 <header class="header" data-header>
   <div class="header__inner container">
     <Logo />
 
-    <nav class="header__nav" aria-label="Основная навигация">
+    <nav class="header__nav" aria-label={t.header.nav}>
       <ul role="list">
-        {MAIN_NAV.map((item) => (
+        {main.map((item) => (
           <li>
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <a href={href(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
               <span class="mono idx-s" aria-hidden="true">{item.index}</span>
               <span class="nav-label">{item.label}</span>
             </a>
@@ -26,11 +38,21 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </nav>
 
     <div class="header__tools">
+      <nav class="lang mono" aria-label={t.lang.label}>
+        {langs.map((x, i) => (
+          <>
+            {i > 0 && <span class="lang__sep" aria-hidden="true">/</span>}
+            <a href={x.href} hreflang={x.code} lang={x.code} aria-current={x.code === l ? 'true' : undefined} data-lang={x.code}>
+              <span aria-hidden="true">{x.label}</span><span class="visually-hidden">{x.name}</span>
+            </a>
+          </>
+        ))}
+      </nav>
       {TELEGRAM_URL && (
         <a class="tg mono" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
           <Send size={14} stroke-width={1.5} aria-hidden="true" />
           <span>Telegram</span>
-          <span class="visually-hidden"> (откроется в новой вкладке)</span>
+          <span class="visually-hidden">{t.newTab}</span>
         </a>
       )}
       <button
@@ -38,8 +60,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         type="button"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        data-menu-toggle>
-        <span class="visually-hidden" data-menu-label>Открыть меню</span>
+        data-menu-toggle
+        data-open-label={t.header.menuOpen}
+        data-close-label={t.header.menuClose}>
+        <span class="visually-hidden" data-menu-label>{t.header.menuOpen}</span>
         <Menu class="burger__open" size={22} stroke-width={1.5} aria-hidden="true" />
         <X class="burger__close" size={22} stroke-width={1.5} aria-hidden="true" />
       </button>
@@ -48,14 +72,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 </header>
 
 <!-- Mobile menu (PROJECT.md §6.1 block 2): dims the page, Esc / backdrop closes it -->
-<div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" data-menu hidden>
-  <button class="menu__backdrop" type="button" tabindex="-1" aria-label="Закрыть меню" data-menu-close></button>
+<div class="menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label={t.header.menu} data-menu hidden>
+  <button class="menu__backdrop" type="button" tabindex="-1" aria-label={t.header.menuClose} data-menu-close></button>
   <div class="menu__panel">
-    <nav aria-label="Мобильная навигация">
+    <nav aria-label={t.header.mobileNav}>
       <ul role="list" class="menu__list">
-        {[...SECONDARY_NAV.slice(0, 1), ...MAIN_NAV, ...SECONDARY_NAV.slice(1)].map((item, i) => (
+        {[...secondary.slice(0, 1), ...main, ...secondary.slice(1)].map((item, i) => (
           <li style={`--i:${i}`}>
-            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <a href={href(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
               <span class="mono muted">{item.index}</span>
               <span>{item.label}</span>
             </a>
@@ -66,10 +90,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <div class="menu__foot">
       {TELEGRAM_URL ? (
         <a class="menu__tg mono" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
-          <Send size={14} stroke-width={1.5} aria-hidden="true" /> Написать в Telegram
+          <Send size={14} stroke-width={1.5} aria-hidden="true" /> {t.header.telegram}
         </a>
       ) : (
-        <a class="menu__tg mono" href="/contact/#form">Оставить заявку →</a>
+        <a class="menu__tg mono" href={href('/contact/#form')}>{t.header.request}</a>
       )}
       <p class="mono muted">PEKELNA.WEB — digital spaces with character</p>
     </div>
@@ -125,6 +149,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .header__nav a:hover::after, .header__nav a[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
 
   .header__tools { display: flex; align-items: center; gap: 0.5rem; }
+
+  /* Language switch: the current language is bright, the other one waits in grey */
+  .lang { display: inline-flex; align-items: center; font-size: 0.75rem; letter-spacing: 0.06em; margin-right: 0.25rem; }
+  .lang a {
+    display: inline-grid; place-items: center;
+    min-width: 2.25rem; min-height: 2.5rem; padding: 0 0.25rem;
+    color: var(--c-gray);
+    transition: color var(--dur) var(--ease-breath);
+  }
+  .lang a:hover { color: var(--c-white); }
+  .lang a[aria-current] {
+    color: var(--c-text);
+    background: linear-gradient(currentColor, currentColor) center calc(100% - 0.55rem) / 1.1rem 1px no-repeat;
+  }
+  .lang__sep { color: var(--c-border); }
+  @media (max-width: 400px) { .lang { margin-right: 0; } .lang a { min-width: 1.875rem; } }
   .tg {
     display: inline-flex; align-items: center; gap: 0.5rem;
     min-height: 2.5rem; padding: 0 0.875rem;
@@ -222,7 +262,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       menu.hidden = false;
       requestAnimationFrame(() => menu.classList.add('is-open'));
       toggle.setAttribute('aria-expanded', 'true');
-      if (label) label.textContent = 'Закрыть меню';
+      if (label) label.textContent = toggle.dataset.closeLabel ?? '';
       document.body.classList.add('is-locked');
       header?.classList.add('is-scrolled');
       focusables()[0]?.focus({ preventScroll: true });
@@ -230,7 +270,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     const close = (restoreFocus = true) => {
       menu.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
-      if (label) label.textContent = 'Открыть меню';
+      if (label) label.textContent = toggle.dataset.openLabel ?? '';
       document.body.classList.remove('is-locked');
       header?.classList.toggle('is-scrolled', window.scrollY > 24);
       setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 600);

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Manifesto from '../components/sections/Manifesto.astro';
+import SelectedWork from '../components/sections/SelectedWork.astro';
+import ServicesPreview from '../components/sections/ServicesPreview.astro';
+import Philosophy from '../components/sections/Philosophy.astro';
+import ProcessPreview from '../components/sections/ProcessPreview.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+
+const { l } = i18n(Astro.url);
+---
+
+<BaseLayout
+  description={UI[l].pages.home.description}
+  preloader>
+  <Hero />
+  <Manifesto />
+  <SelectedWork />
+  <ServicesPreview />
+  <Philosophy />
+  <ProcessPreview />
+  <FinalCTA />
+</BaseLayout>

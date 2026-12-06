@@ -1,14 +1,17 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import type { Project } from '../../types/project';
+import { UI } from '../../data/ui';
+import { i18n } from '../../i18n';
 interface Props { project: Project; index: number; size?: 'l' | 's' }
 const { project, index, size = 'l' } = Astro.props;
+const { l, href } = i18n(Astro.url);
 ---
 
 <article class={`card card--${size}`} data-reveal>
-  <a href={`/work/${project.slug}/`} data-cursor="view" data-track="project_open">
+  <a href={href(`/work/${project.slug}/`)} data-cursor="view" data-track="project_open">
     <div class="card__media">
-      <img src={project.thumbnail} alt={`Превью проекта ${project.title}`} loading="lazy" decoding="async" />
+      <img src={project.thumbnail} alt={`${UI[l].work.preview}: ${project.title}`} loading="lazy" decoding="async" />
       <span class="card__idx mono">{String(index + 1).padStart(2, '0')}</span>
     </div>
     <div class="card__meta">

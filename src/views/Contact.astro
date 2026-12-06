@@ -1,0 +1,64 @@
+---
+import { Send } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import { CONTACT as C } from '../data/content';
+import { UI } from '../data/ui';
+import { i18n } from '../i18n';
+import { TELEGRAM_URL } from '../data/site';
+import { isTelegramDeliveryConfigured } from '../lib/telegram';
+
+const formEnabled = isTelegramDeliveryConfigured();
+const { l } = i18n(Astro.url);
+const t = UI[l].pages.contact;
+const CONTACT = C[l];
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}>
+  <PageHero index="06" label="Contact" heading={CONTACT.heading} sub={CONTACT.sub} />
+
+  <section class="contact container section" aria-label={t.section} data-figure="0.15">
+    <div class="contact__aside">
+      <p class="contact__intro">{CONTACT.intro}</p>
+      {TELEGRAM_URL ? (
+        <a class="tg-card" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" data-track="telegram_click">
+          <span class="mono muted">{t.fastest}</span>
+          <span class="tg-card__title"><Send size={20} stroke-width={1.5} aria-hidden="true" /> {UI[l].header.telegram}</span>
+          <span class="visually-hidden">{UI[l].newTab}</span>
+        </a>
+      ) : (
+        <p class="contact__note mono muted">{CONTACT.noTelegram}</p>
+      )}
+      <ul class="contact__steps" role="list">
+        {t.steps.map((step, i) => <li><span class="mono muted">{String(i + 1).padStart(2, '0')}</span> {step}</li>)}
+      </ul>
+    </div>
+    <div class="contact__form" data-reveal>
+      <h2 class="visually-hidden">{t.form}</h2>
+      <ContactForm enabled={formEnabled} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-top: 0; }
+  @media (min-width: 1024px) { .contact { grid-template-columns: 5fr 7fr; } }
+  .contact__aside { display: grid; align-content: start; gap: var(--space-l); }
+  .contact__intro { font-size: var(--fs-lg); color: var(--c-gray); max-width: 36ch; }
+  .contact__note { padding: 1rem; border: 1px dashed var(--c-border); border-radius: var(--r-s); max-width: 36ch; }
+  .tg-card {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-m);
+    transition: border-color var(--dur), background var(--dur);
+  }
+  .tg-card:hover { border-color: var(--c-gray); background: var(--c-charcoal); }
+  .tg-card__title { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); letter-spacing: -0.03em; }
+  .contact__steps { display: grid; border-top: 1px solid transparent; border-image: var(--hair) 1; }
+  .contact__steps li { display: flex; gap: 1rem; padding-block: 0.875rem; border-bottom: 1px solid transparent; border-image: var(--hair) 1; color: var(--c-gray); }
+</style>
