@@ -1,22 +1,22 @@
 ---
-title: Paper Planet
-client: Paper Planet Magazine
+title: Бумажная планета
+client: Журнал «Бумажная планета»
 year: 2023
-summary: An editorial redesign for a climate magazine. Each issue is printed on a different recycled stock.
-tags: [Editorial, Type]
-role: [Editorial design, Art direction]
+summary: Редизайн климатического журнала. Каждый номер печатается на новой переработанной бумаге.
+tags: [Редакционный дизайн, Шрифт]
+role: [Редакционный дизайн, Арт-дирекшн]
 art: stack
 colors: { bg: '#f4f1ea', fg: '#0e0e0e', accent: '#ff5b2e' }
 featured: false
 order: 6
 ---
 
-## The brief
+## Задача
 
-A climate magazine that was quietly worthy and wanted to get loud.
+Тихий и правильный журнал о климате, который захотел говорить громко.
 
-## The idea
+## Идея
 
-A flexible grid that breaks on purpose. Headlines collide with images, and each issue gets its own "crisis colour" drawn from a climate dataset.
+Гибкая сетка, которая ломается намеренно. Заголовки сталкиваются с изображениями, а у каждого номера свой «кризисный цвет», взятый из климатических данных.
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.

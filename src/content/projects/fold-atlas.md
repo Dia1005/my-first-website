@@ -1,28 +1,28 @@
 ---
-title: Fold Atlas
-client: Museum of Lost Maps
+title: Атлас складок
+client: Музей потерянных карт
 year: 2025
-summary: An interactive archive of 4,000 historic maps you browse by folding, crumpling and zooming.
-tags: [UI, Web, Creative code]
-role: [Interface design, Prototyping, WebGL direction]
+summary: Интерактивный архив из 4000 старинных карт, по которому путешествуешь, складывая, сминая и приближая их.
+tags: [Интерфейсы, Веб, Креативный код]
+role: [Дизайн интерфейса, Прототипирование, WebGL-арт-дирекшн]
 art: grid
 colors: { bg: '#3d3dff', fg: '#f4f1ea', accent: '#d4ff3a' }
 featured: true
 order: 3
 ---
 
-## The brief
+## Задача
 
-The museum's map archive sat behind a search box nobody used. They wanted people to wander through it instead.
+Архив карт музея прятался за строкой поиска, которой никто не пользовался. Музей хотел, чтобы по нему можно было бродить.
 
-## The idea
+## Идея
 
-Every map is a sheet of paper in 3D space. Folding two maps together reveals the places they share. Crumpling one sends it back to the pile.
+Каждая карта — лист бумаги в 3D-пространстве. Если сложить две карты вместе, проявляются общие для них места. Смятая карта возвращается в стопку.
 
-## Outcome
+## Результат
 
-- WebGL archive explorer
-- 3× longer average sessions
-- Shortlisted for a digital design award
+- WebGL-навигатор по архиву
+- Средняя сессия в 3 раза длиннее
+- Шорт-лист премии в области цифрового дизайна
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.

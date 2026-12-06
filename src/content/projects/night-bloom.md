@@ -1,28 +1,28 @@
 ---
-title: Night Bloom
-client: Night Bloom Festival
+title: Ночной цвет
+client: Фестиваль «Ночной цвет»
 year: 2025
-summary: A display typeface that opens like a flower as the night goes on, built for a four-night music festival.
-tags: [Type, Motion]
-role: [Type design, Campaign, Motion]
+summary: Акцидентный шрифт, который раскрывается как цветок по мере того, как идёт ночь. Для четырёхдневного музыкального фестиваля.
+tags: [Шрифт, Моушн]
+role: [Шрифтовой дизайн, Кампания, Моушн]
 art: sun
 colors: { bg: '#0e0e0e', fg: '#d4ff3a', accent: '#ff5b2e' }
 featured: true
 order: 2
 ---
 
-## The brief
+## Задача
 
-The festival runs from dusk to dawn. Its visuals had to change across those hours.
+Фестиваль идёт от заката до рассвета. Визуальный язык должен был меняться вместе с этими часами.
 
-## The idea
+## Идея
 
-*Bloom Display* is a variable font with a "petal" axis. Posters printed for each night use a heavier petal value, and the screens on site shift in real time with the stage clock.
+*Bloom Display* — вариативный шрифт с осью «лепесток». Афиши для каждой ночи напечатаны со всё более пышным лепестком, а экраны на площадке меняются в реальном времени вместе с часами сцены.
 
-## Outcome
+## Результат
 
-- Variable typeface with 3 axes
-- 40+ poster variations
-- Real-time stage visuals
+- Вариативный шрифт с 3 осями
+- Более 40 вариантов афиш
+- Визуалы для сцены в реальном времени
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.

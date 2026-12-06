@@ -1,22 +1,22 @@
 ---
-title: Echo Chamber
-client: Lua Ferro (musician)
+title: Эхо-камера
+client: Lua Ferro (музыкант)
 year: 2024
-summary: Generative album art that redraws itself from the waveform of every listener's play.
-tags: [Creative code, Art direction]
-role: [Generative design, Art direction]
+summary: Генеративная обложка альбома, которая перерисовывает себя по звуковой волне каждого прослушивания.
+tags: [Креативный код, Арт-дирекшн]
+role: [Генеративный дизайн, Арт-дирекшн]
 art: orbit
 colors: { bg: '#d4ff3a', fg: '#0e0e0e', accent: '#3d3dff' }
 featured: false
 order: 5
 ---
 
-## The brief
+## Задача
 
-An album about feedback loops needed a cover that never repeats itself.
+Альбому о петлях обратной связи нужна была обложка, которая никогда не повторяется.
 
-## The idea
+## Идея
 
-A small generative system turns audio into orbital drawings. The streaming cover, vinyl sleeve and tour visuals are all output from the same code.
+Небольшая генеративная система превращает звук в орбитальные рисунки. Обложка для стримингов, конверт винила и визуалы тура — всё это результат одного и того же кода.
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.

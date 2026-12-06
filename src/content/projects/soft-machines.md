@@ -1,28 +1,28 @@
 ---
-title: Soft Machines
+title: Мягкие машины
 client: Plush Robotics
 year: 2026
-summary: A squishy, friendly identity for a robotics lab that builds machines you want to hug.
-tags: [Branding, Motion]
-role: [Brand identity, Logo system, Motion language]
+summary: Мягкая и дружелюбная айдентика для лаборатории робототехники, чьи машины хочется обнять.
+tags: [Брендинг, Моушн]
+role: [Айдентика, Система логотипов, Моушн-язык]
 art: blob
 colors: { bg: '#ff9ee5', fg: '#0e0e0e', accent: '#3d3dff' }
 featured: true
 order: 1
 ---
 
-## The brief
+## Задача
 
-Plush Robotics builds soft, pneumatic grippers for elder care. Robots usually look cold and clinical. This lab wanted the opposite: a brand that feels like a warm hand.
+Plush Robotics создаёт мягкие пневматические захваты для ухода за пожилыми людьми. Роботы обычно выглядят холодно и стерильно. Лаборатории нужно было обратное: бренд, который ощущается как тёплая ладонь.
 
-## The idea
+## Идея
 
-The logo inflates. Every letterform is drawn as a pressure-filled shape that swells and deflates with the company's own air-flow data. Static applications freeze one breath in time.
+Логотип надувается. Каждая буква нарисована как форма под давлением: она набухает и сдувается в такт данным о потоке воздуха в самих роботах. Статичные носители фиксируют один «вдох».
 
-## Outcome
+## Результат
 
-- A logo system with 120 "breath states"
-- A motion toolkit used across product UI and events
-- A custom rounded typeface, *Plush Sans*
+- Система логотипа из 120 «состояний дыхания»
+- Моушн-набор для интерфейсов продукта и мероприятий
+- Собственный округлый шрифт *Plush Sans*
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.

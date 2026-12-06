@@ -1,28 +1,28 @@
 ---
-title: Grain & Grit
-client: Forno Bravo Bakery
+title: Зерно и закваска
+client: Пекарня Forno Bravo
 year: 2024
-summary: Packaging and a stamp system for a sourdough bakery, with labels printed on the day and the time of each bake.
-tags: [Branding, Packaging]
-role: [Packaging, Illustration, Print]
+summary: Упаковка и система штампов для пекарни на закваске. На каждой этикетке — день и время выпечки.
+tags: [Брендинг, Упаковка]
+role: [Упаковка, Иллюстрация, Полиграфия]
 art: stripes
 colors: { bg: '#ff5b2e', fg: '#0e0e0e', accent: '#f4f1ea' }
 featured: true
 order: 4
 ---
 
-## The brief
+## Задача
 
-A tiny bakery with a cult following and no visual identity at all.
+Крошечная пекарня с культовыми поклонниками и полным отсутствием визуального стиля.
 
-## The idea
+## Идея
 
-A rubber-stamp kit the bakers use every morning. Each bag gets the bake time, the flour type and a mood face. No two labels are the same.
+Набор резиновых штампов, которым пекари пользуются каждое утро. На каждом пакете — время выпечки, вид муки и рожица настроения. Двух одинаковых этикеток не бывает.
 
-## Outcome
+## Результат
 
-- Stamp kit of 36 pieces
-- Bags, boxes and signage
-- A zine about bread
+- Набор из 36 штампов
+- Пакеты, коробки и вывески
+- Зин о хлебе
 
-> Placeholder copy. Replace with your real case study.
+> Текст-заглушка. Замените своим кейсом.
