@@ -6,6 +6,8 @@
  * Extra effects: assembly on first view, a pointer/touch "brush" that blows particles aside,
  * scatter on scroll-out, floating dust and a faint scan line.
  *
+ * With a <video> inside, its frames are drawn instead of the still, so the figure itself moves.
+ *
  * Decorative only. Without JS or with prefers-reduced-motion the plain <img> is shown.
  */
 
@@ -19,6 +21,7 @@ export function mountParticleImage(root: HTMLElement) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const img = root.querySelector('img');
   const canvas = root.querySelector('canvas');
+  const video = root.querySelector('video');
   const ctx = canvas?.getContext('2d');
   if (!img || !canvas || !ctx) return;
 
@@ -71,11 +74,17 @@ export function mountParticleImage(root: HTMLElement) {
     const s = Math.max(W / iw, H / ih);
     rect = { w: iw * s, h: ih * s, x: (W - iw * s) * fx, y: (H - ih * s) * fy };
 
-    // Sample the picture into particles; brighter pixels are kept more often.
-    const off = document.createElement('canvas');
+    sample(playing() ? video! : img);
+  };
+
+  // Sample the picture (or the current video frame) into particles; brighter pixels are kept more often.
+  const off = document.createElement('canvas');
+  const octx = off.getContext('2d', { willReadFrequently: true })!;
+  let sampledAt = 0;
+  const sample = (source: CanvasImageSource) => {
+    sampledAt = performance.now();
     off.width = W; off.height = H;
-    const octx = off.getContext('2d', { willReadFrequently: true })!;
-    octx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
+    octx.drawImage(source, rect.x, rect.y, rect.w, rect.h);
     const src = octx.getImageData(0, 0, W, H).data;
     const target = small ? 16000 : 42000;
     const step = Math.max(1, Math.ceil(Math.sqrt((W * H * 0.3) / target)));
@@ -120,6 +129,27 @@ export function mountParticleImage(root: HTMLElement) {
     return amount * (1 - ease((k - HOLD - OUT - REST) / BACK));
   };
 
+  // ---- Optional looping video: the figure itself moves; drawn in place of the still ----
+  let videoOk = false;
+  let pickVideo = () => {};
+  if (video) {
+    const mq = window.matchMedia(video.dataset.portrait || '(max-width: 767px)');
+    const pick = () => {
+      const next = (mq.matches ? video.dataset.srcMobile : video.dataset.src) || '';
+      if (!next || video.getAttribute('src') === next) return;
+      videoOk = false;
+      video.src = next;
+      video.load();
+      if (visible) video.play().catch(() => {});
+    };
+    video.addEventListener('playing', () => { videoOk = true; });
+    video.addEventListener('error', () => { videoOk = false; });
+    // Loaded only once the block comes into view (see the observer below).
+    mq.addEventListener('change', () => { if (video.getAttribute('src')) pick(); });
+    pickVideo = pick;
+  }
+  const playing = () => !!video && videoOk && video.readyState >= 2;
+
   // ---- Pointer / touch brush ----
   let pxT = -1e4, pyT = -1e4, px = -1e4, py = -1e4, pIn = 0, pInT = 0;
   const onMove = (cx: number, cy: number) => {
@@ -142,6 +172,9 @@ export function mountParticleImage(root: HTMLElement) {
     const top = root.getBoundingClientRect().top;
     const scroll = clamp01(-top / Math.max(1, H)) * (1 + EDGE);
     const F = Math.max(frontAt(t), scroll);
+    // While the picture is whole, re-sample particles from the moving figure now and then,
+    // so the next dissolve starts from the pose it is actually in.
+    if (F <= 0 && pIn < 0.01 && playing() && now - sampledAt > 1500) sample(video!);
 
     px += (pxT - px) * 0.12; py += (pyT - py) * 0.12;
     pIn += (pInT - pIn) * 0.06;
@@ -153,7 +186,7 @@ export function mountParticleImage(root: HTMLElement) {
 
     // 1. The picture, erased behind the wave front and under the brush.
     if (F < 1 + EDGE) {
-      ctx.drawImage(img, rect.x, rect.y, rect.w, rect.h);
+      ctx.drawImage(playing() ? video! : img, rect.x, rect.y, rect.w, rect.h);
       ctx.globalCompositeOperation = 'destination-out';
       if (F > 0) {
         const [x0, y0] = axisPoint(F - EDGE);
@@ -252,6 +285,9 @@ export function mountParticleImage(root: HTMLElement) {
   const io = new IntersectionObserver(([e]) => {
     const was = visible;
     visible = e.isIntersecting;
+    if (video && ready) {
+      if (visible) { pickVideo(); video.play().catch(() => {}); } else video.pause();
+    }
     // Keep the timeline where it was while off-screen.
     if (!visible && was) pausedAt = performance.now();
     if (visible && !was && pausedAt && started >= 0) started += performance.now() - pausedAt;
@@ -264,6 +300,7 @@ export function mountParticleImage(root: HTMLElement) {
       ready = true;
       root.classList.add('is-live');
       io.observe(root);
+      document.addEventListener('visibilitychange', () => { if (video && !document.hidden && visible) video.play().catch(() => {}); });
       raf = requestAnimationFrame(tick);
     }
   };

@@ -1,12 +1,15 @@
 ---
 /**
- * Decorative image that dissolves into particles and reassembles (src/scripts/particle-image.ts).
+ * Decorative image (optionally a looping video) that dissolves into particles and reassembles (src/scripts/particle-image.ts).
  * Falls back to the plain image without JS or with prefers-reduced-motion.
  */
 interface Props {
   src: string;
   /** Optional portrait crop for phones and portrait tablets */
   srcMobile?: string;
+  /** Looping video of the same picture: the figure itself moves (start frame = src) */
+  video?: string;
+  videoMobile?: string;
   width: number;
   height: number;
   /** Side the particles drift toward */
@@ -19,7 +22,7 @@ interface Props {
   eager?: boolean;
   class?: string;
 }
-const { src, srcMobile, width, height, dir = 'left', amount = 0.55, fx = 0.5, fy = 0.5, eager = false, class: cls = '' } = Astro.props;
+const { src, srcMobile, video, videoMobile, width, height, dir = 'left', amount = 0.55, fx = 0.5, fy = 0.5, eager = false, class: cls = '' } = Astro.props;
 const portrait = '(max-width: 767px), (max-width: 1180px) and (orientation: portrait)';
 ---
 
@@ -37,13 +40,15 @@ const portrait = '(max-width: 767px), (max-width: 1180px) and (orientation: port
       style={`object-position: ${fx * 100}% ${fy * 100}%`}
     />
   </picture>
+  {video && <video muted loop playsinline preload="none" data-src={video} data-src-mobile={videoMobile ?? video} data-portrait={portrait}></video>}
   <canvas></canvas>
 </div>
 
 <style>
   .pimg { position: relative; width: 100%; height: 100%; overflow: hidden; touch-action: pan-y; }
-  img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  img, canvas, video { position: absolute; inset: 0; width: 100%; height: 100%; }
   img { object-fit: cover; transition: opacity 600ms var(--ease-out); }
+  video { opacity: 0; pointer-events: none; }
   canvas { opacity: 0; transition: opacity 600ms var(--ease-out); }
   .pimg:global(.is-live) img { opacity: 0; }
   .pimg:global(.is-live) canvas { opacity: 1; }
