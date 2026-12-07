@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BIG BILL — Stack it your way</title>
+  <meta name="description" content="Build your own burger at BIG BILL: tap a layer, watch it drop, crown it.">
+  <meta name="theme-color" content="#c8461a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <a class="logo" href="#" data-brand-name>BIG BILL</a>
+      <nav class="nav" aria-label="Main">
+        <ul data-menu></ul>
+      </nav>
+      <button class="btn btn--tomato top__cta" type="button" data-action="crown" data-brand-cta>Order now</button>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow" data-brand-eyebrow></p>
+      <h1 id="title" class="title">Stack it <em>your</em> way</h1>
+      <p class="lede" data-brand-lede></p>
+      <p class="last" aria-live="polite" data-last></p>
+    </section>
+
+    <section class="stage" aria-label="Burger">
+      <div class="disc" aria-hidden="true"></div>
+      <div class="sides" data-sides aria-hidden="true"></div>
+      <div class="burger" data-burger role="group" aria-label="Your burger">
+        <div class="burger__shadow" aria-hidden="true"></div>
+        <div class="burger__stack" data-stack></div>
+      </div>
+    </section>
+
+    <aside class="receipt-col" aria-label="Your order">
+      <div class="receipt-wrap">
+        <div class="receipt" id="receipt">
+          <header class="receipt__head">
+            <strong data-brand-name>BIG BILL</strong>
+            <span data-slip></span>
+          </header>
+          <ul class="receipt__lines" data-lines></ul>
+          <dl class="receipt__sum">
+            <div class="receipt__row"><dt>Layers</dt><dd data-count>0</dd></div>
+            <div class="receipt__row"><dt>Height</dt><dd><span data-height>0.0</span> cm</dd></div>
+            <div class="receipt__row receipt__row--total"><dt>Total</dt><dd data-total>0.00</dd></div>
+          </dl>
+          <p class="receipt__foot">Thank you — eat it while it's hot</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn--mustard" type="button" data-action="crown">Crown it</button>
+        <button class="btn btn--ghost" type="button" data-action="reset">Start over</button>
+      </div>
+    </aside>
+
+    <section class="tray" id="tray" aria-label="Ingredient tray">
+      <div class="tray__strip">
+        <ul class="tray__group" data-tray-layers aria-label="Layers"></ul>
+        <span class="tray__divider" aria-hidden="true"></span>
+        <ul class="tray__group" data-tray-sides aria-label="Sides"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="dock" aria-label="Order total">
+    <div class="dock__total">
+      <span class="dock__label">Total</span>
+      <strong data-total>0.00</strong>
+    </div>
+    <button class="btn btn--ghost btn--sm" type="button" data-action="reset">Start over</button>
+    <button class="btn btn--mustard btn--sm" type="button" data-action="crown">Crown it</button>
+  </div>
+
+  <dialog class="card" data-card aria-labelledby="card-title">
+    <button class="card__close" type="button" data-action="close" aria-label="Close">×</button>
+    <p class="eyebrow" data-card-no></p>
+    <h2 id="card-title" class="card__title">Your <em>tall order</em> is in</h2>
+    <ul class="card__lines" data-card-lines></ul>
+    <dl class="card__sum">
+      <div><dt>Height</dt><dd data-card-height></dd></div>
+      <div><dt>Total</dt><dd data-card-total></dd></div>
+    </dl>
+    <div class="card__actions">
+      <button class="btn btn--mustard" type="button" data-action="close">Keep stacking</button>
+      <button class="btn btn--ghost" type="button" data-action="reset">Start over</button>
+    </div>
+  </dialog>
+</body>
+</html>
