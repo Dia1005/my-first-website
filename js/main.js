@@ -1,82 +1,87 @@
 'use strict';
 
 /* =====================================================================
-   CONTENT — edit everything here.
-   Layer numbers (all relative to the bun):
-     W     width, 1 = bun width
-     ratio image height ÷ image width
-     rise  share of its own height the layer adds to the stack
-     sink  share of its own height it sinks into the layer below
+   CONTENT — change the place here, the mechanics below stay the same.
+
+   Layer numbers, all relative to the bun:
+     w      width, 1 = bun width
+     ratio  picture height ÷ picture width
+     rise   share of its own height the layer adds to the stack
+     sink   share of its own height it sinks into the layer below
    ===================================================================== */
 
 const BRAND = {
-  name: 'TALL ORDER',
-  mark: 'TO',
-  cta: 'Order ahead',
-  kicker: 'Build-your-own · Counter No. 7',
-  title: ['Stack it ', 'your', ' way.'],
-  lede: 'Tap a layer in the tray and it drops onto the bun. Stack up to twelve, pull any of them back off, then crown it.',
+  name: 'Tall Order',                 // first word upright, the rest in mustard italic
+  kicker: 'Burger bar · Open 11 to 11',
+  title: ['Stack it', 'your', 'way.'],
+  lede: 'Pick your layers from the tray. We grill it, stack it and have it ready in about 12 minutes.',
+  howTo: 'Tap a layer below to drop it on. Tap anything in the stack to take it off.',
+  ready: 'about 12 minutes',
   currency: '$',
-  bunCm: 11, // real bun diameter, used to turn the stack into centimetres
+  orderNo: 42,
+  cta: { label: 'Find a table', href: 'tel:+10000000000' }, // put your booking link or phone here
 };
 
-const MENU = [
-  { label: 'Build', href: '#build' },
-  { label: 'Tray', href: '#tray' },
-  { label: 'Your order', href: '#receipt' },
+const NAV = [
+  { label: 'Menu', href: '#tray' },
+  { label: 'Our grill', href: '#build' },
+  { label: 'Visit', href: '#' },
+  { label: 'Order', href: '#receipt' },
 ];
 
 const BUN = {
-  name: 'Sesame bun',
-  price: 1.5,
-  bottom: { img: 'img/bun-bottom.webp', W: 1,    ratio: 0.585, rise: 0.42, sink: 0 },
-  top:    { img: 'img/bun-top.webp',    W: 1.01, ratio: 0.592, rise: 0.92, sink: 0.22 },
+  name: 'Brioche bun',
+  price: 3,
+  bottom: { img: 'img/bun-bottom.webp', w: 1,    ratio: 0.585, rise: 0.42, sink: 0 },
+  top:    { img: 'img/bun-top.webp',    w: 1.01, ratio: 0.592, rise: 0.92, sink: 0.22 },
 };
 
 const LAYERS = [
-  { id: 'patty',   name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',     price: 3.4, img: 'img/patty.webp',   W: 0.99, ratio: 0.576, rise: 0.20, sink: 0.10 },
-  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',   price: 3.2, img: 'img/chicken.webp', W: 1.01, ratio: 0.575, rise: 0.20, sink: 0.10 },
-  { id: 'cheese',  name: 'Cheddar',        desc: 'Melted till it drips. Then a bit more.',     price: 1.1, img: 'img/cheese.webp',  W: 0.98, ratio: 0.872, rise: 0.10, sink: 0.42 },
-  { id: 'bacon',   name: 'Bacon',          desc: 'Maple-smoked strips, cooked extra crisp.',  price: 1.8, img: 'img/bacon.webp',   W: 0.98, ratio: 0.983, rise: 0.10, sink: 0.42 },
-  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',    price: 0.6, img: 'img/lettuce.webp', W: 1.04, ratio: 0.831, rise: 0.16, sink: 0.24 },
-  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',      price: 0.7, img: 'img/tomato.webp',  W: 0.94, ratio: 1.033, rise: 0.36, sink: 0.12 },
-  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                  price: 0.6, img: 'img/pickles.webp', W: 0.78, ratio: 1.347, rise: 0.08, sink: 0.50 },
-  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                  price: 0.5, img: 'img/onion.webp',   W: 0.80, ratio: 1.155, rise: 0.08, sink: 0.50 },
-  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',           price: 1.3, img: 'img/egg.webp',     W: 0.98, ratio: 0.627, rise: 0.14, sink: 0.22 },
-  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The secret stays.',  price: 0.6, img: 'img/sauce.webp',   W: 0.86, ratio: 0.698, rise: 0.08, sink: 0.40 },
+  { id: 'beef',    name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',        price: 4.5, img: 'img/beef.webp',    w: 0.99, ratio: 0.576, rise: 0.20, sink: 0.10 },
+  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',      price: 4.5, img: 'img/chicken.webp', w: 1.01, ratio: 0.575, rise: 0.20, sink: 0.10 },
+  { id: 'cheese',  name: 'Cheddar',        desc: 'Aged twelve months, melted over the edge.',     price: 1,   img: 'img/cheese.webp',  w: 0.98, ratio: 0.872, rise: 0.10, sink: 0.42 },
+  { id: 'bacon',   name: 'Bacon',          desc: 'Streaky, smoked over applewood, extra crisp.',  price: 2,   img: 'img/bacon.webp',   w: 0.98, ratio: 0.983, rise: 0.10, sink: 0.42 },
+  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',        price: 0.5, img: 'img/lettuce.webp', w: 1.04, ratio: 0.831, rise: 0.16, sink: 0.24 },
+  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',          price: 0.5, img: 'img/tomato.webp',  w: 0.94, ratio: 1.033, rise: 0.36, sink: 0.12 },
+  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                      price: 0.5, img: 'img/onion.webp',   w: 0.80, ratio: 1.155, rise: 0.08, sink: 0.50 },
+  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                      price: 0.5, img: 'img/pickles.webp', w: 0.78, ratio: 1.347, rise: 0.08, sink: 0.50 },
+  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',               price: 1.5, img: 'img/egg.webp',     w: 0.98, ratio: 0.627, rise: 0.14, sink: 0.22 },
+  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The recipe stays here.', price: 0.5, img: 'img/sauce.webp',   w: 0.86, ratio: 0.698, rise: 0.08, sink: 0.40 },
 ];
 
 const SIDES = [
-  { id: 'fries', name: 'Fries',          desc: 'Skin-on, double-fried, sea salt.',   price: 2.9, img: 'img/fries.webp', ratio: 1.03 },
-  { id: 'shake', name: 'Vanilla shake',  desc: 'Hand-spun, whipped cream, cold.',   price: 3.9, img: 'img/shake.webp', ratio: 1.802 },
+  { id: 'fries', name: 'Fries',         desc: 'Skin-on, double-fried, sea salt.', price: 3.5, img: 'img/fries.webp', ratio: 1.03,  w: 0.42 },
+  { id: 'shake', name: 'Vanilla shake', desc: 'Hand-spun, whipped cream on top.', price: 5,   img: 'img/shake.webp', ratio: 1.802, w: 0.25 },
 ];
 
-const START = ['lettuce', 'tomato', 'patty', 'cheese'];
+const START = ['beef', 'cheese'];   // bottom to top
 
 const MAX_LAYERS = 12;
 
+const BUN_CM = 11;                  // real bun width, for the ruler and the receipt
+
 /* =====================================================================
-   APP
+   MECHANICS
    ===================================================================== */
 
-const HOVER_GAP = 0.08;   // extra float of the top bun above the top layer, in bun widths
-const DROP_MS = 720;      // must match the drop keyframes in CSS
-const LAND_AT = 0.55;     // fraction of the drop where the layer hits the stack
-const MAX_SIDE = 9;
+const HOVER_GAP = 0.08;     // extra float of the top bun above the top layer, in bun widths
+const LAND_MS = 330;        // when a dropped layer hits the stack (drop lasts 0.52 s)
+const LEAVE_MS = 340;
+const TWEEN_MS = 420;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const byId = Object.fromEntries([...LAYERS, ...SIDES].map(x => [x.id, x]));
-const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-const reduced = () => motionQuery.matches;
+const BY_ID = Object.fromEntries([...LAYERS, ...SIDES].map(x => [x.id, x]));
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = () => motion.matches;
 const money = n => BRAND.currency + n.toFixed(2);
+const orderLabel = () => 'Order n° ' + String(state.orderNo).padStart(3, '0');
 
 const state = {
-  stack: [],                                      // [{ uid, id }] bottom → top
-  sides: Object.fromEntries(SIDES.map(s => [s.id, 0])),
+  stack: [],                 // live layers, bottom to top: [{ uid, id }]
+  sides: new Set(),
   crowned: false,
-  last: null,
-  ticket: 1000 + Math.floor(Math.random() * 9000),
+  orderNo: BRAND.orderNo,
 };
 let uidSeq = 0;
 let cardTimer = 0;
@@ -84,47 +89,54 @@ let lastFocus = null;
 
 const stage = $('#stage');
 const stackEl = $('#stack');
-const pieces = new Map();   // uid / 'bottom' / 'top' → element
+const pieces = new Map();    // uid | 'bottom' | 'top' → element
 let skewer = null;
+
+const live = () => state.stack;    // what goes to your kitchen: layers bottom to top
 
 /* ---------- static content ---------- */
 
+function logoHTML() {
+  const [first, ...rest] = BRAND.name.split(' ');
+  return `${first} <em>${rest.join(' ')}</em>`;
+}
+
 function fillContent() {
-  $('.brand-mark').textContent = BRAND.mark;
-  $('.brand-name').textContent = BRAND.name;
-  $('.r-brand').textContent = BRAND.name;
-  $('#cta').textContent = BRAND.cta;
+  $$('.logo').forEach(l => { l.innerHTML = logoHTML(); });
+  $('#nav').innerHTML = NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
+  const cta = $('#cta');
+  cta.textContent = BRAND.cta.label;
+  cta.href = BRAND.cta.href;
   $('#kicker').textContent = BRAND.kicker;
   const [a, em, b] = BRAND.title;
-  const h1 = $('#title');
-  h1.append(a);
-  const e = document.createElement('em'); e.textContent = em; h1.append(e, b);
+  $('#title').innerHTML = `${a} <br><em>${em}</em> ${b}`;
   $('#lede').textContent = BRAND.lede;
-  $('.nav ul').innerHTML = MENU.map(m => `<li><a href="${m.href}">${m.label}</a></li>`).join('');
-  $('#r-ticket').textContent = 'Ticket #' + state.ticket;
-  $('#r-date').textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  setNote('How it works', BRAND.howTo);
+  $('#bill-order').textContent = orderLabel() + ' · pick-up';
 
   const tile = (x, kind) => `
     <button class="tile" type="button" data-${kind}="${x.id}" title="${x.desc}">
-      <span class="tile-img"><img src="${x.img}" alt="" width="1200" height="${Math.round(1200 * (x.ratio || 0.8))}" loading="lazy" decoding="async"></span>
+      <span class="tile-img"><img src="${x.img}" alt="" width="1200" height="${Math.round(1200 * x.ratio)}" decoding="async"></span>
       <span class="tile-name">${x.name}</span>
       <span class="tile-price">${money(x.price)}</span>
-      <span class="tile-count" aria-hidden="true"></span>
+      <span class="tile-badge" aria-hidden="true"></span>
     </button>`;
-  $('#tray-row').innerHTML =
+  $('#tray-in').innerHTML =
     LAYERS.map(l => tile(l, 'layer')).join('') +
-    `<div class="tray-div" role="separator" aria-label="Sides"><span>Sides</span></div>` +
+    `<span class="tray-div" role="separator" aria-label="Sides"></span>` +
     SIDES.map(s => tile(s, 'side')).join('');
 
-  // buns are fixed pieces
-  pieces.set('bottom', makePiece(BUN.bottom.img, 'bun bun-bottom', 'div'));
+  pieces.set('bottom', makePiece(BUN.bottom.img, 'bun', 'div'));
   pieces.set('top', makePiece(BUN.top.img, 'bun bun-top', 'div'));
   stackEl.append(pieces.get('bottom'), pieces.get('top'));
+
+  $('#sides-out').innerHTML = SIDES.map(s =>
+    `<img class="side-out" data-out="${s.id}" src="${s.img}" alt="" style="--sw:${s.w}">`).join('');
 }
 
 function makePiece(src, cls, tag = 'button') {
   const el = document.createElement(tag);
-  el.className = 'piece ' + cls;
+  el.className = 'to-piece ' + cls;
   if (tag === 'button') el.type = 'button';
   const img = document.createElement('img');
   img.src = src; img.alt = ''; img.draggable = false; img.decoding = 'async';
@@ -132,35 +144,35 @@ function makePiece(src, cls, tag = 'button') {
   return el;
 }
 
-/* ---------- stack geometry: one function, one running top ---------- */
+/* ---------- the tower: one function, one running top ---------- */
 
 function computeLayout() {
   const out = [];
   const bb = BUN.bottom;
-  out.push({ key: 'bottom', w: bb.W, b: 0 });
-  let top = bb.W * bb.ratio * bb.rise;
+  out.push({ key: 'bottom', w: bb.w, b: 0 });
+  let top = bb.w * bb.ratio * bb.rise;              // top of the bottom bun
 
-  let overhang = 0; // how far the top layer's picture rises above the stack line
-  state.stack.forEach(({ uid, id }) => {
-    const L = byId[id];
-    const h = L.W * L.ratio;
-    const b = top - L.sink * h;
-    out.push({ key: uid, w: L.W, b });
-    top += L.rise * h;
+  let overhang = 0;                                 // how far the top layer's picture rises above the line
+  live().forEach(({ uid, id }) => {
+    const d = BY_ID[id];
+    const h = d.w * d.ratio;                        // layer height in bun widths
+    const b = top - d.sink * h;                     // sits a little below the top…
+    out.push({ key: uid, w: d.w, b });
+    top += d.rise * h;                              // …and raises it
     overhang = Math.max(0, b + h - top);
   });
 
   const tb = BUN.top;
-  const th = tb.W * tb.ratio;
+  const th = tb.w * tb.ratio;
   const seated = top - tb.sink * th;
   const topB = state.crowned ? seated : Math.max(seated, top + overhang * 0.55 - th * 0.1) + HOVER_GAP;
-  out.push({ key: 'top', w: tb.W, b: topB });
-
+  out.push({ key: 'top', w: tb.w, b: topB });
   out.forEach((p, i) => { p.z = i + 1; });
+
   return {
     items: out,
-    heightUnits: seated + th * tb.rise,     // finished burger height, in bun widths
-    extent: topB + th,                      // what has to fit on screen
+    height: seated + th * tb.rise,     // finished burger, in bun widths
+    extent: topB + th,                 // what has to fit on screen right now
     skewerB: seated + th * 0.3,
   };
 }
@@ -176,235 +188,268 @@ function layout() {
   }
   if (skewer) {
     skewer.style.setProperty('--b', L.skewerB.toFixed(4));
-    skewer.style.zIndex = L.items.length - 1; // just under the top bun: the stick shows above it
+    skewer.style.zIndex = L.items.length - 1;      // under the top bun: the stick shows above it
   }
-  fit(L);
+  stackEl.style.setProperty('--h', L.height.toFixed(4));
+  stage.style.setProperty('--H', Math.max(L.extent + (state.crowned ? 0.42 : 0.12), 1.3).toFixed(3));
+  tween($('#ruler-label'), L.height * BUN_CM, v => v.toFixed(1) + ' cm');
+  fit();
   return L;
 }
 
-function fit(L = computeLayout()) {
+// --W = min(--W0, --stageH / --H); --W is an @property, so the burger shrinks smoothly
+function fit() {
   const r = stage.getBoundingClientRect();
   if (!r.width) return;
-  const floor = r.height * 0.11;
-  const units = Math.max(L.extent + (state.crowned ? 0.42 : 0.1), 1.25);
-  const W = Math.min(r.width * 0.6, (r.height - floor - 12) / units, 380);
-  stage.style.setProperty('--W', Math.max(W, 80).toFixed(1) + 'px');
+  const floor = Math.max(18, r.height * 0.08);
   stage.style.setProperty('--floor', floor.toFixed(1) + 'px');
+  stage.style.setProperty('--stageH', (r.height - floor - 18).toFixed(1) + 'px');
+  stage.style.setProperty('--W0', Math.min(r.width / 1.95, 360).toFixed(1) + 'px');
 }
 
 /* ---------- actions ---------- */
 
+function locked(el) {
+  if (!state.crowned) return false;
+  nudge(el);
+  setNote('Crowned', 'This one is on the grill. Tap “Build another” to start a new burger.');
+  return true;
+}
+
 function addLayer(id, { quiet = false } = {}) {
-  if (state.stack.length >= MAX_LAYERS) {
-    setNote(`<b>That's twelve.</b> We're tall, not reckless — pull a layer to add another.`);
-    nudge($(`.tile[data-layer="${id}"]`));
+  const tileEl = $(`.tile[data-layer="${id}"]`);
+  if (locked(tileEl)) return;
+  if (live().length >= MAX_LAYERS) {
+    setNote('That’s twelve', 'We’re tall, not reckless. Take a layer off to add another.');
+    nudge(tileEl);
     return;
   }
-  if (state.crowned) uncrown();
   const uid = 'l' + (++uidSeq);
   state.stack.push({ uid, id });
-  const L = byId[id];
-  const el = makePiece(L.img, 'layer');
+  const d = BY_ID[id];
+  const el = makePiece(d.img, 'layer');
   el.dataset.uid = uid;
   pieces.set(uid, el);
   stackEl.append(el);
-  state.last = id;
   layout();
-  labelLayers();
 
   if (!reduced()) {
-    el.classList.add('dropping');
-    el.addEventListener('animationend', () => el.classList.remove('dropping'), { once: true });
-    setTimeout(squash, DROP_MS * LAND_AT);
+    // the animation lives on the <img>, the position on the button: they never fight over transform
+    const img = el.firstChild;
+    img.style.setProperty('--tilt', ((Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 8)).toFixed(1) + 'deg');
+    img.classList.add('dropping');
+    img.addEventListener('animationend', () => img.classList.remove('dropping'), { once: true });
+    setTimeout(() => squash(1), LAND_MS);
   }
-  if (!quiet) setNote(`<span>Just landed</span> <b>${L.name}</b> — ${L.desc}`);
+  if (!quiet) setNote('Just added · ' + d.name, d.desc);
   update();
 }
 
-function removeLayer(uid) {
+function removeLayer(uid, { force = false } = {}) {
+  if (state.crowned && !force) return -1;
   const i = state.stack.findIndex(s => s.uid === uid);
-  if (i < 0) return;
+  if (i < 0) return -1;
   const { id } = state.stack[i];
-  state.stack.splice(i, 1);
+  state.stack.splice(i, 1);                 // out of the maths at once, so the layers above settle now
   const el = pieces.get(uid);
   pieces.delete(uid);
-  if (state.crowned) uncrown();
-
   if (el) {
     el.disabled = true;
     el.classList.add('leaving');
     el.removeAttribute('aria-label');
     if (reduced()) el.remove();
     else {
-      const dir = i % 2 ? -1 : 1;
-      el.animate([
+      el.firstChild.animate([
         { transform: 'none', opacity: 1 },
-        { transform: `translate(${dir * 40}%, -14%) rotate(${dir * 8}deg)`, opacity: 1, offset: 0.35 },
-        { transform: `translate(${dir * 150}%, 10%) rotate(${dir * 24}deg)`, opacity: 0 },
-      ], { duration: 480, easing: 'cubic-bezier(.45,0,.7,.4)' }).finished.then(() => el.remove(), () => el.remove());
+        { transform: 'translateX(120%) rotate(16deg)', opacity: 0 },
+      ], { duration: LEAVE_MS, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      setTimeout(() => el.remove(), LEAVE_MS);
     }
   }
   layout();
-  labelLayers();
-  setNote(`<span>Pulled</span> <b>${byId[id].name}</b>. ${state.stack.length ? 'Everything above settles down.' : 'Just bun now. Bold.'}`);
+  setNote('Taken off · ' + BY_ID[id].name, live().length ? 'Everything above settles down.' : 'Just the bun now. Bold.');
   update();
   return i;
 }
 
 function removeOne(id) {
-  if (byId[id] && SIDES.includes(byId[id])) {
-    state.sides[id] = Math.max(0, state.sides[id] - 1);
-    if (state.crowned) uncrown();
-    update();
-    return;
-  }
+  if (state.crowned) return;
+  if (state.sides.has(id)) { toggleSide(id); return; }
   for (let i = state.stack.length - 1; i >= 0; i--) {
     if (state.stack[i].id === id) { removeLayer(state.stack[i].uid); return; }
   }
 }
 
-function addSide(id) {
-  const s = byId[id];
-  if (state.sides[id] >= MAX_SIDE) { nudge($(`.tile[data-side="${id}"]`)); return; }
-  if (state.crowned) uncrown();
-  state.sides[id]++;
-  setNote(`<span>On the side</span> <b>${s.name}</b> — ${s.desc}`);
-  pop($(`.tile[data-side="${id}"]`));
+function toggleSide(id) {
+  const tileEl = $(`.tile[data-side="${id}"]`);
+  if (locked(tileEl)) return;
+  const s = BY_ID[id];
+  const out = $(`[data-out="${id}"]`);
+  if (state.sides.has(id)) {
+    state.sides.delete(id);
+    out.classList.remove('is-on');
+    setNote('Side removed · ' + s.name, 'Changed your mind? Tap it again.');
+  } else {
+    state.sides.add(id);
+    out.classList.add('is-on');
+    setNote('On the side · ' + s.name, s.desc);
+  }
+  pop(tileEl);
   update();
 }
 
-function squash() {
+function squash(strength = 1) {
   if (reduced()) return;
+  const x = 0.025 * strength, y = 0.05 * strength;
   stackEl.animate([
     { transform: 'scale(1, 1)' },
-    { transform: 'scale(1.035, 0.94)', offset: 0.3 },
-    { transform: 'scale(0.99, 1.02)', offset: 0.65 },
+    { transform: `scale(${1 + x}, ${1 - y})`, offset: 0.35 },
+    { transform: `scale(${1 - x / 3}, ${1 + y * 0.3})`, offset: 0.7 },
     { transform: 'scale(1, 1)' },
   ], { duration: 360, easing: 'ease-out' });
 }
 
 function crown() {
-  if (!state.stack.length) {
-    setNote(`<b>Nothing to crown yet.</b> Tap a layer in the tray first.`);
+  if (state.crowned) { buildAnother(); return; }
+  if (!live().length) {
+    setNote('Nothing to crown yet', 'Tap a layer in the tray first.');
     return;
   }
-  if (state.crowned) { openCard(); return; }
   state.crowned = true;
   stage.classList.add('is-crowned');
+  document.body.classList.add('is-crowned');
   skewer = document.createElement('div');
   skewer.className = 'skewer';
   skewer.setAttribute('aria-hidden', 'true');
-  skewer.innerHTML = `<span class="skewer-flag">${BRAND.mark}</span>`;
+  skewer.innerHTML = '<span class="skewer-flag"></span>';
   stackEl.append(skewer);
   layout();
-  if (!reduced()) setTimeout(squash, 380);
-  setNote(`<span>Crowned</span> <b>${state.stack.length} layers</b>, skewered and ready.`);
+  setTimeout(() => squash(1), 300);
+  setTimeout(() => squash(0.45), 760);
+  setNote('Crowned', `${live().length} layer${live().length === 1 ? '' : 's'}, skewered and going on the grill.`);
   update();
   clearTimeout(cardTimer);
   cardTimer = setTimeout(openCard, 1500);
+  // To receive real orders, send them from here: live() holds the layers bottom to top, state.sides the sides.
 }
 
-function uncrown() {
-  state.crowned = false;
+function clearAll() {
+  closeCard(false);
   clearTimeout(cardTimer);
+  state.crowned = false;
   stage.classList.remove('is-crowned');
+  document.body.classList.remove('is-crowned');
   if (skewer) { skewer.remove(); skewer = null; }
+  for (const { uid } of [...state.stack]) removeLayer(uid, { force: true });
+  state.sides.clear();
+  $$('.side-out').forEach(o => o.classList.remove('is-on'));
+  update();
 }
 
 function reset() {
-  closeCard(false);
-  uncrown();
-  for (const { uid } of [...state.stack]) removeLayer(uid);
-  SIDES.forEach(s => { state.sides[s.id] = 0; });
-  state.ticket = 1000 + Math.floor(Math.random() * 9000);
-  $('#r-ticket').textContent = 'Ticket #' + state.ticket;
-  dropStart(reduced() ? 0 : 420);
+  clearAll();
+  dropStart(reduced() ? 0 : LEAVE_MS + 60);
+}
+
+function buildAnother() {
+  clearAll();
+  state.orderNo++;
+  $('#bill-order').textContent = orderLabel() + ' · pick-up';
+  dropStart(reduced() ? 0 : LEAVE_MS + 60);
 }
 
 function dropStart(delay = 0) {
-  const gap = reduced() ? 0 : 170;
+  const gap = reduced() ? 0 : 180;
   START.forEach((id, k) => {
     const run = () => addLayer(id, { quiet: true });
     if (!delay && !gap) run(); else setTimeout(run, delay + k * gap);
   });
-  setTimeout(() => setNote(`<span>House start</span> <b>${START.map(i => byId[i].name).join(', ')}</b>. Make it yours.`), delay + START.length * gap + 10);
+  const done = () => setNote('How it works', BRAND.howTo);
+  if (!delay && !gap) done(); else setTimeout(done, delay + START.length * gap);
 }
 
 /* ---------- views ---------- */
 
-function labelLayers() {
-  const n = state.stack.length;
-  state.stack.forEach(({ uid, id }, i) => {
-    const el = pieces.get(uid);
-    if (el) el.setAttribute('aria-label', `Remove ${byId[id].name}, layer ${i + 1} of ${n}`);
-  });
-}
-
 function totals() {
   const counts = {};
-  state.stack.forEach(({ id }) => { counts[id] = (counts[id] || 0) + 1; });
+  live().forEach(({ id }) => { counts[id] = (counts[id] || 0) + 1; });
   const lines = [{ id: 'bun', name: BUN.name, n: 1, price: BUN.price, fixed: true }];
   // one line per kind of layer, in the order they first went on
-  [...new Set(state.stack.map(s => s.id))].forEach(id => lines.push({ id, name: byId[id].name, n: counts[id], price: byId[id].price * counts[id] }));
-  SIDES.forEach(s => { if (state.sides[s.id]) lines.push({ id: s.id, name: s.name, n: state.sides[s.id], price: s.price * state.sides[s.id], side: true }); });
-  const total = lines.reduce((a, l) => a + l.price, 0);
-  return { lines, counts, total };
+  [...new Set(live().map(s => s.id))].forEach(id => lines.push({ id, name: BY_ID[id].name, n: counts[id], price: BY_ID[id].price * counts[id] }));
+  SIDES.forEach(s => { if (state.sides.has(s.id)) lines.push({ id: s.id, name: s.name, n: 1, price: s.price }); });
+  return { lines, counts, total: lines.reduce((a, l) => a + l.price, 0) };
 }
 
 function update() {
   const { lines, counts, total } = totals();
-  const L = computeLayout();
-  const cm = L.heightUnits * BRAND.bunCm;
+  const cm = computeLayout().height * BUN_CM;
 
   const focusedMinus = document.activeElement?.closest?.('.minus')?.dataset.id;
   $('#lines').innerHTML = lines.map(l => `
-    <li class="${l.side ? 'is-side' : ''}">
-      <span class="ln-name">${l.name}</span>
-      <span class="ln-x">${l.n > 1 ? '×' + l.n : ''}</span>
-      ${l.fixed ? '<span class="minus-gap"></span>'
-                : `<button class="minus" type="button" data-id="${l.id}" aria-label="Remove one ${l.name}">−</button>`}
+    <li>
+      <span class="ln-name">${l.name}${l.n > 1 ? ` <i>×${l.n}</i>` : ''}</span>
+      ${l.fixed ? '<span></span>'
+                : `<button class="minus" type="button" data-id="${l.id}" aria-label="Remove one ${l.name}"${state.crowned ? ' aria-disabled="true"' : ''}>−</button>`}
       <span class="ln-price">${money(l.price)}</span>
     </li>`).join('');
   if (focusedMinus) ($(`.minus[data-id="${focusedMinus}"]`) || $('.btn-crown'))?.focus();
 
-  tween($('#r-total'), total, money);
-  tween($('#m-total'), total, money);
-  tween($('#r-height'), cm, v => v.toFixed(1));
-  tween($('#r-count'), state.stack.length, v => String(Math.round(v)));
+  $$('.js-total').forEach(el => tween(el, total, money));
+  $$('.js-height').forEach(el => tween(el, cm, v => v.toFixed(1)));
 
-  const full = state.stack.length >= MAX_LAYERS;
+  const full = live().length >= MAX_LAYERS;
   $$('.tile[data-layer]').forEach(t => {
-    const l = byId[t.dataset.layer];
-    const n = counts[l.id] || 0;
-    t.querySelector('.tile-count').textContent = n ? n : '';
-    t.classList.toggle('has-count', n > 0);
-    t.classList.toggle('is-full', full);
-    t.setAttribute('aria-disabled', full);
-    t.setAttribute('aria-label', `Add ${l.name}, ${money(l.price)}${n ? `, ${n} in the burger` : ''}${full ? '. The burger is full' : ''}`);
+    const d = BY_ID[t.dataset.layer];
+    const n = counts[d.id] || 0;
+    t.querySelector('.tile-badge').textContent = n || '';
+    t.classList.toggle('is-on', n > 0);
+    t.classList.toggle('is-off', full || state.crowned);
+    t.setAttribute('aria-disabled', full || state.crowned);
+    t.setAttribute('aria-label', `Add ${d.name}, ${money(d.price)}${n ? `, ${n} in the burger` : ''}`);
   });
   $$('.tile[data-side]').forEach(t => {
-    const s = byId[t.dataset.side];
-    const n = state.sides[s.id];
-    t.querySelector('.tile-count').textContent = n ? n : '';
-    t.classList.toggle('has-count', n > 0);
-    t.setAttribute('aria-label', `Add ${s.name} on the side, ${money(s.price)}${n ? `, ${n} ordered` : ''}`);
+    const s = BY_ID[t.dataset.side];
+    const on = state.sides.has(s.id);
+    t.querySelector('.tile-badge').textContent = on ? '✓' : '';
+    t.classList.toggle('is-on', on);
+    t.classList.toggle('is-off', state.crowned);
+    t.setAttribute('aria-disabled', state.crowned);
+    t.setAttribute('aria-pressed', on);
+    t.setAttribute('aria-label', `${s.name} on the side, ${money(s.price)}`);
   });
   $$('[data-act="crown"]').forEach(b => {
-    b.setAttribute('aria-disabled', !state.stack.length);
-    b.textContent = state.crowned ? 'Crowned ✓' : 'Crown it';
+    b.textContent = state.crowned ? 'Build another' : 'Crown it ↓';
+    b.setAttribute('aria-disabled', !state.crowned && !live().length);
+  });
+  labelLayers();
+}
+
+function labelLayers() {
+  const n = live().length;
+  live().forEach(({ uid, id }, i) => {
+    const el = pieces.get(uid);
+    if (!el) return;
+    el.setAttribute('aria-label', `Take off ${BY_ID[id].name}, layer ${i + 1} of ${n}`);
+    el.setAttribute('aria-disabled', state.crowned);
   });
 }
 
-function setNote(html) { $('#note').innerHTML = html; }
+function setNote(label, text) {
+  const note = $('#note');
+  note.innerHTML = '<span></span><b></b>';
+  note.firstChild.textContent = label;
+  note.lastChild.textContent = text;
+}
 
-function tween(el, to, fmt, dur = 650) {
+// numbers roll to the new value instead of jumping
+function tween(el, target, fmt) {
   cancelAnimationFrame(el._raf);
-  const from = el._cur ?? to;
-  if (reduced() || from === to) { el._cur = to; el.textContent = fmt(to); return; }
+  const start = el._cur ?? target;
+  if (reduced() || start === target) { el._cur = target; el.textContent = fmt(target); return; }
   const t0 = performance.now();
   const step = now => {
-    const k = Math.min(1, (now - t0) / dur);
-    el._cur = from + (to - from) * (1 - Math.pow(1 - k, 3));
+    const k = Math.min(1, (now - t0) / TWEEN_MS);
+    el._cur = start + (target - start) * (1 - Math.pow(1 - k, 3));
     el.textContent = fmt(el._cur);
     if (k < 1) el._raf = requestAnimationFrame(step);
   };
@@ -413,7 +458,7 @@ function tween(el, to, fmt, dur = 650) {
 
 function pop(el) {
   if (!el || reduced()) return;
-  el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.92)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+  el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.92)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
 }
 function nudge(el) {
   if (!el || reduced()) return;
@@ -425,24 +470,21 @@ function nudge(el) {
 function openCard() {
   if (!state.crowned) return;
   const { lines, total } = totals();
-  const cm = computeLayout().heightUnits * BRAND.bunCm;
-  const card = $('#card');
-  card.innerHTML = `
-    <p class="card-kicker">Order ${BRAND.mark}-${state.ticket} · ready in about ${6 + state.stack.length} min</p>
-    <h2 id="card-title">Crowned. <em>Tall</em> order.</h2>
-    <p class="card-sub">${state.stack.length} layer${state.stack.length === 1 ? '' : 's'} · ${cm.toFixed(1)} cm of burger</p>
+  const kinds = new Set(live().map(s => s.id)).size;
+  const cm = computeLayout().height * BUN_CM;
+  $('#card').innerHTML = `
+    <p class="card-kicker">${orderLabel()}</p>
+    <h2 id="card-title">It is on the <em>grill.</em></h2>
+    <p class="card-sub">${kinds} kind${kinds === 1 ? '' : 's'} of layer, ${cm.toFixed(1)} cm tall, ${money(total)}. Ready for pick-up in ${BRAND.ready}.</p>
     <ul class="card-lines">${lines.map(l => `<li><span>${l.name}${l.n > 1 ? ' ×' + l.n : ''}</span><span>${money(l.price)}</span></li>`).join('')}</ul>
-    <p class="card-total"><span>Total</span><strong>${money(total)}</strong></p>
-    <div class="card-actions">
-      <button class="btn btn-crown" type="button" data-card="again">Build another</button>
-      <button class="btn btn-ghost" type="button" data-card="close">Keep editing</button>
-    </div>`;
+    <button class="btn btn-tomato" type="button" data-card="again">Build another</button>
+    <button class="btn btn-line" type="button" data-card="close">Close</button>`;
   lastFocus = document.activeElement;
   const ov = $('#overlay');
   ov.hidden = false;
   requestAnimationFrame(() => ov.classList.add('is-open'));
   document.body.classList.add('modal-open');
-  $('[data-card="close"]', card).focus();
+  $('[data-card="again"]').focus();
 }
 
 function closeCard(restore = true) {
@@ -458,20 +500,20 @@ function closeCard(restore = true) {
 /* ---------- events ---------- */
 
 function bind() {
-  $('#tray-row').addEventListener('click', e => {
+  $('#tray-in').addEventListener('click', e => {
     const t = e.target.closest('.tile');
     if (!t) return;
-    if (t.dataset.layer) { pop(t); addLayer(t.dataset.layer); }
-    else if (t.dataset.side) addSide(t.dataset.side);
+    if (t.dataset.layer) { if (!state.crowned) pop(t); addLayer(t.dataset.layer); }
+    else if (t.dataset.side) toggleSide(t.dataset.side);
   });
 
   stackEl.addEventListener('click', e => {
     const el = e.target.closest('.layer');
-    if (!el || el.classList.contains('leaving')) return;
+    if (!el || el.classList.contains('leaving') || state.crowned) return;
     const hadFocus = document.activeElement === el;
     const i = removeLayer(el.dataset.uid);
-    if (hadFocus) {
-      const next = state.stack[Math.min(i, state.stack.length - 1)];
+    if (hadFocus && i >= 0) {
+      const next = live()[Math.min(i, live().length - 1)];
       (next ? pieces.get(next.uid) : $('.tile[data-layer]'))?.focus();
     }
   });
@@ -486,20 +528,19 @@ function bind() {
     if (act === 'crown') crown();
     if (act === 'reset') reset();
   });
-  $('#cta').addEventListener('click', crown);
 
   const ov = $('#overlay');
   ov.addEventListener('click', e => {
     if (e.target === ov) return closeCard();
     const a = e.target.closest('[data-card]')?.dataset.card;
     if (a === 'close') closeCard();
-    if (a === 'again') { closeCard(false); reset(); $('.tile[data-layer]')?.focus(); }
+    if (a === 'again') { buildAnother(); $('.tile[data-layer]')?.focus(); }
   });
 
   document.addEventListener('keydown', e => {
     if (ov.hidden) return;
     if (e.key === 'Escape') { e.preventDefault(); closeCard(); }
-    if (e.key === 'Tab') { // keep focus inside the card
+    if (e.key === 'Tab') {               // keep focus inside the card
       const f = $$('button', ov);
       const first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -508,7 +549,7 @@ function bind() {
   });
 
   let raf = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => fit()); }).observe(stage);
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }).observe(stage);
 }
 
 fillContent();
