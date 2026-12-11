@@ -12,48 +12,48 @@
 
 const BRAND = {
   name: 'Tall Order',                 // first word upright, the rest in mustard italic
-  kicker: 'Christmas menu · Open 11 to 11',
-  title: ['Stack it', 'your', 'way.'],
-  lede: 'Pick your layers before someone green and grumpy gets to them. We grill it, stack it and have it ready in about 12 minutes.',
-  howTo: 'Tap a layer below to drop it on. Tap anything in the stack to take it off.',
-  ready: 'about 12 minutes',
-  currency: '$',
+  kicker: 'Новогоднее меню · с 11 до 23',
+  title: ['Собери', 'свой', 'бургер.'],
+  lede: 'Выбирайте слои, пока до них не добрался кто-то зелёный и ворчливый. Мы пожарим, соберём и отдадим примерно через 12 минут.',
+  howTo: 'Нажмите на слой внизу — он упадёт на булку. Нажмите на слой в бургере, чтобы снять его.',
+  ready: 'примерно через 12 минут',
+  currency: '₽',
   orderNo: 42,
-  cta: { label: 'Find a table', href: 'tel:+10000000000' }, // put your booking link or phone here
-  cardTitle: ['Safe from the', 'thief.'],                   // order card heading: plain, then italic
+  cta: { label: 'Забронировать стол', href: 'tel:+10000000000' }, // put your booking link or phone here
+  cardTitle: ['Спасён от', 'воришки.'],                   // order card heading: plain, then italic
 };
 
 const NAV = [
-  { label: 'Menu', href: '#tray' },
-  { label: 'Our grill', href: '#build' },
-  { label: 'Visit', href: '#' },
-  { label: 'Order', href: '#receipt' },
+  { label: 'Меню', href: '#tray' },
+  { label: 'Гриль', href: '#build' },
+  { label: 'Адрес', href: '#' },
+  { label: 'Заказ', href: '#receipt' },
 ];
 
 const BUN = {
-  name: 'Brioche bun',
-  price: 3,
+  name: 'Булочка бриошь',
+  price: 190,
   bottom: { img: 'img/bun-bottom.webp', w: 1,    ratio: 0.268, rise: 0.78, sink: 0 },
   top:    { img: 'img/bun-top.webp',    w: 1.02, ratio: 0.391, rise: 0.96, sink: 0.10 },
 };
 
 // numbers follow the guide's table: thick layers rise a lot, cheese and sauce hang
 const LAYERS = [
-  { id: 'beef',    name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',        price: 4.5, img: 'img/beef.webp',    w: 1.02, ratio: 0.349, rise: 0.58, sink: 0.16 },
-  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',      price: 4.5, img: 'img/chicken.webp', w: 1.04, ratio: 0.297, rise: 0.56, sink: 0.18 },
-  { id: 'cheese',  name: 'Cheddar',        desc: 'Aged twelve months, melted over the edge.',     price: 1,   img: 'img/cheese.webp',  w: 1.04, ratio: 0.378, rise: 0.18, sink: 0.60 },
-  { id: 'bacon',   name: 'Bacon',          desc: 'Streaky, smoked over applewood, extra crisp.',  price: 2,   img: 'img/bacon.webp',   w: 1.02, ratio: 0.213, rise: 0.40, sink: 0.38 },
-  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',        price: 0.5, img: 'img/lettuce.webp', w: 1.08, ratio: 0.238, rise: 0.34, sink: 0.42 },
-  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',          price: 0.5, img: 'img/tomato.webp',  w: 1.00, ratio: 0.268, rise: 0.36, sink: 0.40 },
-  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                      price: 0.5, img: 'img/onion.webp',   w: 0.98, ratio: 0.199, rise: 0.32, sink: 0.45 },
-  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                      price: 0.5, img: 'img/pickles.webp', w: 0.96, ratio: 0.169, rise: 0.34, sink: 0.42 },
-  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',               price: 1.5, img: 'img/egg.webp',     w: 1.04, ratio: 0.228, rise: 0.34, sink: 0.40 },
-  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The recipe stays here.', price: 0.5, img: 'img/sauce.webp',   w: 1.00, ratio: 0.282, rise: 0.18, sink: 0.60 },
+  { id: 'beef',    name: 'Говяжья котлета', desc: 'Мраморная говядина, жарим на открытом огне.', price: 290, img: 'img/beef.webp',    w: 1.02, ratio: 0.349, rise: 0.58, sink: 0.16 },
+  { id: 'chicken', name: 'Хрустящая курица', desc: 'Бедро в пахте, двойная панировка, громкий хруст.', price: 270, img: 'img/chicken.webp', w: 1.04, ratio: 0.297, rise: 0.56, sink: 0.18 },
+  { id: 'cheese',  name: 'Чеддер',         desc: 'Выдержанный, тает и свисает по краям.',      price: 70,  img: 'img/cheese.webp',  w: 1.04, ratio: 0.378, rise: 0.18, sink: 0.60 },
+  { id: 'bacon',   name: 'Бекон',          desc: 'Копчёный на яблоне, хрустящий до треска.',   price: 120, img: 'img/bacon.webp',   w: 1.02, ratio: 0.213, rise: 0.40, sink: 0.38 },
+  { id: 'lettuce', name: 'Салат',          desc: 'Кудрявый лист, ледяной и хрусткий.',         price: 30,  img: 'img/lettuce.webp', w: 1.08, ratio: 0.238, rise: 0.34, sink: 0.42 },
+  { id: 'tomato',  name: 'Томат',          desc: 'Три толстых ломтика, соль и перец.',         price: 40,  img: 'img/tomato.webp',  w: 1.00, ratio: 0.268, rise: 0.36, sink: 0.40 },
+  { id: 'onion',   name: 'Красный лук',    desc: 'Сырые кольца — для смелых.',                 price: 30,  img: 'img/onion.webp',   w: 0.98, ratio: 0.199, rise: 0.32, sink: 0.45 },
+  { id: 'pickles', name: 'Огурчики',       desc: 'Свои, маринованные, рифлёной нарезкой.',     price: 30,  img: 'img/pickles.webp', w: 0.96, ratio: 0.169, rise: 0.34, sink: 0.42 },
+  { id: 'egg',     name: 'Яичница',        desc: 'Глазунья с жидким желтком. Берите салфетки.', price: 90,  img: 'img/egg.webp',     w: 1.04, ratio: 0.228, rise: 0.34, sink: 0.40 },
+  { id: 'sauce',   name: 'Фирменный соус', desc: 'Дымный, перечный, с кислинкой. Рецепт не скажем.', price: 40,  img: 'img/sauce.webp',   w: 1.00, ratio: 0.282, rise: 0.18, sink: 0.60 },
 ];
 
 const SIDES = [
-  { id: 'fries', name: 'Fries',         desc: 'Skin-on, double-fried, sea salt.', price: 3.5, img: 'img/fries.webp', ratio: 1.267, w: 0.34 },
-  { id: 'shake', name: 'Vanilla shake', desc: 'Hand-spun, whipped cream on top.', price: 5,   img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
+  { id: 'fries', name: 'Картошка фри',  desc: 'С кожурой, двойная обжарка, морская соль.', price: 190, img: 'img/fries.webp', ratio: 1.267, w: 0.34 },
+  { id: 'shake', name: 'Ванильный шейк', desc: 'Взбиваем при вас, сверху сливки.',      price: 250, img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
 ];
 
 const START = [];                   // layers on the bun at load, bottom to top: empty = just the bun
@@ -78,8 +78,14 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const BY_ID = Object.fromEntries([...LAYERS, ...SIDES].map(x => [x.id, x]));
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => motion.matches;
-const money = n => BRAND.currency + n.toFixed(2);
-const orderLabel = () => 'Order n° ' + String(state.orderNo).padStart(3, '0');
+const money = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0' + BRAND.currency;
+const cmText = v => v.toFixed(1).replace('.', ',');
+// 1 слой, 2 слоя, 5 слоёв
+const plural = (n, [one, few, many]) => {
+  const a = n % 10, b = n % 100;
+  return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many;
+};
+const orderLabel = () => 'Заказ № ' + String(state.orderNo).padStart(3, '0');
 
 const state = {
   stack: [],                 // live layers, bottom to top: [{ uid, id }]
@@ -115,8 +121,8 @@ function fillContent() {
   const [a, em, b] = BRAND.title;
   $('#title').innerHTML = `${a} <br><em>${em}</em> ${b}`;
   $('#lede').textContent = BRAND.lede;
-  setNote('How it works', BRAND.howTo);
-  $('#bill-order').textContent = orderLabel() + ' · pick-up';
+  setNote('Как это работает', BRAND.howTo);
+  $('#bill-order').textContent = orderLabel() + ' · с собой';
 
   const tile = (x, kind) => `
     <div class="tile-wrap">
@@ -126,11 +132,11 @@ function fillContent() {
         <span class="tile-price">${money(x.price)}</span>
         <span class="tile-badge" aria-hidden="true"></span>
       </button>
-      <button class="tile-minus" type="button" data-minus="${x.id}" aria-label="Remove one ${x.name}" hidden>−</button>
+      <button class="tile-minus" type="button" data-minus="${x.id}" aria-label="Убрать: ${x.name}" hidden>−</button>
     </div>`;
   $('#tray-in').innerHTML =
     LAYERS.map(l => tile(l, 'layer')).join('') +
-    `<span class="tray-div" role="separator" aria-label="Sides"></span>` +
+    `<span class="tray-div" role="separator" aria-label="Гарниры"></span>` +
     SIDES.map(s => tile(s, 'side')).join('');
 
   pieces.set('bottom', makePiece(BUN.bottom.img, 'bun', 'div'));
@@ -199,7 +205,7 @@ function layout() {
   }
   stackEl.style.setProperty('--h', L.height.toFixed(4));
   stage.style.setProperty('--H', Math.max(L.extent + (state.crowned ? 0.42 : 0.12), 1.3).toFixed(3));
-  tween($('#ruler-label'), L.height * BUN_CM, v => v.toFixed(1) + ' cm');
+  tween($('#ruler-label'), L.height * BUN_CM, v => cmText(v) + ' см');
   fit();
   return L;
 }
@@ -219,7 +225,7 @@ function fit() {
 function locked(el) {
   if (!state.crowned) return false;
   nudge(el);
-  setNote('Crowned', 'This one is on the grill. Tap “Build another” to start a new burger.');
+  setNote('Уже готово', 'Этот бургер уже на гриле. Нажмите «Ещё один», чтобы собрать новый.');
   return true;
 }
 
@@ -227,12 +233,12 @@ function addLayer(id, { quiet = false } = {}) {
   const tileEl = $(`.tile[data-layer="${id}"]`);
   if (locked(tileEl)) return;
   if (live().length >= MAX_LAYERS) {
-    setNote('That’s twelve', 'We’re tall, not reckless. Take a layer off to add another.');
+    setNote('Уже двенадцать', 'Мы высокие, но не безрассудные. Снимите слой, чтобы добавить другой.');
     nudge(tileEl);
     return;
   }
   if (live().filter(s => s.id === id).length >= MAX_SAME) {
-    setNote('Two is the limit', `No more than ${MAX_SAME} × ${BY_ID[id].name} in one burger.`);
+    setNote('Два — это предел', `Не больше ${MAX_SAME} × «${BY_ID[id].name}» в одном бургере.`);
     nudge(tileEl);
     return;
   }
@@ -253,7 +259,7 @@ function addLayer(id, { quiet = false } = {}) {
     img.addEventListener('animationend', () => img.classList.remove('dropping'), { once: true });
     setTimeout(() => squash(1), LAND_MS);
   }
-  if (!quiet) setNote('Just added · ' + d.name, d.desc);
+  if (!quiet) setNote('Добавили · ' + d.name, d.desc);
   update();
 }
 
@@ -279,7 +285,7 @@ function removeLayer(uid, { force = false } = {}) {
     }
   }
   layout();
-  setNote('Taken off · ' + BY_ID[id].name, live().length ? 'Everything above settles down.' : 'Just the bun now. Bold.');
+  setNote('Сняли · ' + BY_ID[id].name, live().length ? 'Всё, что выше, опустилось на место.' : 'Осталась одна булочка. Смело.');
   update();
   return i;
 }
@@ -300,11 +306,11 @@ function toggleSide(id) {
   if (state.sides.has(id)) {
     state.sides.delete(id);
     out.classList.remove('is-on');
-    setNote('Side removed · ' + s.name, 'Changed your mind? Tap it again.');
+    setNote('Убрали · ' + s.name, 'Передумали? Нажмите ещё раз.');
   } else {
     state.sides.add(id);
     out.classList.add('is-on');
-    setNote('On the side · ' + s.name, s.desc);
+    setNote('Гарнир · ' + s.name, s.desc);
   }
   pop(tileEl);
   update();
@@ -324,7 +330,7 @@ function squash(strength = 1) {
 function crown() {
   if (state.crowned) { buildAnother(); return; }
   if (!live().length) {
-    setNote('Nothing to crown yet', 'Tap a layer in the tray first.');
+    setNote('Пока нечего накрывать', 'Сначала выберите слой внизу.');
     return;
   }
   state.crowned = true;
@@ -338,7 +344,7 @@ function crown() {
   layout();
   setTimeout(() => squash(1), 300);
   setTimeout(() => squash(0.45), 760);
-  setNote('Crowned', `${live().length} layer${live().length === 1 ? '' : 's'}, skewered and going on the grill.`);
+  setNote('Накрыли', `${live().length} ${plural(live().length, ['слой', 'слоя', 'слоёв'])}, шпажка — и на гриль.`);
   update();
   clearTimeout(cardTimer);
   cardTimer = setTimeout(openCard, 1500);
@@ -366,7 +372,7 @@ function reset() {
 function buildAnother() {
   clearAll();
   state.orderNo++;
-  $('#bill-order').textContent = orderLabel() + ' · pick-up';
+  $('#bill-order').textContent = orderLabel() + ' · с собой';
   dropStart(reduced() ? 0 : LEAVE_MS + 60);
 }
 
@@ -376,7 +382,7 @@ function dropStart(delay = 0) {
     const run = () => addLayer(id, { quiet: true });
     if (!delay && !gap) run(); else setTimeout(run, delay + k * gap);
   });
-  const done = () => setNote('How it works', BRAND.howTo);
+  const done = () => setNote('Как это работает', BRAND.howTo);
   if (!START.length) { done(); return; }
   if (!delay && !gap) done(); else setTimeout(done, delay + START.length * gap);
 }
@@ -402,13 +408,13 @@ function update() {
     <li>
       <span class="ln-name">${l.name}${l.n > 1 ? ` <i>×${l.n}</i>` : ''}</span>
       ${l.fixed ? '<span></span>'
-                : `<button class="minus" type="button" data-id="${l.id}" aria-label="Remove one ${l.name}"${state.crowned ? ' aria-disabled="true"' : ''}>−</button>`}
+                : `<button class="minus" type="button" data-id="${l.id}" aria-label="Убрать: ${l.name}"${state.crowned ? ' aria-disabled="true"' : ''}>−</button>`}
       <span class="ln-price">${money(l.price)}</span>
     </li>`).join('');
   if (focusedMinus) ($(`.minus[data-id="${focusedMinus}"]`) || $('.btn-crown'))?.focus();
 
   $$('.js-total').forEach(el => tween(el, total, money));
-  $$('.js-height').forEach(el => tween(el, cm, v => v.toFixed(1)));
+  $$('.js-height').forEach(el => tween(el, cm, cmText));
 
   const full = live().length >= MAX_LAYERS;
   $$('.tile[data-layer]').forEach(t => {
@@ -419,7 +425,7 @@ function update() {
     t.classList.toggle('is-on', n > 0);
     t.classList.toggle('is-off', full || maxed || state.crowned);
     t.setAttribute('aria-disabled', full || maxed || state.crowned);
-    t.setAttribute('aria-label', `Add ${d.name}, ${money(d.price)}${n ? `, ${n} in the burger` : ''}${maxed ? `, ${MAX_SAME} is the limit` : ''}`);
+    t.setAttribute('aria-label', `Добавить: ${d.name}, ${money(d.price)}${n ? `, в бургере ${n}` : ''}${maxed ? `, больше ${MAX_SAME} нельзя` : ''}`);
     t.nextElementSibling.hidden = !n || state.crowned;
   });
   $$('.tile[data-side]').forEach(t => {
@@ -430,11 +436,11 @@ function update() {
     t.classList.toggle('is-off', state.crowned);
     t.setAttribute('aria-disabled', state.crowned);
     t.setAttribute('aria-pressed', on);
-    t.setAttribute('aria-label', `${s.name} on the side, ${money(s.price)}`);
+    t.setAttribute('aria-label', `${s.name} к бургеру, ${money(s.price)}`);
     t.nextElementSibling.hidden = !on || state.crowned;
   });
   $$('[data-act="crown"]').forEach(b => {
-    b.textContent = state.crowned ? 'Build another' : 'Crown it ↓';
+    b.textContent = state.crowned ? 'Ещё один' : 'Накрыть ↓';
     b.setAttribute('aria-disabled', !state.crowned && !live().length);
   });
   labelLayers();
@@ -449,7 +455,7 @@ function labelLayers() {
   live().forEach(({ uid, id }, i) => {
     const el = pieces.get(uid);
     if (!el) return;
-    el.setAttribute('aria-label', `Take off ${BY_ID[id].name}, layer ${i + 1} of ${n}`);
+    el.setAttribute('aria-label', `Снять: ${BY_ID[id].name}, слой ${i + 1} из ${n}`);
     el.setAttribute('aria-disabled', state.crowned);
   });
 }
@@ -495,10 +501,10 @@ function openCard() {
   $('#card').innerHTML = `
     <p class="card-kicker">${orderLabel()}</p>
     <h2 id="card-title">${BRAND.cardTitle[0]} <em>${BRAND.cardTitle[1]}</em></h2>
-    <p class="card-sub">${kinds} kind${kinds === 1 ? '' : 's'} of layer, ${cm.toFixed(1)} cm tall, ${money(total)}. Ready for pick-up in ${BRAND.ready}.</p>
+    <p class="card-sub">${kinds} ${plural(kinds, ['вид', 'вида', 'видов'])} слоёв, ${cmText(cm)} см в высоту, ${money(total)}. Заберите ${BRAND.ready}.</p>
     <ul class="card-lines">${lines.map(l => `<li><span>${l.name}${l.n > 1 ? ' ×' + l.n : ''}</span><span>${money(l.price)}</span></li>`).join('')}</ul>
-    <button class="btn btn-tomato" type="button" data-card="again">Build another</button>
-    <button class="btn btn-line" type="button" data-card="close">Close</button>`;
+    <button class="btn btn-tomato" type="button" data-card="again">Собрать ещё один</button>
+    <button class="btn btn-line" type="button" data-card="close">Закрыть</button>`;
   lastFocus = document.activeElement;
   const ov = $('#overlay');
   ov.hidden = false;

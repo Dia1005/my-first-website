@@ -29,6 +29,9 @@ The script prints each image's `ratio`. Then adjust the layer's `rise` and `sink
 
 ## Christmas look
 
+The page is in Russian, with prices in roubles. The Christmas look adds a garland whose bulbs run in a wave when a layer lands, the coming year in huge numbers on the wall, a countdown to the New Year, and fireworks when the burger is crowned.
+
+
 `css/holiday.css` and `js/holiday.js` add the Christmas look on top of the regular page:
 - a red wall and a golden floor;
 - falling snow;
