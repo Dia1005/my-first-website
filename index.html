@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tall Order — Stack it your way</title>
+  <meta name="description" content="Build your own burger at Tall Order: tap layers, watch them land, crown it.">
+  <meta name="theme-color" content="#0e2a1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e2b33c'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%230e2a1e'%3ETO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#tray">Skip to the tray</a>
+
+  <header class="top">
+    <a class="brand" href="#" aria-label="Home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name"></span>
+    </a>
+    <nav class="nav" aria-label="Main"><ul></ul></nav>
+    <button class="cta" type="button" id="cta"></button>
+  </header>
+
+  <main class="layout" id="build">
+    <section class="intro" aria-labelledby="title">
+      <p class="kicker" id="kicker"></p>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+      <p class="note" id="note" aria-live="polite"></p>
+    </section>
+
+    <section class="stage" id="stage" aria-label="Your burger">
+      <div class="disc" aria-hidden="true"></div>
+      <div class="plate-shadow" aria-hidden="true"></div>
+      <div class="stack" id="stack" role="group" aria-label="Burger layers. Choose a layer to take it off."></div>
+      <p class="stage-hint" aria-hidden="true">tap a layer to pull it</p>
+    </section>
+
+    <aside class="receipt-col" id="receipt" aria-label="Your order">
+      <div class="receipt-wrap">
+        <div class="receipt">
+          <div class="r-head">
+            <strong class="r-brand"></strong>
+            <span id="r-ticket"></span>
+            <span id="r-date"></span>
+          </div>
+          <ul class="r-lines" id="lines"></ul>
+          <div class="r-meta">
+            <span>Layers <b id="r-count">0</b></span>
+            <span>Height <b><span id="r-height">0.0</span> cm</b></span>
+          </div>
+          <div class="r-total">
+            <span>Total</span>
+            <strong id="r-total">$0.00</strong>
+          </div>
+          <p class="r-foot">*** stacked by hand, eaten by you ***</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-crown" type="button" data-act="crown">Crown it</button>
+        <button class="btn btn-ghost" type="button" data-act="reset">Start over</button>
+      </div>
+    </aside>
+
+    <section class="tray" id="tray" aria-label="Tray: tap a layer to drop it on the burger" tabindex="-1">
+      <div class="tray-row" id="tray-row"></div>
+    </section>
+  </main>
+
+  <div class="mbar" aria-label="Order total">
+    <div class="mbar-total"><span>Total</span><strong id="m-total">$0.00</strong></div>
+    <button class="btn btn-crown" type="button" data-act="crown">Crown it</button>
+    <button class="btn btn-ghost" type="button" data-act="reset">Start over</button>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="card-title" id="card"></div>
+  </div>
+</body>
+</html>
