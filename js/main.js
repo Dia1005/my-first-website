@@ -29,7 +29,7 @@ const MENU = [
 const BUN = {
   name: 'Sesame bun',
   price: 1.5,
-  bottom: { img: 'img/bun-bottom.webp', W: 1,    ratio: 0.585, rise: 0.34, sink: 0 },
+  bottom: { img: 'img/bun-bottom.webp', W: 1,    ratio: 0.585, rise: 0.42, sink: 0 },
   top:    { img: 'img/bun-top.webp',    W: 1.01, ratio: 0.592, rise: 0.92, sink: 0.22 },
 };
 
@@ -38,8 +38,8 @@ const LAYERS = [
   { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',   price: 3.2, img: 'img/chicken.webp', W: 1.01, ratio: 0.575, rise: 0.20, sink: 0.10 },
   { id: 'cheese',  name: 'Cheddar',        desc: 'Melted till it drips. Then a bit more.',     price: 1.1, img: 'img/cheese.webp',  W: 0.98, ratio: 0.872, rise: 0.10, sink: 0.42 },
   { id: 'bacon',   name: 'Bacon',          desc: 'Maple-smoked strips, cooked extra crisp.',  price: 1.8, img: 'img/bacon.webp',   W: 0.98, ratio: 0.983, rise: 0.10, sink: 0.42 },
-  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',    price: 0.6, img: 'img/lettuce.webp', W: 1.04, ratio: 0.831, rise: 0.12, sink: 0.42 },
-  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',      price: 0.7, img: 'img/tomato.webp',  W: 0.94, ratio: 1.033, rise: 0.28, sink: 0.30 },
+  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',    price: 0.6, img: 'img/lettuce.webp', W: 1.04, ratio: 0.831, rise: 0.16, sink: 0.24 },
+  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',      price: 0.7, img: 'img/tomato.webp',  W: 0.94, ratio: 1.033, rise: 0.36, sink: 0.12 },
   { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                  price: 0.6, img: 'img/pickles.webp', W: 0.78, ratio: 1.347, rise: 0.08, sink: 0.50 },
   { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                  price: 0.5, img: 'img/onion.webp',   W: 0.80, ratio: 1.155, rise: 0.08, sink: 0.50 },
   { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',           price: 1.3, img: 'img/egg.webp',     W: 0.98, ratio: 0.627, rise: 0.14, sink: 0.22 },
