@@ -27,29 +27,31 @@ const MENU = [
 ];
 
 const BUN = {
-  name: 'Brioche bun',
+  name: 'Sesame bun',
   price: 1.5,
-  bottom: { img: 'img/bun-bottom.webp', W: 1, ratio: 0.30, rise: 0.66, sink: 0 },
-  top: { img: 'img/bun-top.webp', W: 1.02, ratio: 0.55, rise: 0.94, sink: 0.07 },
+  bottom: { img: 'img/bun-bottom.webp', W: 1,    ratio: 0.585, rise: 0.34, sink: 0 },
+  top:    { img: 'img/bun-top.webp',    W: 1.01, ratio: 0.592, rise: 0.92, sink: 0.22 },
 };
 
 const LAYERS = [
-  { id: 'patty',   name: 'Beef patty',  desc: '120 g chuck, smashed hard, salted harder.', price: 3.4, img: 'img/patty.webp',   W: 1.04, ratio: 0.22, rise: 0.50, sink: 0.30 },
-  { id: 'cheese',  name: 'Cheddar',     desc: 'Aged twelve months. Melts like it means it.', price: 1.1, img: 'img/cheese.webp',  W: 1.08, ratio: 0.24, rise: 0.20, sink: 0.58 },
-  { id: 'lettuce', name: 'Butter lettuce', desc: 'Cold, crisp, frilly at the edges.',     price: 0.6, img: 'img/lettuce.webp', W: 1.12, ratio: 0.18, rise: 0.46, sink: 0.42 },
-  { id: 'tomato',  name: 'Tomato',      desc: 'Two thick slices, salt and black pepper.', price: 0.7, img: 'img/tomato.webp',  W: 0.96, ratio: 0.14, rise: 0.62, sink: 0.30 },
-  { id: 'onion',   name: 'Red onion',   desc: 'Raw rings for the brave.',                price: 0.5, img: 'img/onion.webp',   W: 0.94, ratio: 0.12, rise: 0.52, sink: 0.42 },
-  { id: 'pickles', name: 'Pickles',     desc: 'House dill, sliced coin-thick.',          price: 0.6, img: 'img/pickles.webp', W: 0.90, ratio: 0.12, rise: 0.56, sink: 0.38 },
-  { id: 'bacon',   name: 'Bacon',       desc: 'Two strips, maple-smoked, extra crisp.',  price: 1.8, img: 'img/bacon.webp',   W: 1.06, ratio: 0.16, rise: 0.50, sink: 0.40 },
-  { id: 'egg',     name: 'Fried egg',   desc: 'Sunny side up. Napkins advised.',         price: 1.3, img: 'img/egg.webp',     W: 1.00, ratio: 0.18, rise: 0.46, sink: 0.30 },
+  { id: 'patty',   name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',     price: 3.4, img: 'img/patty.webp',   W: 0.99, ratio: 0.576, rise: 0.20, sink: 0.10 },
+  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',   price: 3.2, img: 'img/chicken.webp', W: 1.01, ratio: 0.575, rise: 0.20, sink: 0.10 },
+  { id: 'cheese',  name: 'Cheddar',        desc: 'Melted till it drips. Then a bit more.',     price: 1.1, img: 'img/cheese.webp',  W: 0.98, ratio: 0.872, rise: 0.10, sink: 0.42 },
+  { id: 'bacon',   name: 'Bacon',          desc: 'Maple-smoked strips, cooked extra crisp.',  price: 1.8, img: 'img/bacon.webp',   W: 0.98, ratio: 0.983, rise: 0.10, sink: 0.42 },
+  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',    price: 0.6, img: 'img/lettuce.webp', W: 1.04, ratio: 0.831, rise: 0.12, sink: 0.42 },
+  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',      price: 0.7, img: 'img/tomato.webp',  W: 0.94, ratio: 1.033, rise: 0.28, sink: 0.30 },
+  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                  price: 0.6, img: 'img/pickles.webp', W: 0.78, ratio: 1.347, rise: 0.08, sink: 0.50 },
+  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                  price: 0.5, img: 'img/onion.webp',   W: 0.80, ratio: 1.155, rise: 0.08, sink: 0.50 },
+  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',           price: 1.3, img: 'img/egg.webp',     W: 0.98, ratio: 0.627, rise: 0.14, sink: 0.22 },
+  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The secret stays.',  price: 0.6, img: 'img/sauce.webp',   W: 0.86, ratio: 0.698, rise: 0.08, sink: 0.40 },
 ];
 
 const SIDES = [
-  { id: 'fries', name: 'Fries',       desc: 'Skin-on, double-fried, sea salt.',  price: 2.9, img: 'img/fries.webp' },
-  { id: 'rings', name: 'Onion rings', desc: 'Beer batter, smoked paprika dip.', price: 3.4, img: 'img/rings.webp' },
+  { id: 'fries', name: 'Fries',          desc: 'Skin-on, double-fried, sea salt.',   price: 2.9, img: 'img/fries.webp', ratio: 1.03 },
+  { id: 'shake', name: 'Vanilla shake',  desc: 'Hand-spun, whipped cream, cold.',   price: 3.9, img: 'img/shake.webp', ratio: 1.802 },
 ];
 
-const START = ['patty', 'cheese', 'lettuce', 'tomato'];
+const START = ['lettuce', 'tomato', 'patty', 'cheese'];
 
 const MAX_LAYERS = 12;
 
@@ -57,7 +59,7 @@ const MAX_LAYERS = 12;
    APP
    ===================================================================== */
 
-const HOVER_GAP = 0.16;   // how far the top bun floats above the stack, in bun widths
+const HOVER_GAP = 0.08;   // extra float of the top bun above the top layer, in bun widths
 const DROP_MS = 720;      // must match the drop keyframes in CSS
 const LAND_AT = 0.55;     // fraction of the drop where the layer hits the stack
 const MAX_SIDE = 9;
@@ -138,17 +140,20 @@ function computeLayout() {
   out.push({ key: 'bottom', w: bb.W, b: 0 });
   let top = bb.W * bb.ratio * bb.rise;
 
+  let overhang = 0; // how far the top layer's picture rises above the stack line
   state.stack.forEach(({ uid, id }) => {
     const L = byId[id];
     const h = L.W * L.ratio;
-    out.push({ key: uid, w: L.W, b: top - L.sink * h });
+    const b = top - L.sink * h;
+    out.push({ key: uid, w: L.W, b });
     top += L.rise * h;
+    overhang = Math.max(0, b + h - top);
   });
 
   const tb = BUN.top;
   const th = tb.W * tb.ratio;
   const seated = top - tb.sink * th;
-  const topB = seated + (state.crowned ? 0 : HOVER_GAP);
+  const topB = state.crowned ? seated : Math.max(seated, top + overhang * 0.55 - th * 0.1) + HOVER_GAP;
   out.push({ key: 'top', w: tb.W, b: topB });
 
   out.forEach((p, i) => { p.z = i + 1; });
