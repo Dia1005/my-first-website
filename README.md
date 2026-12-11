@@ -26,3 +26,14 @@ python3 scripts/to-webp.py path/to/png-folder -o img
 ```
 
 The script prints each image's `ratio`. Then adjust the layer's `rise` and `sink` in steps of 0.05 until it sits right.
+
+## Christmas look
+
+`css/holiday.css` and `js/holiday.js` add the Christmas look on top of the regular page:
+- a red wall and a golden floor;
+- falling snow;
+- Santa's hat on the top bun;
+- a name for the burger you built;
+- two hand shadows on the wall. Santa's glove is on the left. On the right is a green furry thief that creeps closer as the stack grows and gets chased off when you crown the burger.
+
+To go back to the green look, delete these two lines from `index.html`: the `holiday.css` link and the `holiday.js` script. Also remove `class="xmas"` from `<body>`.

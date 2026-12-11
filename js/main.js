@@ -12,14 +12,15 @@
 
 const BRAND = {
   name: 'Tall Order',                 // first word upright, the rest in mustard italic
-  kicker: 'Burger bar · Open 11 to 11',
+  kicker: 'Christmas menu · Open 11 to 11',
   title: ['Stack it', 'your', 'way.'],
-  lede: 'Pick your layers from the tray. We grill it, stack it and have it ready in about 12 minutes.',
+  lede: 'Pick your layers before someone green and grumpy gets to them. We grill it, stack it and have it ready in about 12 minutes.',
   howTo: 'Tap a layer below to drop it on. Tap anything in the stack to take it off.',
   ready: 'about 12 minutes',
   currency: '$',
   orderNo: 42,
   cta: { label: 'Find a table', href: 'tel:+10000000000' }, // put your booking link or phone here
+  cardTitle: ['Safe from the', 'thief.'],                   // order card heading: plain, then italic
 };
 
 const NAV = [
@@ -437,6 +438,10 @@ function update() {
     b.setAttribute('aria-disabled', !state.crowned && !live().length);
   });
   labelLayers();
+  // seasonal decorations (js/holiday.js) listen to this; the burger works without them
+  document.dispatchEvent(new CustomEvent('tallorder:update', {
+    detail: { layers: live().map(s => s.id), max: MAX_LAYERS, crowned: state.crowned },
+  }));
 }
 
 function labelLayers() {
@@ -489,7 +494,7 @@ function openCard() {
   const cm = computeLayout().height * BUN_CM;
   $('#card').innerHTML = `
     <p class="card-kicker">${orderLabel()}</p>
-    <h2 id="card-title">It is on the <em>grill.</em></h2>
+    <h2 id="card-title">${BRAND.cardTitle[0]} <em>${BRAND.cardTitle[1]}</em></h2>
     <p class="card-sub">${kinds} kind${kinds === 1 ? '' : 's'} of layer, ${cm.toFixed(1)} cm tall, ${money(total)}. Ready for pick-up in ${BRAND.ready}.</p>
     <ul class="card-lines">${lines.map(l => `<li><span>${l.name}${l.n > 1 ? ' ×' + l.n : ''}</span><span>${money(l.price)}</span></li>`).join('')}</ul>
     <button class="btn btn-tomato" type="button" data-card="again">Build another</button>
