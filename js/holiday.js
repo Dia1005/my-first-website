@@ -23,7 +23,6 @@ const XMAS = {
     { when: c => c.total, name: ['Овощной', 'бургер'] },
     { when: () => true, name: ['Только', 'булочка'] },
   ],
-  bulbs: ['#ff3b30', '#ffd23f', '#3ddc84', '#7fd4ff', '#ff9f0a'],
   salute: ['#ffd23f', '#ffffff', '#ff4b3e', '#3ddc84', '#ffb55a'],
 };
 
@@ -59,7 +58,7 @@ function burgerName(ids) {
 let prevCount = 0, prevCrowned = false;
 
 function xmasUpdate({ layers, max, crowned }) {
-  if (layers.length > prevCount) garlandChase();
+  if (layers.length > prevCount) setTimeout(lightsFlash, 330);   // when the layer hits the stack
   if (crowned && !prevCrowned) { setTimeout(() => salute(0), 320); setTimeout(() => salute(1), 700); setTimeout(() => salute(2), 1050); }
   prevCount = layers.length; prevCrowned = crowned;
   const stage = document.getElementById('stage');
@@ -92,43 +91,11 @@ function countdown() {
   el.setAttribute('aria-label', `${XMAS.countdown}: ${parts.map(([n, u]) => n + ' ' + u).join(' ')}`);
 }
 
-/* ---------- the garland under the header ---------- */
+/* ---------- the lights flash when a layer lands ---------- */
 
-function buildGarland() {
-  const g = document.getElementById('garland');
-  const W = document.documentElement.clientWidth;
-  const phone = W <= 820;
-  const sag = phone ? 18 : 34, y0 = 6, H = sag * 2 + 40;
-  const swags = Math.max(2, Math.round(W / (phone ? 200 : 380)));
-  const step = W / swags;
-  let wire = '', bulbs = '', k = 0;
-  for (let i = 0; i < swags; i++) {
-    const x0 = i * step, x1 = x0 + step, xm = x0 + step / 2;
-    wire += `M${x0.toFixed(1)} ${y0}Q${xm.toFixed(1)} ${y0 + sag * 2} ${x1.toFixed(1)} ${y0}`;
-    const n = Math.max(3, Math.floor(step / (phone ? 36 : 44)));
-    for (let j = 1; j < n; j++) {
-      const t = j / n, u = 1 - t;
-      const x = u * u * x0 + 2 * u * t * xm + t * t * x1;
-      const y = u * u * y0 + 2 * u * t * (y0 + sag * 2) + t * t * y0;
-      const c = XMAS.bulbs[k % XMAS.bulbs.length];
-      const r = (k % 2 ? 1 : -1) * (6 + (k * 7) % 9);
-      bulbs += `<g class="bulb" style="--i:${k};--d:${((k * 0.37) % 2.4).toFixed(2)}s;color:${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})">
-        <circle class="bulb-glow" cy="13" r="11"/><rect x="-3" y="0" width="6" height="6" rx="1.5" fill="#3a2a12"/><ellipse class="bulb-glass" cy="13" rx="5" ry="7.5"/></g>`;
-      k++;
-    }
-  }
-  g.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-    <defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter></defs>
-    <path d="${wire}" fill="none" stroke="#14301c" stroke-width="2.2"/>
-    <path d="${wire}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8" transform="translate(0 -1)"/>
-    ${bulbs}</svg>`;
-}
-
-function garlandChase() {
-  const g = document.getElementById('garland');
-  g.classList.remove('chase'); void g.offsetWidth; g.classList.add('chase');
-  clearTimeout(garlandChase.t);
-  garlandChase.t = setTimeout(() => g.classList.remove('chase'), 1600);
+function lightsFlash() {
+  const f = document.querySelector('.scene-flash');
+  f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
 }
 
 /* ---------- a burst of fireworks when the burger is crowned ---------- */
@@ -163,23 +130,29 @@ function salute(n) {
   setTimeout(() => box.remove(), 2000);
 }
 
-// where wall meets floor: the line the burger stands on
-function xmasHorizon() {
+// the photo: its table's back edge (68% down the picture) goes just behind where the burger stands
+const SCENE = { w: 2688, h: 1504, edge: 0.678 };
+
+function xmasScene() {
   const stage = document.getElementById('stage');
+  const img = document.getElementById('scene-img');
   const r = stage.getBoundingClientRect();
-  const floor = parseFloat(stage.style.getPropertyValue('--floor')) || 40;
-  document.body.style.setProperty('--horizon', Math.round(r.bottom + scrollY - floor) + 'px');
+  const cs = getComputedStyle(stage);
+  const floor = parseFloat(cs.getPropertyValue('--floor')) || 40;
+  const edge = parseFloat(cs.getPropertyValue('--edge')) || 28;
+  const line = r.bottom + scrollY - floor - edge;              // in page pixels
+  const W = document.documentElement.clientWidth;
+  const s = Math.max(W / SCENE.w, line / (SCENE.edge * SCENE.h));
+  img.style.width = (SCENE.w * s).toFixed(1) + 'px';
+  img.style.left = ((W - SCENE.w * s) / 2).toFixed(1) + 'px';
+  img.style.top = (line - SCENE.edge * SCENE.h * s).toFixed(1) + 'px';
 }
 
 function xmasInit() {
-  document.getElementById('year').textContent = newYear().year;
   countdown();
   setInterval(countdown, 1000);
-  buildGarland();
-  let gr = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(gr); gr = requestAnimationFrame(buildGarland); });
   let raf = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(xmasHorizon); })
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(xmasScene); })
     .observe(document.getElementById('stage'));
   document.querySelector('.bun-top')?.insertAdjacentHTML('beforeend', SANTA_HAT);
   document.addEventListener('tallorder:update', e => xmasUpdate(e.detail));

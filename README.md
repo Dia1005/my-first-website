@@ -29,14 +29,12 @@ The script prints each image's `ratio`. Then adjust the layer's `rise` and `sink
 
 ## Christmas look
 
-The page is in Russian, with prices in roubles. The Christmas look adds a garland whose bulbs run in a wave when a layer lands, the coming year in huge numbers on the wall, a countdown to the New Year, and fireworks when the burger is crowned.
+The page is in Russian, with prices in roubles. `css/holiday.css` and `js/holiday.js` add the Christmas look on top of the regular page:
+- a photo backdrop, `img/xmas-bg.webp`: a red wall, fairy lights, fir branches and a wooden table. The script lines up the back edge of the table with the spot where the burger stands, and the lights flash when a layer lands;
+- Ded Moroz (`img/xmas-moroz.webp`) on the left and an original green furry thief (`img/xmas-thief.webp`) on the right, both standing behind the table. The thief creeps closer as the stack grows and ducks under the table when you crown the burger;
+- falling snow, Santa's hat on the top bun and a name for the burger you built;
+- a countdown to the New Year, and fireworks when the burger is crowned.
 
+The three pictures were generated for this page, and the characters were cut out of their backgrounds.
 
-`css/holiday.css` and `js/holiday.js` add the Christmas look on top of the regular page:
-- a red wall and a golden floor;
-- falling snow;
-- Santa's hat on the top bun;
-- a name for the burger you built;
-- two hand shadows on the wall. Santa's glove is on the left. On the right is a green furry thief that creeps closer as the stack grows and gets chased off when you crown the burger.
-
-To go back to the green look, delete these two lines from `index.html`: the `holiday.css` link and the `holiday.js` script. Also remove `class="xmas"` from `<body>`.
+To go back to the green look, delete two lines from `index.html`: the `holiday.css` link and the `holiday.js` script. Also remove the `scene` block and `class="xmas"` from `<body>`, and the two `who-wrap` blocks.
