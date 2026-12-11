@@ -32,26 +32,27 @@ const NAV = [
 const BUN = {
   name: 'Brioche bun',
   price: 3,
-  bottom: { img: 'img/bun-bottom.webp', w: 1,    ratio: 0.585, rise: 0.42, sink: 0 },
-  top:    { img: 'img/bun-top.webp',    w: 1.01, ratio: 0.592, rise: 0.92, sink: 0.22 },
+  bottom: { img: 'img/bun-bottom.webp', w: 1,    ratio: 0.268, rise: 0.78, sink: 0 },
+  top:    { img: 'img/bun-top.webp',    w: 1.02, ratio: 0.391, rise: 0.96, sink: 0.10 },
 };
 
+// numbers follow the guide's table: thick layers rise a lot, cheese and sauce hang
 const LAYERS = [
-  { id: 'beef',    name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',        price: 4.5, img: 'img/beef.webp',    w: 0.99, ratio: 0.576, rise: 0.20, sink: 0.10 },
-  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',      price: 4.5, img: 'img/chicken.webp', w: 1.01, ratio: 0.575, rise: 0.20, sink: 0.10 },
-  { id: 'cheese',  name: 'Cheddar',        desc: 'Aged twelve months, melted over the edge.',     price: 1,   img: 'img/cheese.webp',  w: 0.98, ratio: 0.872, rise: 0.10, sink: 0.42 },
-  { id: 'bacon',   name: 'Bacon',          desc: 'Streaky, smoked over applewood, extra crisp.',  price: 2,   img: 'img/bacon.webp',   w: 0.98, ratio: 0.983, rise: 0.10, sink: 0.42 },
-  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',        price: 0.5, img: 'img/lettuce.webp', w: 1.04, ratio: 0.831, rise: 0.16, sink: 0.24 },
-  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',          price: 0.5, img: 'img/tomato.webp',  w: 0.94, ratio: 1.033, rise: 0.36, sink: 0.12 },
-  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                      price: 0.5, img: 'img/onion.webp',   w: 0.80, ratio: 1.155, rise: 0.08, sink: 0.50 },
-  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                      price: 0.5, img: 'img/pickles.webp', w: 0.78, ratio: 1.347, rise: 0.08, sink: 0.50 },
-  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',               price: 1.5, img: 'img/egg.webp',     w: 0.98, ratio: 0.627, rise: 0.14, sink: 0.22 },
-  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The recipe stays here.', price: 0.5, img: 'img/sauce.webp',   w: 0.86, ratio: 0.698, rise: 0.08, sink: 0.40 },
+  { id: 'beef',    name: 'Beef patty',     desc: 'Flame-grilled chuck, criss-cross char.',        price: 4.5, img: 'img/beef.webp',    w: 1.02, ratio: 0.349, rise: 0.58, sink: 0.16 },
+  { id: 'chicken', name: 'Crispy chicken', desc: 'Buttermilk thigh, double-dredged crunch.',      price: 4.5, img: 'img/chicken.webp', w: 1.04, ratio: 0.297, rise: 0.56, sink: 0.18 },
+  { id: 'cheese',  name: 'Cheddar',        desc: 'Aged twelve months, melted over the edge.',     price: 1,   img: 'img/cheese.webp',  w: 1.04, ratio: 0.378, rise: 0.18, sink: 0.60 },
+  { id: 'bacon',   name: 'Bacon',          desc: 'Streaky, smoked over applewood, extra crisp.',  price: 2,   img: 'img/bacon.webp',   w: 1.02, ratio: 0.213, rise: 0.40, sink: 0.38 },
+  { id: 'lettuce', name: 'Lettuce',        desc: 'Frilly green leaf, ice-cold and crisp.',        price: 0.5, img: 'img/lettuce.webp', w: 1.08, ratio: 0.238, rise: 0.34, sink: 0.42 },
+  { id: 'tomato',  name: 'Tomato',         desc: 'Three thick slices, salt and pepper.',          price: 0.5, img: 'img/tomato.webp',  w: 1.00, ratio: 0.268, rise: 0.36, sink: 0.40 },
+  { id: 'onion',   name: 'Red onion',      desc: 'Raw rings for the brave.',                      price: 0.5, img: 'img/onion.webp',   w: 0.98, ratio: 0.199, rise: 0.32, sink: 0.45 },
+  { id: 'pickles', name: 'Pickles',        desc: 'Crinkle-cut house dills.',                      price: 0.5, img: 'img/pickles.webp', w: 0.96, ratio: 0.169, rise: 0.34, sink: 0.42 },
+  { id: 'egg',     name: 'Fried egg',      desc: 'Sunny side up. Napkins advised.',               price: 1.5, img: 'img/egg.webp',     w: 1.04, ratio: 0.228, rise: 0.34, sink: 0.40 },
+  { id: 'sauce',   name: 'House sauce',    desc: 'Smoky, peppery, tangy. The recipe stays here.', price: 0.5, img: 'img/sauce.webp',   w: 1.00, ratio: 0.282, rise: 0.18, sink: 0.60 },
 ];
 
 const SIDES = [
-  { id: 'fries', name: 'Fries',         desc: 'Skin-on, double-fried, sea salt.', price: 3.5, img: 'img/fries.webp', ratio: 1.03,  w: 0.42 },
-  { id: 'shake', name: 'Vanilla shake', desc: 'Hand-spun, whipped cream on top.', price: 5,   img: 'img/shake.webp', ratio: 1.802, w: 0.25 },
+  { id: 'fries', name: 'Fries',         desc: 'Skin-on, double-fried, sea salt.', price: 3.5, img: 'img/fries.webp', ratio: 1.267, w: 0.34 },
+  { id: 'shake', name: 'Vanilla shake', desc: 'Hand-spun, whipped cream on top.', price: 5,   img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
 ];
 
 const START = ['beef', 'cheese'];   // bottom to top
