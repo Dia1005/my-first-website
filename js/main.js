@@ -55,9 +55,11 @@ const SIDES = [
   { id: 'shake', name: 'Vanilla shake', desc: 'Hand-spun, whipped cream on top.', price: 5,   img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
 ];
 
-const START = ['beef', 'cheese'];   // bottom to top
+const START = [];                   // layers on the bun at load, bottom to top: empty = just the bun
 
 const MAX_LAYERS = 12;
+
+const MAX_SAME = 2;                 // no more than two of the same layer
 
 const BUN_CM = 11;                  // real bun width, for the ruler and the receipt
 
@@ -116,12 +118,15 @@ function fillContent() {
   $('#bill-order').textContent = orderLabel() + ' · pick-up';
 
   const tile = (x, kind) => `
-    <button class="tile" type="button" data-${kind}="${x.id}" title="${x.desc}">
-      <span class="tile-img"><img src="${x.img}" alt="" width="1200" height="${Math.round(1200 * x.ratio)}" decoding="async"></span>
-      <span class="tile-name">${x.name}</span>
-      <span class="tile-price">${money(x.price)}</span>
-      <span class="tile-badge" aria-hidden="true"></span>
-    </button>`;
+    <div class="tile-wrap">
+      <button class="tile" type="button" data-${kind}="${x.id}" title="${x.desc}">
+        <span class="tile-img"><img src="${x.img}" alt="" width="1200" height="${Math.round(1200 * x.ratio)}" decoding="async"></span>
+        <span class="tile-name">${x.name}</span>
+        <span class="tile-price">${money(x.price)}</span>
+        <span class="tile-badge" aria-hidden="true"></span>
+      </button>
+      <button class="tile-minus" type="button" data-minus="${x.id}" aria-label="Remove one ${x.name}" hidden>−</button>
+    </div>`;
   $('#tray-in').innerHTML =
     LAYERS.map(l => tile(l, 'layer')).join('') +
     `<span class="tray-div" role="separator" aria-label="Sides"></span>` +
@@ -222,6 +227,11 @@ function addLayer(id, { quiet = false } = {}) {
   if (locked(tileEl)) return;
   if (live().length >= MAX_LAYERS) {
     setNote('That’s twelve', 'We’re tall, not reckless. Take a layer off to add another.');
+    nudge(tileEl);
+    return;
+  }
+  if (live().filter(s => s.id === id).length >= MAX_SAME) {
+    setNote('Two is the limit', `No more than ${MAX_SAME} × ${BY_ID[id].name} in one burger.`);
     nudge(tileEl);
     return;
   }
@@ -366,6 +376,7 @@ function dropStart(delay = 0) {
     if (!delay && !gap) run(); else setTimeout(run, delay + k * gap);
   });
   const done = () => setNote('How it works', BRAND.howTo);
+  if (!START.length) { done(); return; }
   if (!delay && !gap) done(); else setTimeout(done, delay + START.length * gap);
 }
 
@@ -402,11 +413,13 @@ function update() {
   $$('.tile[data-layer]').forEach(t => {
     const d = BY_ID[t.dataset.layer];
     const n = counts[d.id] || 0;
+    const maxed = n >= MAX_SAME;
     t.querySelector('.tile-badge').textContent = n || '';
     t.classList.toggle('is-on', n > 0);
-    t.classList.toggle('is-off', full || state.crowned);
-    t.setAttribute('aria-disabled', full || state.crowned);
-    t.setAttribute('aria-label', `Add ${d.name}, ${money(d.price)}${n ? `, ${n} in the burger` : ''}`);
+    t.classList.toggle('is-off', full || maxed || state.crowned);
+    t.setAttribute('aria-disabled', full || maxed || state.crowned);
+    t.setAttribute('aria-label', `Add ${d.name}, ${money(d.price)}${n ? `, ${n} in the burger` : ''}${maxed ? `, ${MAX_SAME} is the limit` : ''}`);
+    t.nextElementSibling.hidden = !n || state.crowned;
   });
   $$('.tile[data-side]').forEach(t => {
     const s = BY_ID[t.dataset.side];
@@ -417,6 +430,7 @@ function update() {
     t.setAttribute('aria-disabled', state.crowned);
     t.setAttribute('aria-pressed', on);
     t.setAttribute('aria-label', `${s.name} on the side, ${money(s.price)}`);
+    t.nextElementSibling.hidden = !on || state.crowned;
   });
   $$('[data-act="crown"]').forEach(b => {
     b.textContent = state.crowned ? 'Build another' : 'Crown it ↓';
@@ -502,6 +516,13 @@ function closeCard(restore = true) {
 
 function bind() {
   $('#tray-in').addEventListener('click', e => {
+    const m = e.target.closest('.tile-minus');
+    if (m) {
+      const wrap = m.parentElement;
+      removeOne(m.dataset.minus);
+      if (m.hidden) wrap.querySelector('.tile').focus();   // last one gone: keep focus on the tile
+      return;
+    }
     const t = e.target.closest('.tile');
     if (!t) return;
     if (t.dataset.layer) { if (!state.crowned) pop(t); addLayer(t.dataset.layer); }
