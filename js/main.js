@@ -11,15 +11,16 @@
    ===================================================================== */
 
 const BRAND = {
-  name: 'Tall Order',                 // first word upright, the rest in mustard italic
+  name: 'SMASHBUR',
+  logo: ['SMASH', 'BUR'],              // the wordmark: first part in the text colour, the second in the accent
   kicker: 'Новогоднее меню · с 11 до 23',
   title: ['Собери', 'свой', 'бургер.'],
   lede: 'Выбирайте слои, пока до них не добрался кто-то зелёный и ворчливый. Мы пожарим, соберём и отдадим примерно через 12 минут.',
   howTo: 'Нажмите на слой внизу — он упадёт на булку. Нажмите на слой в бургере, чтобы снять его.',
   ready: 'примерно через 12 минут',
-  currency: '₽',
+  currency: '$',
   orderNo: 42,
-  cta: { label: 'Забронировать стол', href: 'tel:+10000000000' }, // put your booking link or phone here
+  cta: { label: 'Забронировать стол', short: 'Бронь', href: 'tel:+10000000000' }, // put your booking link or phone here
   cardTitle: ['Спасён от', 'воришки.'],                   // order card heading: plain, then italic
 };
 
@@ -32,28 +33,28 @@ const NAV = [
 
 const BUN = {
   name: 'Булочка бриошь',
-  price: 190,
+  price: 3,
   bottom: { img: 'img/bun-bottom.webp', w: 1,    ratio: 0.268, rise: 0.78, sink: 0 },
   top:    { img: 'img/bun-top.webp',    w: 1.02, ratio: 0.391, rise: 0.96, sink: 0.10 },
 };
 
 // numbers follow the guide's table: thick layers rise a lot, cheese and sauce hang
 const LAYERS = [
-  { id: 'beef',    name: 'Говяжья котлета', desc: 'Мраморная говядина, жарим на открытом огне.', price: 290, img: 'img/beef.webp',    w: 1.02, ratio: 0.349, rise: 0.58, sink: 0.16 },
-  { id: 'chicken', name: 'Хрустящая курица', desc: 'Бедро в пахте, двойная панировка, громкий хруст.', price: 270, img: 'img/chicken.webp', w: 1.04, ratio: 0.297, rise: 0.56, sink: 0.18 },
-  { id: 'cheese',  name: 'Чеддер',         desc: 'Выдержанный, тает и свисает по краям.',      price: 70,  img: 'img/cheese.webp',  w: 1.04, ratio: 0.378, rise: 0.18, sink: 0.60 },
-  { id: 'bacon',   name: 'Бекон',          desc: 'Копчёный на яблоне, хрустящий до треска.',   price: 120, img: 'img/bacon.webp',   w: 1.02, ratio: 0.213, rise: 0.40, sink: 0.38 },
-  { id: 'lettuce', name: 'Салат',          desc: 'Кудрявый лист, ледяной и хрусткий.',         price: 30,  img: 'img/lettuce.webp', w: 1.08, ratio: 0.238, rise: 0.34, sink: 0.42 },
-  { id: 'tomato',  name: 'Томат',          desc: 'Три толстых ломтика, соль и перец.',         price: 40,  img: 'img/tomato.webp',  w: 1.00, ratio: 0.268, rise: 0.36, sink: 0.40 },
-  { id: 'onion',   name: 'Красный лук',    desc: 'Сырые кольца — для смелых.',                 price: 30,  img: 'img/onion.webp',   w: 0.98, ratio: 0.199, rise: 0.32, sink: 0.45 },
-  { id: 'pickles', name: 'Огурчики',       desc: 'Свои, маринованные, рифлёной нарезкой.',     price: 30,  img: 'img/pickles.webp', w: 0.96, ratio: 0.169, rise: 0.34, sink: 0.42 },
-  { id: 'egg',     name: 'Яичница',        desc: 'Глазунья с жидким желтком. Берите салфетки.', price: 90,  img: 'img/egg.webp',     w: 1.04, ratio: 0.228, rise: 0.34, sink: 0.40 },
-  { id: 'sauce',   name: 'Фирменный соус', desc: 'Дымный, перечный, с кислинкой. Рецепт не скажем.', price: 40,  img: 'img/sauce.webp',   w: 1.00, ratio: 0.282, rise: 0.18, sink: 0.60 },
+  { id: 'beef',    name: 'Говяжья котлета', desc: 'Мраморная говядина, жарим на открытом огне.', price: 4.5, img: 'img/beef.webp',    w: 1.02, ratio: 0.349, rise: 0.58, sink: 0.16 },
+  { id: 'chicken', name: 'Хрустящая курица', desc: 'Бедро в пахте, двойная панировка, громкий хруст.', price: 4.5, img: 'img/chicken.webp', w: 1.04, ratio: 0.297, rise: 0.56, sink: 0.18 },
+  { id: 'cheese',  name: 'Чеддер',         desc: 'Выдержанный, тает и свисает по краям.',      price: 1,   img: 'img/cheese.webp',  w: 1.04, ratio: 0.378, rise: 0.18, sink: 0.60 },
+  { id: 'bacon',   name: 'Бекон',          desc: 'Копчёный на яблоне, хрустящий до треска.',   price: 2,   img: 'img/bacon.webp',   w: 1.02, ratio: 0.213, rise: 0.40, sink: 0.38 },
+  { id: 'lettuce', name: 'Салат',          desc: 'Кудрявый лист, ледяной и хрусткий.',         price: 0.5, img: 'img/lettuce.webp', w: 1.08, ratio: 0.238, rise: 0.34, sink: 0.42 },
+  { id: 'tomato',  name: 'Томат',          desc: 'Три толстых ломтика, соль и перец.',         price: 0.5, img: 'img/tomato.webp',  w: 1.00, ratio: 0.268, rise: 0.36, sink: 0.40 },
+  { id: 'onion',   name: 'Красный лук',    desc: 'Сырые кольца — для смелых.',                 price: 0.5, img: 'img/onion.webp',   w: 0.98, ratio: 0.199, rise: 0.32, sink: 0.45 },
+  { id: 'pickles', name: 'Огурчики',       desc: 'Свои, маринованные, рифлёной нарезкой.',     price: 0.5, img: 'img/pickles.webp', w: 0.96, ratio: 0.169, rise: 0.34, sink: 0.42 },
+  { id: 'egg',     name: 'Яичница',        desc: 'Глазунья с жидким желтком. Берите салфетки.', price: 1.5, img: 'img/egg.webp',     w: 1.04, ratio: 0.228, rise: 0.34, sink: 0.40 },
+  { id: 'sauce',   name: 'Фирменный соус', desc: 'Дымный, перечный, с кислинкой. Рецепт не скажем.', price: 0.5, img: 'img/sauce.webp',   w: 1.00, ratio: 0.282, rise: 0.18, sink: 0.60 },
 ];
 
 const SIDES = [
-  { id: 'fries', name: 'Картошка фри',  desc: 'С кожурой, двойная обжарка, морская соль.', price: 190, img: 'img/fries.webp', ratio: 1.267, w: 0.34 },
-  { id: 'shake', name: 'Ванильный шейк', desc: 'Взбиваем при вас, сверху сливки.',      price: 250, img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
+  { id: 'fries', name: 'Картошка фри',  desc: 'С кожурой, двойная обжарка, морская соль.', price: 3.5, img: 'img/fries.webp', ratio: 1.267, w: 0.34 },
+  { id: 'shake', name: 'Ванильный шейк', desc: 'Взбиваем при вас, сверху сливки.',      price: 5,   img: 'img/shake.webp', ratio: 2.682, w: 0.2 },
 ];
 
 const START = [];                   // layers on the bun at load, bottom to top: empty = just the bun
@@ -78,7 +79,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const BY_ID = Object.fromEntries([...LAYERS, ...SIDES].map(x => [x.id, x]));
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => motion.matches;
-const money = n => Math.round(n).toLocaleString('ru-RU') + '\u00a0' + BRAND.currency;
+const money = n => BRAND.currency + n.toFixed(2);
 const cmText = v => v.toFixed(1).replace('.', ',');
 // 1 слой, 2 слоя, 5 слоёв
 const plural = (n, [one, few, many]) => {
@@ -106,16 +107,20 @@ const live = () => state.stack;    // what goes to your kitchen: layers bottom t
 
 /* ---------- static content ---------- */
 
+// the mark: a smashed burger, squinting because it is being smashed
+const LOGO_MARK = `<svg class="logo-mark" viewBox="0 0 64 54" aria-hidden="true" focusable="false"><g class="logo-bang" stroke="#f0c463" stroke-width="3.2" stroke-linecap="round" fill="none"><path d="M12 8.5l4 5"/><path d="M32 2.5v6.5"/><path d="M52 8.5l-4 5"/></g><path fill="#e9a03a" d="M9 29c0-9 10.5-13 23-13s23 4 23 13z"/><path fill="#fff" opacity=".25" d="M14 24.5c2.2-4.4 8-6.6 14-7.2-6 1.6-10.2 3.8-12.2 7.6z"/><g fill="#fff6dd"><ellipse cx="20" cy="22.5" rx="1.5" ry=".9"/><ellipse cx="32" cy="19.6" rx="1.5" ry=".9"/><ellipse cx="44" cy="22.5" rx="1.5" ry=".9"/></g><g stroke="#5a2a12" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M23.5 22.8l3.6 2-3.6 2"/><path d="M40.5 22.8l-3.6 2 3.6 2"/></g><g fill="#ff8f7a" opacity=".55"><ellipse cx="20.5" cy="27" rx="2.4" ry="1.1"/><ellipse cx="43.5" cy="27" rx="2.4" ry="1.1"/></g><path fill="#6b3418" d="M2.0 30.2L4.6 30.8L7.2 30.3L9.8 30.9L12.4 30.6L15.0 30.8L17.6 30.6L20.2 30.7L22.8 30.6L25.4 30.7L28.0 30.9L30.6 30.4L33.2 30.9L35.8 30.4L38.4 30.7L41.0 30.6L43.6 30.9L46.2 30.7L48.8 30.7L51.4 30.9L54.0 30.4L56.6 30.9L59.2 30.6L61.8 30.2L61.8 38.1L59.2 39.8L56.6 39.9L54.0 38.4L51.4 37.6L48.8 37.0L46.2 36.8L43.6 37.9L41.0 36.9L38.4 37.3L35.8 36.8L33.2 37.1L30.6 37.9L28.0 36.6L25.4 37.2L22.8 36.7L20.2 36.8L17.6 36.6L15.0 37.6L12.4 37.1L9.8 39.8L7.2 38.8L4.6 38.1L2.0 39.0Z"/><path fill="#ffc93c" d="M8 29h48v3h-5.5c-1.1 0-1.3 5.2-3.1 5.2s-2-5.2-3.1-5.2H24c-1.1 0-1.4 3.6-3 3.6s-1.8-3.6-2.9-3.6H8z"/><path fill="#e39a3c" d="M9 38h46v5.6c0 3.2-3 5.4-6.2 5.4H15.2C12 49 9 46.8 9 43.6z"/></svg>`;
+
 function logoHTML() {
-  const [first, ...rest] = BRAND.name.split(' ');
-  return `${first} <em>${rest.join(' ')}</em>`;
+  const [a, b] = BRAND.logo;
+  return `${LOGO_MARK}<span class="logo-word"><b>${a}</b><em>${b}</em></span>`;
 }
 
 function fillContent() {
   $$('.logo').forEach(l => { l.innerHTML = logoHTML(); });
   $('#nav').innerHTML = NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
   const cta = $('#cta');
-  cta.textContent = BRAND.cta.label;
+  cta.innerHTML = `<span class="cta-long">${BRAND.cta.label}</span><span class="cta-short">${BRAND.cta.short}</span>`;
+  cta.setAttribute('aria-label', BRAND.cta.label);
   cta.href = BRAND.cta.href;
   $('#kicker').textContent = BRAND.kicker;
   const [a, em, b] = BRAND.title;
@@ -318,6 +323,9 @@ function toggleSide(id) {
 }
 
 function squash(strength = 1) {
+  $$('.top .logo-mark').forEach(m => m.animate([
+    { transform: 'none' }, { transform: `scale(${1 + 0.12 * strength}, ${1 - 0.22 * strength})` }, { transform: 'none' },
+  ], { duration: 360, easing: 'ease-out' }));
   if (reduced()) return;
   const x = 0.025 * strength, y = 0.05 * strength;
   stackEl.animate([
