@@ -7,8 +7,8 @@
    ===================================================================== */
 
 const XMAS = {
-  slogan: 'Собери, пока не стащили',
-  sloganSaved: 'Спасён от зелёного воришки',
+  slogan: '★ С Новым годом ★',
+  sloganSaved: '★ Спасён от воришки ★',
   countdown: 'До Нового года',
   happy: year => `С Новым ${year} годом!`,
   // the name next to the burger: the first match wins
@@ -23,29 +23,23 @@ const XMAS = {
     { when: c => c.total, name: ['Овощной', 'бургер'] },
     { when: () => true, name: ['Только', 'булочка'] },
   ],
-  salute: ['#ffd23f', '#ffffff', '#ff4b3e', '#3ddc84', '#ffb55a'],
+  salute: ['#f8d27c', '#ffffff', '#f0c463', '#ffe7a8', '#ff6b6b'],
 };
 
-const SANTA_HAT = `
-<svg class="santa-hat" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="hat-red" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f0423a"/><stop offset=".55" stop-color="#cf1d22"/><stop offset="1" stop-color="#8e0d14"/>
-    </linearGradient>
-    <radialGradient id="hat-fur" cx=".4" cy=".3" r=".8">
-      <stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f3ede3"/><stop offset="1" stop-color="#d6cbbb"/>
-    </radialGradient>
-  </defs>
-  <path fill="url(#hat-red)" d="M22 132 C30 70 74 22 128 18 C164 15 192 36 196 78 C182 58 162 50 146 58 C128 68 152 104 178 132 Z"/>
-  <path fill="#000" opacity=".12" d="M128 18 C164 15 192 36 196 78 C182 58 162 50 146 58 C128 68 152 104 178 132 L150 132 C128 100 112 64 128 18 Z"/>
-  <circle cx="196" cy="84" r="19" fill="url(#hat-fur)"/>
-  <g fill="url(#hat-fur)">
-    <rect x="8" y="118" width="190" height="38" rx="19"/>
-    <circle cx="22" cy="126" r="12"/><circle cx="48" cy="121" r="12"/><circle cx="76" cy="119" r="12"/>
-    <circle cx="104" cy="118" r="12"/><circle cx="132" cy="119" r="12"/><circle cx="160" cy="121" r="12"/><circle cx="184" cy="126" r="12"/>
-    <circle cx="20" cy="148" r="11"/><circle cx="56" cy="152" r="11"/><circle cx="96" cy="153" r="11"/><circle cx="138" cy="152" r="11"/><circle cx="178" cy="148" r="11"/>
-  </g>
-</svg>`;
+// a faceted gold star: each arm is a light half and a dark half
+function starSVG() {
+  const pt = (r, a) => [50 + r * Math.sin(a), 52 - r * Math.cos(a)].map(v => v.toFixed(2)).join(' ');
+  let faces = '';
+  for (let i = 0; i < 5; i++) {
+    const a = (i * 2 * Math.PI) / 5, half = Math.PI / 5;
+    faces += `<path fill="url(#st-l)" d="M50 52L${pt(48, a)}L${pt(19, a - half)}Z"/>`;
+    faces += `<path fill="url(#st-d)" d="M50 52L${pt(48, a)}L${pt(19, a + half)}Z"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs>
+    <linearGradient id="st-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1bd"/><stop offset="1" stop-color="#e6b552"/></linearGradient>
+    <linearGradient id="st-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a23e"/><stop offset="1" stop-color="#8f6420"/></linearGradient>
+  </defs>${faces}</svg>`;
+}
 
 function burgerName(ids) {
   const c = { total: ids.length };
@@ -58,7 +52,7 @@ function burgerName(ids) {
 let prevCount = 0, prevCrowned = false;
 
 function xmasUpdate({ layers, max, crowned }) {
-  if (layers.length > prevCount) setTimeout(lightsFlash, 330);   // when the layer hits the stack
+  if (layers.length > prevCount) setTimeout(starPing, 330);   // when the layer hits the stack
   if (crowned && !prevCrowned) { setTimeout(() => salute(0), 320); setTimeout(() => salute(1), 700); setTimeout(() => salute(2), 1050); }
   prevCount = layers.length; prevCrowned = crowned;
   const stage = document.getElementById('stage');
@@ -91,20 +85,20 @@ function countdown() {
   el.setAttribute('aria-label', `${XMAS.countdown}: ${parts.map(([n, u]) => n + ' ' + u).join(' ')}`);
 }
 
-/* ---------- the lights flash when a layer lands ---------- */
+/* ---------- the star winks when a layer lands ---------- */
 
-function lightsFlash() {
-  const f = document.querySelector('.scene-flash');
-  f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+function starPing() {
+  const st = document.getElementById('tree-star');
+  if (state.crowned) return;
+  st.classList.remove('ping'); void st.offsetWidth; st.classList.add('ping');
 }
 
 /* ---------- a burst of fireworks when the burger is crowned ---------- */
 
 function salute(n) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const top = document.querySelector('.bun-top')?.getBoundingClientRect();
-  if (!top) return;
-  const cx = top.left + top.width * [0.15, 0.9, 0.5][n], cy = top.top - top.height * [0.5, 0.3, 1.1][n];
+  const st = document.getElementById('tree-star').getBoundingClientRect();
+  const cx = st.left + st.width / 2 + [0, -120, 120][n], cy = st.top + st.height / 2 + [0, 70, 70][n];
   const box = document.createElement('div');
   box.className = 'salute';
   box.setAttribute('aria-hidden', 'true');
@@ -130,31 +124,29 @@ function salute(n) {
   setTimeout(() => box.remove(), 2000);
 }
 
-// the photo: its table's back edge (68% down the picture) goes just behind where the burger stands
-const SCENE = { w: 2688, h: 1504, edge: 0.678 };
+// where the red paper meets the floor: the bottom of the tree
+function xmasHorizon() {
+  const tree = document.querySelector('.tree');
+  document.body.style.setProperty('--horizon', Math.round(tree.getBoundingClientRect().bottom + scrollY) + 'px');
+}
 
-function xmasScene() {
-  const stage = document.getElementById('stage');
-  const img = document.getElementById('scene-img');
-  const r = stage.getBoundingClientRect();
-  const cs = getComputedStyle(stage);
-  const floor = parseFloat(cs.getPropertyValue('--floor')) || 40;
-  const edge = parseFloat(cs.getPropertyValue('--edge')) || 28;
-  const line = r.bottom + scrollY - floor - edge;              // in page pixels
-  const W = document.documentElement.clientWidth;
-  const s = Math.max(W / SCENE.w, line / (SCENE.edge * SCENE.h));
-  img.style.width = (SCENE.w * s).toFixed(1) + 'px';
-  img.style.left = ((W - SCENE.w * s) / 2).toFixed(1) + 'px';
-  img.style.top = (line - SCENE.edge * SCENE.h * s).toFixed(1) + 'px';
+// the red line sits on the floor under the burger on a phone, and under the tray on a computer
+function placeSlogan() {
+  const sl = document.getElementById('slogan');
+  const wide = matchMedia('(min-width: 821px)').matches;
+  const home = wide ? document.getElementById('tray') : document.getElementById('stage');
+  if (sl.parentElement !== home) home.append(sl);
 }
 
 function xmasInit() {
+  placeSlogan();
+  matchMedia('(min-width: 821px)').addEventListener('change', placeSlogan);
   countdown();
   setInterval(countdown, 1000);
   let raf = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(xmasScene); })
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(xmasHorizon); })
     .observe(document.getElementById('stage'));
-  document.querySelector('.bun-top')?.insertAdjacentHTML('beforeend', SANTA_HAT);
+  document.getElementById('tree-star').innerHTML = starSVG();
   document.addEventListener('tallorder:update', e => xmasUpdate(e.detail));
   // main.js has already drawn the first state: catch up with it
   prevCount = live().length;

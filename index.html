@@ -4,23 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tall Order — Собери свой бургер</title>
-  <meta name="claude:search" content="Новогодний конструктор бургеров для бургерной Tall Order, на русском. Нажимаете на слои внизу, они падают на булку на деревянном столе, чек считает цену в рублях. Фон: фотостудия с красной стеной, огоньками и еловыми ветками. Слева из-за стола выглядывает Дед Мороз, справа к бургеру подкрадывается зелёный лохматый тролль-воришка; когда бургер накрыт, воришка прячется под стол и гремит салют. Обратный отсчёт до Нового года.">
+  <meta name="claude:search" content="Новогодний конструктор бургеров для бургерной Tall Order, на русском, в стиле минималистичного рождественского постера: в глубокой красной бумаге вырезана ёлка с тёмным проёмом и золотой звездой на вершине, бургер собирается внутри неё на белом подиуме на светлом полу. Из-за краёв ёлки выглядывают Дед Мороз и зелёный тролль-воришка; когда бургер накрыт, звезда вспыхивает, а воришка прячется. Чек считает цену в рублях, есть обратный отсчёт до Нового года.">
   <meta name="description" content="Соберите свой бургер в Tall Order: выбирайте слои, смотрите, как они падают, и накрывайте булкой.">
-  <meta name="theme-color" content="#a5121a">
+  <meta name="theme-color" content="#8a0d1c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f5b82e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' text-anchor='middle' fill='%230f3327'%3ETO%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,600;1,700&family=Rubik+Dirt&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Onest:wght@400;500;600;700&family=Forum&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/holiday.css"><!-- Christmas look: remove this line and js/holiday.js to go back -->
   <script src="js/main.js" defer></script>
   <script src="js/holiday.js" defer></script>
 </head>
 <body class="xmas">
-  <div class="scene" id="scene" aria-hidden="true">
-    <img id="scene-img" src="img/xmas-bg.webp" alt="" width="2688" height="1504" decoding="async" fetchpriority="high">
-    <div class="scene-flash"></div>
-  </div>
   <a class="skip" href="#tray">Перейти к выбору слоёв</a>
 
   <header class="top">
@@ -40,15 +36,24 @@
 
     <section class="stage" id="stage" aria-label="Ваш бургер">
       <div class="disc" aria-hidden="true"></div>
-      <div class="who-wrap who-moroz" aria-hidden="true"><img src="img/xmas-moroz.webp" alt="" width="880" height="1168" decoding="async"></div>
-      <div class="who-wrap who-thief" aria-hidden="true"><img src="img/xmas-thief.webp" alt="" width="880" height="1168" decoding="async"></div>
+      <!-- a tree cut out of the red paper: Ded Moroz and the thief peek from behind its edges -->
+      <div class="tree" aria-hidden="true">
+        <div class="tree-hole">
+          <div class="who-wrap who-moroz"><img src="img/xmas-moroz.webp" alt="" width="880" height="1168" decoding="async"></div>
+          <div class="who-wrap who-thief"><img src="img/xmas-thief.webp" alt="" width="880" height="1168" decoding="async"></div>
+          <svg class="tree-shade" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M500 0C486 200 420 450 300 660C220 800 120 930 0 1000L1000 1000C880 930 780 800 700 660C580 450 514 200 500 0Z"/></svg>
+        </div>
+        <svg class="tree-rim" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M500 0C486 200 420 450 300 660C220 800 120 930 0 1000L1000 1000C880 930 780 800 700 660C580 450 514 200 500 0Z"/></svg>
+        <div class="tree-star" id="tree-star"></div>
+      </div>
+      <div class="podium" aria-hidden="true"></div>
       <div class="plate-shadow" aria-hidden="true"></div>
       <div class="stack" id="stack" role="group" aria-label="Слои бургера. Выберите слой, чтобы снять его.">
         <div class="ruler" id="ruler" aria-hidden="true"><span class="ruler-label" id="ruler-label">0,0 см</span></div>
         <div class="sides-out" id="sides-out" aria-hidden="true"></div>
         <p class="burger-name" id="burger-name" aria-hidden="true"></p>
       </div>
-      <p class="slogan" id="slogan">Собери, пока не стащили</p>
+      <p class="slogan" id="slogan">★ С Новым годом ★</p>
     </section>
 
     <aside class="bill-col" id="receipt" aria-label="Ваш заказ">

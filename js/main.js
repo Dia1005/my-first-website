@@ -214,7 +214,8 @@ function layout() {
 function fit() {
   const r = stage.getBoundingClientRect();
   if (!r.width) return;
-  const floor = Math.max(18, r.height * 0.08);
+  const k = parseFloat(getComputedStyle(stage).getPropertyValue('--floor-k')) || 0.08;   // room under the burger, share of the stage
+  const floor = Math.max(18, r.height * k);
   stage.style.setProperty('--floor', floor.toFixed(1) + 'px');
   stage.style.setProperty('--stageH', (r.height - floor - 18).toFixed(1) + 'px');
   stage.style.setProperty('--W0', Math.min(r.width / 1.95, 360).toFixed(1) + 'px');
@@ -344,7 +345,7 @@ function crown() {
   layout();
   setTimeout(() => squash(1), 300);
   setTimeout(() => squash(0.45), 760);
-  setNote('Накрыли', `${live().length} ${plural(live().length, ['слой', 'слоя', 'слоёв'])}, шпажка — и на гриль.`);
+  setNote('Накрыли', `${live().length} ${plural(live().length, ['слой', 'слоя', 'слоёв'])} под булкой — отправляем на гриль.`);
   update();
   clearTimeout(cardTimer);
   cardTimer = setTimeout(openCard, 1500);

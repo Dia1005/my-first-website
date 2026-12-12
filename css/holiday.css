@@ -1,255 +1,281 @@
 /* =====================================================================
    CHRISTMAS LOOK — loaded after style.css and only overrides it.
-   A photo set with a red wall and a wooden table, falling snow, Ded Moroz
-   and a green thief behind the table,
-   and Santa's hat on the bun. Remove this file and js/holiday.js
-   from index.html to go back to the green look.
+   A minimal Christmas poster: a tree cut out of deep red paper, a gold
+   star on top, the burger on a white podium on a light floor, and
+   Ded Moroz and a green thief peeking from behind the edges of the tree.
+   Remove this file and js/holiday.js from index.html to go back.
    ===================================================================== */
 
 :root {
-  --wall:   #c3161c;   /* the wall behind the burger */
-  --wall-2: #7f0a11;   /* its dark corners */
-  --floor:  #f2ad2e;   /* the table the burger stands on */
-  --maroon: #5c070d;   /* type on the floor, the tray */
-  --pine:   #1d7a3e;   /* header button, the flag */
-  --mustard: #ffc23d;
-  --tomato:  #d61f26;
-  --cream-dim: rgba(255, 244, 228, .84);
-  /* fonts with Cyrillic */
+  --paper:   #a3101f;   /* the red paper wall */
+  --paper-2: #5e0710;   /* its shadowed corners */
+  --hole:    #120709;   /* inside the tree */
+  --floor:   #ece7e2;   /* the light floor */
+  --gold:    #f0c463;   /* the star, Crown it */
+  --red:     #b3142a;   /* small red type on the floor */
+  --ink:     #1d1416;
+  --mustard: #f0c463;
+  --tomato:  #c0182b;
+  --cream-dim: rgba(255, 244, 236, .8);
   --sans: 'Onest', 'Helvetica Neue', Arial, sans-serif;
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --round: 'Nunito', 'Onest', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Forum', Georgia, 'Times New Roman', serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --slab: 'Unbounded', 'Arial Black', sans-serif;
-  --dirt: 'Rubik Dirt', 'Unbounded', 'Arial Black', sans-serif;
 }
 
 html, body { overflow-x: clip; }
 
-/* the photo: holiday.js lines up the table's back edge with the line the burger stands on */
-body.xmas { position: relative; background: #843c18; }
-.scene {
-  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  background: linear-gradient(180deg, #843c18, #5e2a10);
-}
-.scene img {
-  position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none;
-  -webkit-mask: linear-gradient(180deg, #000 92%, transparent); mask: linear-gradient(180deg, #000 92%, transparent);
-}
-.scene::after {                     /* darker wall at the very top, so the header reads */
-  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 160px;
-  background: linear-gradient(180deg, rgba(50, 0, 4, .55), transparent);
-}
-/* a warm flash of the lights when a layer lands */
-.scene-flash {
-  position: absolute; inset: 0; opacity: 0;
+/* red paper above the line where wall meets floor, light floor below: holiday.js sets --horizon */
+body.xmas {
+  --horizon: 74svh;
   background:
-    radial-gradient(30% 22% at 12% 4%, rgba(255, 196, 90, .55), transparent 70%),
-    radial-gradient(30% 22% at 88% 4%, rgba(255, 196, 90, .55), transparent 70%),
-    radial-gradient(40% 30% at 50% 60%, rgba(255, 150, 70, .25), transparent 70%);
-  mix-blend-mode: screen;
+    linear-gradient(180deg, transparent calc(var(--horizon) - 1px), rgba(60, 20, 20, .28) var(--horizon), transparent calc(var(--horizon) + 70px)),
+    linear-gradient(180deg, transparent var(--horizon), #d9d1cb var(--horizon), var(--floor) calc(var(--horizon) + 120px), #f6f3f0 100%),
+    radial-gradient(48% 50% at 50% 38%, rgba(214, 34, 52, .75), transparent 72%),
+    radial-gradient(130% 100% at 50% 35%, transparent 40%, var(--paper-2) 100%),
+    var(--paper);
 }
-.scene-flash.on { animation: flash .9s ease-out; }
-@keyframes flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
-
-/* snow, behind the content */
-body.xmas::before {
-  content: '';
-  position: fixed; left: 0; right: 0; top: -600px; height: calc(100svh + 600px);
-  z-index: 1; pointer-events: none;
-  opacity: .8;
-  background-image:
-    radial-gradient(2px 2px at 20px 40px, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 140px 120px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 250px 70px, #fff 50%, transparent 51%),
-    radial-gradient(4px 4px at 90px 230px, rgba(255, 255, 255, .9) 50%, transparent 51%),
-    radial-gradient(2px 2px at 210px 260px, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 40px 170px, rgba(255, 255, 255, .7) 50%, transparent 51%),
-    radial-gradient(5px 5px at 330px 420px, rgba(255, 255, 255, .55) 50%, transparent 51%),
-    radial-gradient(4px 4px at 520px 160px, rgba(255, 255, 255, .6) 50%, transparent 51%),
-    radial-gradient(6px 6px at 460px 520px, rgba(255, 255, 255, .45) 50%, transparent 51%);
-  background-size: 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 600px 600px, 600px 600px, 600px 600px;
-  animation: snow 18s linear infinite;
-}
-@keyframes snow {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-40px, 600px, 0); }
-}
+body.xmas::after { opacity: .1; }          /* the paper grain, a little softer */
 .xmas .top { z-index: 5; }
 .xmas .tall { position: relative; z-index: 2; }
 .xmas .intro, .xmas .bill-col, .xmas .tray { position: relative; z-index: 3; }
-.xmas .intro { text-shadow: 0 1px 12px rgba(60, 0, 6, .7); }
-.xmas .lede, .xmas .note { max-width: 29ch; }
 
 /* ---------- type ---------- */
+.xmas .logo { font-family: var(--round); font-weight: 900; }
+.xmas .logo em { font-family: var(--round); font-style: normal; font-weight: 900; color: var(--gold); font-size: 1em; }
+.xmas .nav a { color: rgba(255, 244, 236, .75); }
+.xmas .cta { background: #fff; color: var(--tomato); box-shadow: 0 10px 24px -14px rgba(40, 0, 0, .8); }
+.xmas .cta:hover { background: #fff3ec; }
+.xmas .kicker {
+  font-family: var(--serif); font-size: 15px; letter-spacing: .22em; color: rgba(255, 236, 225, .82);
+}
 .xmas .kicker::before {
-  content: '❄'; width: auto; height: auto; background: none; box-shadow: none;
-  color: var(--mustard); font-size: 15px; line-height: 1;
+  content: '★'; width: auto; height: auto; background: none; box-shadow: none;
+  color: var(--gold); font-size: 13px; line-height: 1;
 }
 .xmas h1 {
-  font-family: var(--slab); font-weight: 900;
-  font-size: clamp(2rem, 3.3vw, 3.7rem);
-  line-height: 1; letter-spacing: -.02em;
-  text-transform: uppercase;
-  text-shadow: 0 4px 0 rgba(80, 0, 8, .45);
-  margin-bottom: 22px;
+  font-family: var(--round); font-weight: 900;
+  font-size: clamp(2.4rem, 4.2vw, 4.6rem);
+  line-height: 1.02; letter-spacing: -.02em;
+  color: #fff;
+  margin-bottom: 24px;
 }
-.xmas h1 em { font-weight: 700; text-transform: none; font-size: 1.14em; letter-spacing: -.01em; text-shadow: none; padding-right: .08em; }
+.xmas h1 em { font-family: var(--round); font-style: normal; font-weight: 900; color: var(--gold); letter-spacing: -.02em; }
+.xmas .lede, .xmas .note { max-width: 31ch; }
+.xmas .note { border-left-color: var(--gold); }
+.xmas .note span { font-family: var(--serif); font-size: 13px; letter-spacing: .16em; color: var(--gold); }
 
 /* countdown to the New Year */
 .countdown {
-  display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px;
-  margin: 0 0 22px;
+  display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px;
+  margin: 0 0 24px;
 }
 .cd-label {
   grid-column: 1 / -1;
-  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .14em;
-  color: var(--mustard);
+  font-family: var(--serif); font-size: 14px; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255, 236, 225, .82);
 }
 .cd-n {
-  display: grid; justify-items: center; min-width: 58px;
-  padding: 7px 8px 6px; border-radius: 12px;
-  background: rgba(70, 0, 8, .38);
-  border: 1px solid rgba(255, 210, 150, .22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  display: grid; justify-items: center; min-width: 60px;
+  padding: 8px 8px 7px; border-radius: 14px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .18);
 }
-.cd-n b { font-family: var(--slab); font-weight: 700; font-size: 22px; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.cd-n i { font-family: var(--mono); font-style: normal; font-size: 9.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--cream-dim); }
-.cd-sec b { color: var(--mustard); animation: tick .45s ease-out; }
+.cd-n b { font-family: var(--round); font-weight: 900; font-size: 24px; line-height: 1.05; color: #fff; font-variant-numeric: tabular-nums; }
+.cd-n i { font-family: var(--serif); font-style: normal; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--cream-dim); }
+.cd-sec b { color: var(--gold); animation: tick .45s ease-out; }
 @keyframes tick { from { transform: translateY(-30%); opacity: .2; } to { transform: none; opacity: 1; } }
 
-/* fireworks when the burger is crowned */
-.salute { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
-.spark {
-  position: absolute; width: 10px; height: 10px; border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 25%, currentColor 45%);
-  box-shadow: 0 0 16px 4px currentColor;
-}
-.spark.star {
-  width: auto; height: auto; background: none; box-shadow: none;
-  font-size: 26px; font-style: normal; line-height: 1;
-  text-shadow: 0 0 14px currentColor, 0 0 4px #fff;
-}
-
-/* longer Russian names: two lines in a tile */
-.xmas .tile-name { white-space: normal; font-size: 11.5px; line-height: 1.1; min-height: 2.2em; display: grid; align-items: center; }
-.xmas .cta { background: var(--pine); box-shadow: 0 8px 22px -10px rgba(10, 60, 30, .9); }
-.xmas .cta:hover { background: #23904a; }
-
-/* ---------- the stage ---------- */
+/* ---------- the tree cut out of the paper ---------- */
+.stage { --floor-k: .1; --edge: 22px; }
 .xmas .disc { display: none; }
-.xmas .plate-shadow { background: radial-gradient(closest-side, rgba(40, 10, 0, .7), rgba(40, 10, 0, 0)); }
+.tree {
+  position: absolute; left: 50%; translate: -50% 0;
+  bottom: calc(var(--floor, 120px) + var(--edge));
+  height: calc(100cqh - var(--floor, 120px) - var(--edge) - 34px);
+  width: min(150cqw, calc((100cqh - var(--floor, 120px) - var(--edge) - 34px) * 1.7));
+  pointer-events: none;
+}
+.tree-hole {
+  position: absolute; inset: 0; overflow: hidden;
+  background:
+    radial-gradient(45% 40% at 50% 78%, rgba(255, 160, 110, .2), transparent 70%),
+    radial-gradient(80% 70% at 50% 60%, #2b1416, var(--hole) 80%);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M500 0C486 200 420 450 300 660C220 800 120 930 0 1000L1000 1000C880 930 780 800 700 660C580 450 514 200 500 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' preserveAspectRatio='none'%3E%3Cpath d='M500 0C486 200 420 450 300 660C220 800 120 930 0 1000L1000 1000C880 930 780 800 700 660C580 450 514 200 500 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+/* the paper's shadow falls just inside the cut */
+.tree-shade, .tree-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tree-shade path { fill: none; stroke: #000; stroke-width: 46px; vector-effect: non-scaling-stroke; opacity: .75; filter: blur(14px); }
+/* and its cut edge catches the light */
+.tree-rim path { fill: none; stroke: rgba(255, 120, 120, .45); stroke-width: 2px; vector-effect: non-scaling-stroke; filter: blur(.6px); }
+.tree-rim { filter: drop-shadow(0 0 10px rgba(255, 70, 80, .35)); }
 
-/* Ded Moroz on the left, the green thief on the right: both stand behind the table,
-   so each sits in a box that ends at the table's back edge and hides the rest */
-.stage { --edge: 28px; --who-h: min(54cqh, calc(var(--W) * 1.3)); --mx: .40; --tx: .34; }
-.who-wrap {
-  position: absolute; bottom: calc(var(--floor, 40px) + var(--edge));
-  width: calc(var(--who-h) * .753); height: calc(var(--who-h) * 1.1);
-  overflow: hidden; pointer-events: none;
+/* gold star on the tip */
+.tree-star {
+  position: absolute; left: 50%; top: 0;
+  width: clamp(44px, 9cqw, 74px); aspect-ratio: 1;
+  translate: -50% -62%;
+  filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .45)) drop-shadow(0 0 14px rgba(255, 196, 90, .45));
+  animation: star-glow 3.2s ease-in-out infinite;
 }
+.tree-star svg { display: block; width: 100%; height: 100%; }
+@keyframes star-glow {
+  0%, 100% { filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .45)) drop-shadow(0 0 10px rgba(255, 196, 90, .35)); }
+  50%      { filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .45)) drop-shadow(0 0 22px rgba(255, 210, 110, .75)); }
+}
+.tree-star.ping { animation: star-ping .7s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes star-ping { 0% { scale: 1; } 40% { scale: 1.22; rotate: 8deg; } 100% { scale: 1; rotate: 0deg; } }
+.is-crowned .tree-star { animation: star-crowned 1.6s ease-in-out infinite alternate; }
+@keyframes star-crowned {
+  from { scale: 1.08; filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .45)) drop-shadow(0 0 24px rgba(255, 210, 110, .85)); }
+  to   { scale: 1.16; filter: drop-shadow(0 6px 10px rgba(60, 0, 0, .45)) drop-shadow(0 0 38px rgba(255, 220, 130, 1)); }
+}
+
+/* Ded Moroz and the thief stand inside the tree, so its paper edges hide them in part */
+.who-wrap { position: absolute; bottom: -16%; height: 58%; aspect-ratio: 880 / 1168; }
 .who-wrap img {
-  position: absolute; left: 0; bottom: calc(var(--who-h) * -.12);
-  width: 100%; height: auto;
-  filter: drop-shadow(0 14px 24px rgba(40, 0, 0, .45));
+  display: block; width: 100%; height: auto;
   transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 30px rgba(255, 140, 90, .18));
 }
-.who-moroz {
-  left: calc(50% - var(--W) * var(--mx) - var(--who-h) * .753);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 18%); mask: linear-gradient(90deg, transparent, #000 18%);
-}
+.who-moroz { left: 13%; }
 .who-moroz img { animation: moroz-idle 5s ease-in-out infinite; transition: translate .6s cubic-bezier(.3, 1.4, .5, 1); }
 .who-thief {
-  left: calc(50% + var(--W) * var(--tx));
-  /* creeps closer as the stack grows */
-  translate: calc(var(--greed, 0) * var(--W) * -.26) 0;
+  right: 11%;
+  translate: calc(var(--greed, 0) * -45%) 0;          /* creeps closer as the stack grows */
   transition: translate .7s cubic-bezier(.3, 1.3, .5, 1);
-  -webkit-mask: linear-gradient(270deg, transparent, #000 18%); mask: linear-gradient(270deg, transparent, #000 18%);
 }
 .who-thief img { animation: thief-idle 2.6s ease-in-out infinite; transition: translate .45s cubic-bezier(.5, -.4, .7, 1); }
 @keyframes moroz-idle { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-1.2deg) translateY(-1%); } }
 @keyframes thief-idle { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-2deg) translate(-2%, -1%); } 60% { transform: rotate(1deg) translate(1%, 0); } }
-/* crowned: the thief ducks under the table, Ded Moroz stands taller */
-.is-crowned .who-thief img { translate: 0 105%; }
-.is-crowned .who-moroz img { translate: 0 -4%; }
+/* crowned: the thief ducks below the floor line, Ded Moroz stands taller */
+.is-crowned .who-thief img { translate: 0 110%; }
+.is-crowned .who-moroz img { translate: 0 -5%; }
 
-/* Santa's hat on the top bun: the whole bun floats, so the hat floats with it */
-.xmas .bun-top img { animation: none; }
-.xmas .bun-top { animation: hover 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
-.xmas.is-crowned .bun-top { animation: none; }
-.santa-hat {
-  position: absolute; left: 31%; bottom: 54%;
-  width: 62%; height: auto;
-  rotate: 9deg;
-  pointer-events: none;
-  filter: drop-shadow(0 calc(var(--W) * .012) calc(var(--W) * .015) rgba(60, 0, 0, .35));
+/* white podium on the floor */
+.podium {
+  position: absolute; left: 50%; translate: -50% 0;
+  bottom: calc(var(--floor, 120px) - var(--W) * .2);
+  width: calc(var(--W) * 1.75); height: calc(var(--W) * .3);
+  filter: drop-shadow(0 calc(var(--W) * .06) calc(var(--W) * .06) rgba(70, 30, 30, .22));
 }
+.podium::before {                     /* the side */
+  content: ''; position: absolute; left: 0; right: 0;
+  top: calc(var(--W) * .1); height: calc(var(--W) * .2);
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--W) * .1) calc(var(--W) * .1);
+  background: linear-gradient(90deg, #cfc8c1, #ece8e3 30%, #faf8f5 55%, #e3ded8 80%, #c9c2bb);
+}
+.podium::after {                      /* the top */
+  content: ''; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(var(--W) * .2); border-radius: 50%;
+  background: radial-gradient(60% 70% at 50% 35%, #ffffff, #f1eee9 70%, #e4dfd9);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, .06);
+}
+.xmas .plate-shadow {
+  bottom: calc(var(--floor, 120px) - var(--W) * .04);
+  width: calc(var(--W) * 1.2); height: calc(var(--W) * .12);
+  background: radial-gradient(closest-side, rgba(60, 25, 20, .45), rgba(60, 25, 20, 0));
+}
+.xmas .sides-out { bottom: calc(var(--W) * -.02); }
+
+/* the burger: no hat and no skewer here, the star is the topper */
+.xmas .skewer { display: none; }
+.xmas .ruler { border-right-color: rgba(255, 230, 200, .45); }
+.xmas .ruler-label { color: var(--gold); }
 
 /* the name of what you built, next to the burger */
 .burger-name {
   position: absolute; margin: 0;
-  left: calc(var(--W) * .6);
+  left: calc(var(--W) * .62);
   bottom: max(calc(var(--W) * .66), calc(var(--h, 1) * var(--W) * .72));
-  font-family: var(--slab); font-weight: 700; text-transform: uppercase; white-space: nowrap;
-  font-size: max(11px, calc(var(--W) * .046)); line-height: 1.08; letter-spacing: 0;
-  color: #ffb55a;
-  text-shadow: 0 1px 8px rgba(50, 0, 4, .8);
+  font-family: var(--serif); text-transform: uppercase; white-space: nowrap;
+  font-size: max(12px, calc(var(--W) * .048)); line-height: 1.15; letter-spacing: .16em;
+  color: var(--gold);
+  text-shadow: 0 1px 8px rgba(20, 0, 0, .8);
   transition: bottom .5s cubic-bezier(.3, 1.2, .5, 1);
 }
 
-/* the line on the floor, like a poster */
+/* small red caps on the floor, like the poster; on a computer they go under the tray */
+.tray .slogan { position: static; translate: none; display: block; margin: 12px auto 0; }
+.xmas .tray:has(.slogan) .tray-hint { display: none; }
 .slogan {
-  position: absolute; left: 50%; bottom: 0; translate: -50% 0;
+  position: absolute; left: 50%; bottom: 2px; translate: -50% 0;
   margin: 0; width: max-content; max-width: 100cqw;
-  font-family: var(--dirt); text-transform: uppercase; text-align: center;
-  font-size: clamp(15px, 1.75vw, 27px); letter-spacing: .03em; line-height: 1.1;
-  color: #ffe9c2;
-  text-shadow: 0 2px 0 rgba(60, 15, 0, .55), 0 0 18px rgba(255, 170, 70, .35);
+  font-family: var(--serif); text-transform: uppercase; text-align: center;
+  font-size: clamp(15px, 1.5vw, 22px); letter-spacing: .26em; line-height: 1.1;
+  color: var(--red);
 }
 
-/* candy-cane skewer with a green flag, off to the side of the hat */
-.xmas .skewer {
-  left: calc(var(--W) * -.27);
-  background: repeating-linear-gradient(-50deg, #fff 0 4px, var(--tomato) 4px 8px);
-  box-shadow: 0 0 0 .5px rgba(80, 0, 0, .3);
-}
-.xmas .skewer-flag { background: var(--pine); }
+/* ---------- receipt and buttons ---------- */
+.xmas .bill { filter: drop-shadow(0 24px 34px rgba(40, 0, 6, .5)) drop-shadow(0 2px 3px rgba(40, 0, 6, .3)); }
+.xmas .btn { font-family: var(--round); font-weight: 800; }
+.xmas .btn-crown { background: linear-gradient(180deg, #f8d27c, #e5ad3f); color: var(--ink); box-shadow: 0 12px 26px -14px rgba(255, 190, 80, .9), inset 0 -2px 0 rgba(0, 0, 0, .12); }
+.xmas .btn-crown:hover { background: linear-gradient(180deg, #ffdc8c, #efb84a); }
+.xmas .btn-ghost { background: rgba(120, 8, 24, .82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); color: #fff; }
+.xmas .btn-ghost:hover { background: rgba(140, 10, 28, .95); }
 
-/* ---------- receipt, tray, card ---------- */
-.xmas .bill { filter: drop-shadow(0 22px 30px rgba(60, 0, 6, .5)) drop-shadow(0 2px 3px rgba(60, 0, 6, .3)); }
-.xmas .btn-ghost { box-shadow: inset 0 0 0 1px rgba(255, 244, 228, .5); }
+/* ---------- tray on the light floor ---------- */
 .xmas .tray-in {
-  background: rgba(92, 7, 13, .86);
-  border-color: rgba(255, 210, 150, .18);
-  box-shadow: 0 18px 40px -22px rgba(80, 20, 0, .9);
+  background: rgba(255, 255, 255, .62);
+  border-color: rgba(255, 255, 255, .8);
+  box-shadow: 0 18px 40px -26px rgba(80, 30, 30, .6);
 }
-.xmas .tile { background: rgba(255, 244, 228, .06); }
-.xmas .tile:hover { background: rgba(255, 244, 228, .12); }
-.xmas .tray-hint { color: rgba(255, 236, 205, .62); }
-.xmas .overlay { background: rgba(70, 0, 8, .42); }
+.xmas .tile { background: rgba(255, 255, 255, .55); color: var(--ink); }
+.xmas .tile:hover { background: #fff; }
+.xmas .tile-name { color: var(--ink); white-space: normal; font-size: 11.5px; line-height: 1.1; min-height: 2.2em; display: grid; align-items: center; }
+.xmas .tile-price { color: rgba(29, 20, 22, .55); }
+.xmas .tile-badge { background: var(--tomato); color: #fff; }
+.xmas .tile[data-side].is-on { background: #fff; border-color: rgba(192, 24, 43, .45); }
+.xmas .tile-minus { background: var(--ink); color: #fff; }
+.xmas .tile-minus:hover { background: var(--tomato); }
+.xmas .tile-img img { filter: drop-shadow(0 4px 5px rgba(60, 20, 20, .25)); }
+.xmas .tray-div { background: rgba(29, 20, 22, .15); }
+.xmas .tray-hint { color: rgba(29, 20, 22, .45); }
+.xmas .overlay { background: rgba(60, 0, 8, .4); }
+.xmas .card h2 { font-family: var(--round); font-weight: 900; }
+.xmas .card h2 em { font-family: var(--round); font-style: normal; font-weight: 900; color: var(--tomato); }
+.xmas .card-kicker { font-family: var(--serif); font-size: 13px; letter-spacing: .2em; }
+
+/* fireworks from the star when the burger is crowned */
+.salute { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.spark {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, currentColor 45%);
+  box-shadow: 0 0 14px 3px currentColor;
+}
+.spark.star {
+  width: auto; height: auto; background: none; box-shadow: none;
+  font-size: 22px; font-style: normal; line-height: 1;
+  text-shadow: 0 0 12px currentColor, 0 0 3px #fff;
+}
 
 /* ---------- phone ---------- */
 @media (max-width: 820px) {
-  .xmas h1 { font-size: clamp(1.45rem, 7vw, 2.3rem); white-space: normal; line-height: 1.04; }
+  .stage { --floor-k: .17; --edge: 26px; }
+  .xmas h1 { font-size: clamp(1.7rem, 8.4vw, 2.6rem); white-space: normal; }
   .xmas .intro { padding-top: 6px; }
-  .xmas .tray-hint { display: none; }
-  .xmas .tray-in { margin-bottom: 8px; }
-  .xmas .tile-name { white-space: nowrap; min-height: 0; display: block; font-size: 11px; }
   .countdown { justify-content: center; grid-template-columns: auto repeat(4, auto); align-items: center; margin: 10px 0 0; gap: 4px; }
-  .cd-label { grid-column: auto; font-size: 9.5px; letter-spacing: .08em; margin-right: 4px; }
-  .cd-n { min-width: 0; padding: 3px 6px 2px; border-radius: 8px; grid-auto-flow: column; align-items: baseline; gap: 2px; }
-  .cd-n b { font-size: 14px; }
-  .cd-n i { font-size: 8.5px; letter-spacing: 0; }
-  .xmas .stage { height: max(230px, calc(100svh - 132px - 196px - 72px)); }
-  .xmas .tray { position: sticky; z-index: 30; background: rgba(92, 7, 13, .92); border-top-color: rgba(255, 210, 150, .2); }
-  .xmas .tray-in { background: none; box-shadow: none; }
-  .xmas .tray-hint { color: rgba(255, 244, 228, .5); }
+  .cd-label { grid-column: auto; font-size: 11px; letter-spacing: .1em; margin-right: 4px; }
+  .cd-n { min-width: 0; padding: 3px 7px 2px; border-radius: 9px; grid-auto-flow: column; align-items: baseline; gap: 3px; }
+  .cd-n b { font-size: 15px; }
+  .cd-n i { font-size: 10px; letter-spacing: 0; }
+  .xmas .stage { height: max(250px, calc(100svh - 132px - 196px - 60px)); }
+  .xmas .tray { position: sticky; z-index: 30; background: rgba(255, 255, 255, .86); border-top-color: rgba(255, 255, 255, .9); }
+  .xmas .tray-in { background: none; box-shadow: none; border: 0; margin-bottom: 8px; }
+  .xmas .tray-hint { display: none; }
+  .xmas .tile-name { white-space: nowrap; min-height: 0; display: block; font-size: 11px; }
+  .xmas .mbar-total strong { color: var(--ink); }
+  .xmas .mbar-total > span { color: var(--tomato); }
+  .xmas .mbar .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(29, 20, 22, .3); }
   .burger-name { display: none; }
-  .slogan { font-size: 12px; }
-  .stage { --edge: 16px; --who-h: min(66cqh, calc(var(--W) * 1.05)); --mx: .2; --tx: .16; }
+  .slogan { font-size: 13px; letter-spacing: .2em; }
+  .tree { width: min(124cqw, calc((100cqh - var(--floor, 120px) - var(--edge) - 34px) * 2)); }
+  .who-wrap { height: 64%; }
+  .who-moroz { left: 5%; }
+  .who-thief { right: 3%; }
 }
 
-/* ---------- reduced motion: the snow stands still ---------- */
 @media (prefers-reduced-motion: reduce) {
-  body.xmas::before { animation: none; }
   .salute { display: none; }
 }

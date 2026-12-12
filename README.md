@@ -29,12 +29,13 @@ The script prints each image's `ratio`. Then adjust the layer's `rise` and `sink
 
 ## Christmas look
 
-The page is in Russian, with prices in roubles. `css/holiday.css` and `js/holiday.js` add the Christmas look on top of the regular page:
-- a photo backdrop, `img/xmas-bg.webp`: a red wall, fairy lights, fir branches and a wooden table. The script lines up the back edge of the table with the spot where the burger stands, and the lights flash when a layer lands;
-- Ded Moroz (`img/xmas-moroz.webp`) on the left and an original green furry thief (`img/xmas-thief.webp`) on the right, both standing behind the table. The thief creeps closer as the stack grows and ducks under the table when you crown the burger;
-- falling snow, Santa's hat on the top bun and a name for the burger you built;
-- a countdown to the New Year, and fireworks when the burger is crowned.
+The page is in Russian, with prices in roubles. `css/holiday.css` and `js/holiday.js` add a Christmas look in the style of a minimal Christmas poster, on top of the regular page:
+- a Christmas tree is cut out of deep red paper, with a gold star on its tip;
+- the burger grows inside the tree, on a white podium on a light floor;
+- Ded Moroz (`img/xmas-moroz.webp`) and an original green furry thief (`img/xmas-thief.webp`) peek from behind the edges of the tree. The thief creeps closer as the stack grows and ducks below the floor when you crown the burger;
+- the star winks when a layer lands, and shines and sends up fireworks when the burger is crowned;
+- there is a countdown to the New Year, and a red line «★ С Новым годом ★».
 
-The three pictures were generated for this page, and the characters were cut out of their backgrounds.
+The two characters were generated for this page and cut out of their backgrounds.
 
-To go back to the green look, delete two lines from `index.html`: the `holiday.css` link and the `holiday.js` script. Also remove the `scene` block and `class="xmas"` from `<body>`, and the two `who-wrap` blocks.
+To go back to the green look, delete these two lines from `index.html`: the `holiday.css` link and the `holiday.js` script. Also remove the `tree` and `podium` blocks and `class="xmas"` from `<body>`.
