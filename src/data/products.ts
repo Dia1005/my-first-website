@@ -3,8 +3,9 @@ import type { Product } from "@/types/product";
 /**
  * Central product catalogue.
  *
+ * Bottle photography: supplied by the business.
  * PENDING VERIFICATION — none of the following has been supplied yet:
- * bottle photography, volume, price, currency, availability, fragrance family,
+ * volume, price, currency, availability, fragrance family,
  * concentration, notes, ingredients, usage, packaging.
  * Fill these in only with information confirmed by the business.
  */
@@ -17,7 +18,14 @@ export const products: Product[] = [
     tagline: "Enter a different kind of desire.",
     description: null,
     currency: null,
-    images: [],
+    images: [
+      {
+        src: "/images/product/anatomie-rouge-666.jpg",
+        alt: "ANATOMIE Rouge #666 bottle: a skin-textured cube with stitched seams, an anatomical cross-section on top and a vertebra-shaped cap",
+        width: 896,
+        height: 1120,
+      },
+    ],
     variants: [
       {
         id: "default",
