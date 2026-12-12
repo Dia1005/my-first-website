@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — PROJECT.md §11. Black dominates; red is tension.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-void: #050505;      /* Absolute Black — main background */
+  --color-deep: #0b0b0d;      /* Deep Black — secondary backgrounds */
+  --color-graphite: #19191c;  /* cards, surfaces */
+  --color-iron: #29292d;      /* borders, separators */
+  --color-ash: #8a8689;       /* secondary text (lifted from #777477 for AA on void) */
+  --color-soft: #b8b4b5;      /* supporting text */
+  --color-bone: #e9e3e1;      /* primary type */
+  --color-blood: #8d101b;     /* main accent */
+  --color-crimson: #b51f2b;   /* CTA, interaction */
+  --color-burgundy: #410a12;  /* atmospheric gradients */
+
+  --font-display: var(--font-cormorant), "Cormorant", "Times New Roman", serif;
+  --font-didone: var(--font-bodoni), "Didot", "Bodoni 72", "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-incise: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-blood);
+    color: var(--color-bone);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-crimson);
+    outline-offset: 4px;
+  }
+  /* Input focus is drawn by the field itself. */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Type
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Editorial statements: light Cormorant capitals, tight and large. */
+  .statement {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+    font-size: clamp(3.1rem, 8.4vw, 8.5rem);
+  }
+  .statement-sm {
+    font-family: var(--font-display);
+    font-weight: 300;
+    text-transform: uppercase;
+    line-height: 0.95;
+    font-size: clamp(2.25rem, 5.2vw, 5rem);
+  }
+  /* Product name treatment. */
+  .didone {
+    font-family: var(--font-didone);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .prose-serif {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--color-soft);
+    max-width: 34ch;
+  }
+  /* Small functional labels. Sentence case, quiet. */
+  .meta {
+    font-size: 0.8125rem;
+    color: var(--color-ash);
+    letter-spacing: 0.01em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition:
+      background-color 0.4s var(--ease-settle),
+      color 0.4s var(--ease-settle),
+      border-color 0.4s var(--ease-settle);
+  }
+  .btn-primary {
+    background: var(--color-crimson);
+    color: var(--color-bone);
+  }
+  .btn-primary:hover {
+    background: var(--color-blood);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, var(--color-bone) 35%, transparent);
+    color: var(--color-bone);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-bone);
+  }
+  .btn[disabled],
+  .btn[aria-disabled="true"] {
+    background: var(--color-graphite);
+    color: var(--color-ash);
+    border-color: var(--color-iron);
+    cursor: not-allowed;
+  }
+  .link-quiet {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-settle), color 0.3s;
+  }
+  .link-quiet:hover,
+  .link-quiet[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Form fields: underline only, red on focus and on error. */
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-iron);
+    padding: 0.75rem 0;
+    color: var(--color-bone);
+    font-size: 1rem;
+    border-radius: 0;
+    transition: border-color 0.3s;
+  }
+  .field:focus {
+    border-bottom-color: var(--color-bone);
+  }
+  .field[aria-invalid="true"] {
+    border-bottom-color: var(--color-crimson);
+  }
+  select.field {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ash) 50%),
+      linear-gradient(135deg, var(--color-ash) 50%, transparent 50%);
+    background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  select.field option {
+    background: var(--color-deep);
+  }
+
+  /* Anatomical photography rendered as red-on-black: abstract, not graphic. */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+  }
+  .duotone img {
+    filter: grayscale(1) contrast(1.25) brightness(0.85);
+  }
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-blood);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   The incision — the site's single signature motion.
+   A crimson line is drawn, then the dark opens along it.
+   Pure CSS so it never depends on JS and never blocks input.
+   ------------------------------------------------------------------ */
+.incision-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  animation: loader-out 0.01s linear 1.75s forwards;
+}
+.incision-loader::before,
+.incision-loader::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--color-void);
+  animation: 0.95s var(--ease-incise) 0.85s forwards;
+}
+.incision-loader::before {
+  left: 0;
+  animation-name: part-left;
+}
+.incision-loader::after {
+  right: 0;
+  animation-name: part-right;
+}
+.incision-loader .cut {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--color-crimson);
+  box-shadow: 0 0 18px 1px rgb(181 31 43 / 0.7);
+  transform: scaleY(0);
+  transform-origin: top;
+  z-index: 2;
+  animation:
+    cut-draw 0.7s var(--ease-incise) 0.1s forwards,
+    cut-fade 0.5s ease 0.95s forwards;
+}
+.incision-loader .mark {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-didone);
+  letter-spacing: 0.5em;
+  font-size: 0.75rem;
+  padding-left: 0.5em;
+  color: var(--color-bone);
+  animation: cut-fade 0.4s ease 0.75s forwards;
+}
+@keyframes cut-draw { to { transform: scaleY(1); } }
+@keyframes cut-fade { to { opacity: 0; } }
+@keyframes part-left { to { transform: translateX(-100%); } }
+@keyframes part-right { to { transform: translateX(100%); } }
+@keyframes loader-out { to { visibility: hidden; } }
+
+/* Hero entrance, choreographed to follow the incision. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+}
+.hero-line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: rise 1.3s var(--ease-settle) forwards;
+  animation-delay: calc(1.35s + var(--i, 0) * 0.12s);
+}
+.hero-fade {
+  opacity: 0;
+  animation: fade 1.2s ease forwards;
+  animation-delay: calc(1.8s + var(--i, 0) * 0.15s);
+}
+.hero-media {
+  animation: settle 6s var(--ease-settle) 0.85s both;
+}
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes settle {
+  from { transform: scale(1.18); }
+  to { transform: scale(1.04); }
+}
+
+/* Page transition between routes (app/template.tsx). */
+.page-enter {
+  animation: page-in 0.6s var(--ease-settle) both;
+}
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Drawer + menu dialogs */
+dialog.sheet {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  background: var(--color-deep);
+  color: var(--color-bone);
+  border: 0;
+  padding: 0;
+}
+dialog.sheet::backdrop {
+  background: rgb(5 5 5 / 0.7);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+dialog.sheet[data-state="open"]::backdrop {
+  opacity: 1;
+}
+dialog.sheet-right {
+  margin-left: auto;
+  width: min(28rem, 100vw);
+  transform: translateX(100%);
+  transition: transform 0.55s var(--ease-incise);
+}
+dialog.sheet-full {
+  width: 100vw;
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 0.6s var(--ease-incise);
+}
+dialog.sheet-right[data-state="open"] {
+  transform: translateX(0);
+}
+dialog.sheet-full[data-state="open"] {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .incision-loader {
+    display: none;
+  }
+  .hero-line > span,
+  .hero-fade,
+  .hero-media {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+  .page-enter {
+    animation: none;
+  }
+  dialog.sheet-right,
+  dialog.sheet-full,
+  dialog.sheet::backdrop {
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
