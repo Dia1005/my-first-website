@@ -14,8 +14,9 @@ export const products: Product[] = [
   {
     id: "anatomie-rouge-666",
     slug: "anatomie-rouge-666",
-    // Written as on the bottle. The brand name is not translated.
-    name: "ANATOMIE Rouge #666",
+    // Written as on the bottle; never translated. The non-breaking space
+    // keeps "Rouge #666" together when the name wraps.
+    name: "ANATOMIE Rouge\u00A0#666",
     tagline: {
       en: "Enter a different kind of desire.",
       ru: "Погрузитесь в желание иного рода.",
