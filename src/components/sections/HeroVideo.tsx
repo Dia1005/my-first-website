@@ -32,7 +32,7 @@ export function HeroVideo() {
     <div ref={wrap} className="absolute inset-0 will-change-transform">
       <video
         ref={video}
-        className="hero-media h-full w-full object-cover object-[62%_50%] opacity-80"
+        className="hero-media h-full w-full object-cover object-[80%_50%] opacity-90 md:object-center"
         poster="/video/helix-poster.jpg"
         muted
         loop

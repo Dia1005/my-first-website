@@ -691,7 +691,7 @@ Decisions taken during the first build (Phases 1–6). Update this log when they
 - Contact: Zod validation, honeypot + minimum fill time (silently accepted, not stored), per-IP rate limit (in-memory; replace with a shared store for multi-instance hosting).
 
 ### Imagery
-- Hero: the supplied DNA-helix clip, cropped to remove the screen-recording player UI, re-encoded to WebM + MP4 without audio, with a poster frame.
+- Hero: a 4.9 s seamless loop generated with Higgsfield (Minimax Hailuo 2.3, image-to-video) from the supplied DNA-helix still placed on the right of a 16:9 black frame, so the headline sits on clean black. The loop seam is a 1 s crossfade of the clip's end into its start. Delivered at 1280×720 as WebM (VP9, ~206 KB) + MP4 (H.264, ~216 KB), no audio, with a poster frame. It replaces the earlier screen-recorded clip.
 - Editorial/texture images supplied by the client are in `public/images/`. The tendon and skin close-ups are rendered as red duotones to keep them abstract rather than graphic.
 - The supplied blood-vessel close-up was **not used**: it carries a visible stock-agency watermark.
 - **No bottle photography exists yet.** The product slot shows an abstract “№ 666” placeholder labelled “Bottle photography coming soon”, never an invented bottle.
