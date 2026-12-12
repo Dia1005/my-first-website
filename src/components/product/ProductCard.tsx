@@ -3,9 +3,12 @@ import type { Product } from "@/types/product";
 import { displayPrice } from "@/lib/catalog";
 import { BottleMark } from "./BottleMark";
 import { Price } from "@/components/ui/Price";
+import { getT } from "@/i18n/server";
+import { localePath, pick } from "@/i18n";
 
-export function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
-  const href = `/product/${product.slug}`;
+export async function ProductCard({ product, priority }: { product: Product; priority?: boolean }) {
+  const { lang, t } = await getT();
+  const href = localePath(lang, `/product/${product.slug}`);
   return (
     <article className="group relative">
       <div className="overflow-hidden">
@@ -22,14 +25,14 @@ export function ProductCard({ product, priority }: { product: Product; priority?
               {product.name}
             </Link>
           </h2>
-          <p className="mt-2 text-soft">{product.tagline}</p>
+          <p className="mt-2 text-soft">{pick(product.tagline, lang)}</p>
         </div>
         <p className="shrink-0 tabular-nums">
           <Price minor={displayPrice(product)} currency={product.currency} />
         </p>
       </div>
       <span className="link-quiet mt-6 inline-block text-xs font-semibold uppercase tracking-[0.2em] group-hover:bg-[length:100%_1px]">
-        View the fragrance
+        {t.product.viewFragrance}
       </span>
     </article>
   );

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { locales } from "@/i18n/config";
+import { en, type ValidationMessages } from "@/i18n/dictionaries/en";
 
 export const MAX_QTY = 10;
 
@@ -8,45 +10,50 @@ export const cartLineSchema = z.object({
   quantity: z.number().int().min(1).max(MAX_QTY),
 });
 
-const required = (label: string, max = 120) =>
-  z.string().trim().min(1, `Enter your ${label}.`).max(max, `${label[0].toUpperCase() + label.slice(1)} is too long.`);
+const required = (message: string, tooLong: string, max = 120) => z.string().trim().min(1, message).max(max, tooLong);
 
-export const checkoutFormSchema = z.object({
-  firstName: required("first name", 80),
-  lastName: required("last name", 80),
-  email: z.string().trim().min(1, "Enter your email.").email("Enter a valid email, like name@example.com."),
-  phone: z
-    .string()
-    .trim()
-    .min(1, "Enter your phone number.")
-    .regex(/^\+?[0-9\s().-]{6,20}$/, "Enter a valid phone number, digits only with an optional +."),
-  country: z.string().trim().length(2, "Choose a country."),
-  city: required("city", 100),
-  postalCode: required("postal code", 20),
-  street: required("street", 160),
-  houseNumber: required("house number", 20),
-  instructions: z.string().trim().max(500, "Keep instructions under 500 characters.").optional().or(z.literal("")),
-  shippingMethodId: z.string().min(1, "Choose a delivery method."),
-});
+/** Built per language so the browser shows errors in the visitor's language. */
+export function makeCheckoutFormSchema(m: ValidationMessages) {
+  return z.object({
+    firstName: required(m.firstName, m.tooLong, 80),
+    lastName: required(m.lastName, m.tooLong, 80),
+    email: z.string().trim().min(1, m.email).email(m.emailInvalid),
+    phone: z
+      .string()
+      .trim()
+      .min(1, m.phone)
+      .regex(/^\+?[0-9\s().-]{6,20}$/, m.phoneInvalid),
+    country: z.string().trim().length(2, m.country),
+    city: required(m.city, m.tooLong, 100),
+    postalCode: required(m.postalCode, m.tooLong, 20),
+    street: required(m.street, m.tooLong, 160),
+    houseNumber: required(m.houseNumber, m.tooLong, 20),
+    instructions: z.string().trim().max(500, m.instructionsTooLong).optional().or(z.literal("")),
+    shippingMethodId: z.string().min(1, m.shippingMethod),
+  });
+}
+
+export function makeContactFormSchema(m: ValidationMessages) {
+  return z.object({
+    name: required(m.name, m.tooLong, 120),
+    email: z.string().trim().min(1, m.email).email(m.emailInvalid),
+    message: z.string().trim().min(10, m.messageShort).max(4000, m.messageLong),
+  });
+}
+
+/** Server-side schemas: the shape is what matters there, not the wording. */
+export const checkoutFormSchema = makeCheckoutFormSchema(en.validation);
+export const contactFormSchema = makeContactFormSchema(en.validation);
 
 export type CheckoutFormValues = z.infer<typeof checkoutFormSchema>;
+export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export const checkoutRequestSchema = z.object({
   form: checkoutFormSchema,
   lines: z.array(cartLineSchema).min(1).max(20),
+  /** Language of the pages Stripe returns the customer to. */
+  locale: z.enum(locales).optional(),
 });
-
-export const contactFormSchema = z.object({
-  name: required("name", 120),
-  email: z.string().trim().min(1, "Enter your email.").email("Enter a valid email, like name@example.com."),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Write at least 10 characters.")
-    .max(4000, "Keep your message under 4,000 characters."),
-});
-
-export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export const contactRequestSchema = contactFormSchema.extend({
   /** Honeypot: humans never see or fill this. */

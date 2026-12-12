@@ -74,6 +74,16 @@
     line-height: 0.95;
     font-size: clamp(2.25rem, 5.2vw, 5rem);
   }
+  /* Russian words run longer than English ones; keep single-word lines inside the frame. */
+  :lang(ru) .statement {
+    font-size: clamp(2.45rem, 6.9vw, 7rem);
+  }
+  :lang(ru) .statement-sm {
+    font-size: clamp(1.6rem, 4.6vw, 4.4rem);
+  }
+  :lang(ru) .legal-title {
+    font-size: clamp(1.45rem, 4vw, 3.2rem);
+  }
   /* Product name treatment. */
   .didone {
     font-family: var(--font-didone);

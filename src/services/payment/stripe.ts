@@ -42,6 +42,7 @@ export const stripe: PaymentProvider = {
     p.set("payment_intent_data[metadata][order_id]", input.orderId);
     p.set("success_url", input.successUrl);
     p.set("cancel_url", input.cancelUrl);
+    if (input.locale) p.set("locale", input.locale);
     input.items.forEach((item, i) => {
       p.set(`line_items[${i}][quantity]`, String(item.quantity));
       p.set(`line_items[${i}][price_data][currency]`, input.currency.toLowerCase());

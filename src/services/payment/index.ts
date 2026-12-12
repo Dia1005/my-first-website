@@ -15,6 +15,8 @@ export type CreateSessionInput = {
   shipping: { label: string; amountMinor: number };
   successUrl: string;
   cancelUrl: string;
+  /** Language of the hosted payment page, e.g. "en" or "ru". */
+  locale?: string;
 };
 
 export type VerifiedPayment = {

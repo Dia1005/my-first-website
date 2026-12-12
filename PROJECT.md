@@ -1,9 +1,9 @@
-# ANATOMIE Rouge № 666
+# ANATOMIE Rouge #666
 
 Official Project Specification & Development Guidelines
 
 - **Project type:** Premium Perfume E-commerce Landing Page
-- **Brand:** ANATOMIE Rouge № 666
+- **Brand:** ANATOMIE Rouge #666
 - **Industry:** Luxury / Niche Perfumery
 - **Primary objective:** Product presentation and online sales
 - **Target audience:** Men and women aged 20–35
@@ -16,7 +16,7 @@ Official Project Specification & Development Guidelines
 
 ### 1.1. Project Concept
 
-ANATOMIE Rouge № 666 is a premium perfume brand presenting a new fragrance collection through an immersive digital experience.
+ANATOMIE Rouge #666 is a premium perfume brand presenting a new fragrance collection through an immersive digital experience.
 
 The website must communicate the character of the fragrance through visual storytelling, typography, photography, motion, contrast and carefully controlled interactions.
 
@@ -46,7 +46,7 @@ Avoid cheap Halloween aesthetics, obvious horror clichés, blood splashes, skull
 
 The website has two equally important responsibilities:
 
-1. Present ANATOMIE Rouge № 666 as a distinctive premium fragrance.
+1. Present ANATOMIE Rouge #666 as a distinctive premium fragrance.
 2. Convert interested visitors into customers through a clear purchase journey.
 
 The website must prioritize product presentation while providing a complete e-commerce experience.
@@ -59,7 +59,7 @@ The brand must not feel mass-market or overly commercial.
 
 ### 1.4. Brand Personality
 
-ANATOMIE Rouge № 666 communicates through controlled contrasts:
+ANATOMIE Rouge #666 communicates through controlled contrasts:
 
 | Attribute | Expression |
 |---|---|
@@ -89,7 +89,7 @@ Men and women aged 20–35. Potential customers who:
 
 Visitors should immediately understand:
 
-- What ANATOMIE Rouge № 666 is.
+- What ANATOMIE Rouge #666 is.
 - What product is being presented.
 - What makes the fragrance visually and conceptually distinctive.
 - How to explore the collection.
@@ -144,7 +144,7 @@ The project should be developed as an e-commerce website with a landing-page-fir
 ### 4.1. Required Pages
 
 1. **Home** — `/` — The main brand experience and primary sales landing page.
-2. **Collection** — `/collection` — Presentation of available fragrances. Initially, this page may contain only the ANATOMIE Rouge № 666 product. The architecture must support additional fragrances in the future.
+2. **Collection** — `/collection` — Presentation of available fragrances. Initially, this page may contain only the ANATOMIE Rouge #666 product. The architecture must support additional fragrances in the future.
 3. **Product** — `/product/anatomie-rouge-666` — Dedicated product presentation and purchase page.
 4. **Cart** — `/cart` — Shopping cart with product and quantity management.
 5. **Checkout** — `/checkout` — Order information, delivery method and payment.
@@ -164,10 +164,10 @@ The homepage is the most important page in the project. It must function as an i
 
 Purpose: Establish the visual identity immediately.
 
-Design: full-screen composition; nearly black background; main product image or artistic fragrance photograph; ANATOMIE Rouge № 666 logo; minimal navigation; large editorial typography; subtle animated visual details.
+Design: full-screen composition; nearly black background; main product image or artistic fragrance photograph; ANATOMIE Rouge #666 logo; minimal navigation; large editorial typography; subtle animated visual details.
 
 - Suggested headline: “SCENT IS A FORM OF OBSESSION.”
-- Supporting text: “ANATOMIE Rouge № 666. Enter a different kind of desire.”
+- Supporting text: “ANATOMIE Rouge #666. Enter a different kind of desire.”
 - Primary CTA: DISCOVER THE FRAGRANCE
 - Secondary CTA: EXPLORE THE COLLECTION
 
@@ -191,7 +191,7 @@ Design: large product photograph; dark environment; dramatic directional lightin
 
 Include: product name; available volume, once verified; actual price, once provided; short product description; purchase CTA.
 
-CTA: DISCOVER ANATOMIE ROUGE № 666
+CTA: DISCOVER ANATOMIE ROUGE #666
 
 ### SECTION 04. FRAGRANCE EXPERIENCE
 
@@ -514,8 +514,8 @@ Prices must be stored as integer minor currency units or another consistent mone
 
 Implement: unique page titles; meta descriptions; canonical URLs; Open Graph metadata; social sharing images; semantic HTML; descriptive image alt text; XML sitemap; robots.txt; clean URL structure; product structured data when actual product information is available.
 
-- Suggested homepage title: ANATOMIE Rouge № 666 | A Darker Side of Fragrance
-- Suggested meta description: Discover ANATOMIE Rouge № 666, an unconventional fragrance experience shaped by dark aesthetics, sensuality and experimental luxury.
+- Suggested homepage title: ANATOMIE Rouge #666 | A Darker Side of Fragrance
+- Suggested meta description: Discover ANATOMIE Rouge #666, an unconventional fragrance experience shaped by dark aesthetics, sensuality and experimental luxury.
 
 Do not add fabricated ratings, reviews, prices or availability to structured data.
 
@@ -648,7 +648,7 @@ These rules are permanent and must be followed throughout the entire project.
 
 ## FINAL CREATIVE DIRECTION
 
-ANATOMIE Rouge № 666 must not look like an ordinary perfume store. It must feel like a digital object with its own identity.
+ANATOMIE Rouge #666 must not look like an ordinary perfume store. It must feel like a digital object with its own identity.
 
 The experience should combine: the restraint of luxury; the atmosphere of psychological horror; the sensuality of perfume advertising; the visual language of experimental fashion editorials; the precision of modern e-commerce.
 
@@ -658,13 +658,27 @@ The perfume remains the protagonist.
 
 Every design decision must serve one central idea:
 
-**ANATOMIE Rouge № 666. BEAUTY HAS A DARKER SIDE.**
+**ANATOMIE Rouge #666. BEAUTY HAS A DARKER SIDE.**
 
 ---
 
 ## 31. IMPLEMENTATION DECISIONS LOG
 
 Decisions taken during the first build (Phases 1–6). Update this log when they change.
+
+### Name
+- The owner confirmed the name is written **ANATOMIE Rouge #666**, as on the bottle (the original brief used “№ 666”). The brand name is never translated.
+
+### Languages (English / Russian)
+- Every page exists in both languages under a locale prefix: `/en/...` and `/ru/...` (`src/app/[lang]/`). `src/proxy.ts` sends unprefixed URLs to the visitor's language: the `anatomie.lang` cookie set by the EN / RU switcher, otherwise the browser's `Accept-Language`, otherwise English.
+- Interface copy lives in `src/i18n/dictionaries/{en,ru}.ts`; `ru` is typed against `en`, so a missing Russian string fails the type check. Server Components read the locale with `next/root-params` (`getT()`), Client Components with `useI18n()`.
+- Product text fields (`tagline`, `description`, notes, family, concentration, ingredients, usage, packaging, image alt) are `Localized` objects with both languages; supply both when filling them in. Volumes and prices are language-neutral.
+- Prices, dates and country names are formatted for the page language (`Intl`). Validation and API errors are shown in the page language; the APIs return an error `code` that the browser maps to the dictionary.
+- Stripe Checkout opens in the page language and returns the customer to the same language.
+- Shipping-method labels come from the database in a single language; add per-language labels there if delivery is offered to Russian-speaking customers.
+- Each page declares `hreflang` alternates (`en`, `ru`, `x-default` → English); the sitemap lists both versions.
+- Fonts: Cormorant Garamond and Manrope load their Cyrillic subsets. Bodoni Moda has no Cyrillic and only sets the Latin brand mark.
+- Legal texts must be supplied in both languages.
 
 ### Stack
 - Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS 4, GSAP 3 (+ScrollTrigger), Zod 4, React Hook Form, Lucide.
@@ -695,5 +709,5 @@ Decisions taken during the first build (Phases 1–6). Update this log when they
 - Hero: a 4.9 s seamless loop generated with Higgsfield (Minimax Hailuo 2.3, image-to-video) from the supplied DNA-helix still placed on the right of a 16:9 black frame, so the headline sits on clean black. The loop seam is a 1 s crossfade of the clip's end into its start. Delivered at 1280×720 as WebM (VP9, ~206 KB) + MP4 (H.264, ~216 KB), no audio, with a poster frame. It replaces the earlier screen-recorded clip.
 - Editorial/texture images supplied by the client are in `public/images/`. The tendon and skin close-ups are rendered as red duotones to keep them abstract rather than graphic.
 - The supplied blood-vessel close-up was **not used**: it carries a visible stock-agency watermark.
-- **No bottle photography exists yet.** The product slot shows an abstract “№ 666” placeholder labelled “Bottle photography coming soon”, never an invented bottle.
+- If a product has no photography, its slot shows an abstract “#666” placeholder labelled “Bottle photography coming soon”, never an invented bottle.
 - Rights to all supplied imagery must be confirmed before launch.

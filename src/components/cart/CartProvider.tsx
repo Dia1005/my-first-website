@@ -6,6 +6,7 @@ import { getProduct, getVariant } from "@/lib/catalog";
 import { sumMinor } from "@/lib/money";
 import type { Product, ProductVariant } from "@/types/product";
 import type { CartLine } from "@/types/cart";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export type ResolvedLine = CartLine & { product: Product; variant: ProductVariant; lineTotalMinor: number | null };
 
@@ -30,6 +31,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const raw = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, cartStore.getServerSnapshot);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const { t } = useI18n();
 
   const lines = useMemo<ResolvedLine[]>(
     () =>
@@ -53,15 +55,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const add = useCallback((slug: string, variantId: string, qty: number) => {
     cartStore.add(slug, variantId, qty);
-    const name = getProduct(slug)?.name ?? "Item";
-    setAnnouncement(`${name} added to your bag.`);
+    setAnnouncement(t.cart.added(getProduct(slug)?.name ?? "ANATOMIE"));
     setDrawerOpen(true);
-  }, []);
+  }, [t]);
 
   const remove = useCallback((slug: string, variantId: string) => {
     cartStore.remove(slug, variantId);
-    setAnnouncement(`${getProduct(slug)?.name ?? "Item"} removed from your bag.`);
-  }, []);
+    setAnnouncement(t.cart.removed(getProduct(slug)?.name ?? "ANATOMIE"));
+  }, [t]);
 
   const value: CartContextValue = {
     lines,

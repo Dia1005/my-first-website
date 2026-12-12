@@ -7,9 +7,12 @@ import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { CartIcon } from "@/components/cart/CartIcon";
 import { navigation } from "@/data/site";
+import { useI18n } from "@/i18n/I18nProvider";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const pathname = usePathname();
+  const { t, href } = useI18n();
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -31,22 +34,23 @@ export function Header() {
     >
       <div className="mx-auto flex h-[4.5rem] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Logo />
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label={t.nav.main} className="hidden md:block">
           <ul className="flex items-center gap-10 text-sm">
             {navigation.map((item) => (
               <li key={item.href}>
                 <Link
-                  href={item.href}
+                  href={href(item.href)}
                   className="link-quiet py-2 text-soft hover:text-bone"
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={pathname === href(item.href) ? "page" : undefined}
                 >
-                  {item.label}
+                  {t.nav[item.key]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-5">
+          <LanguageSwitcher className="hidden md:block" />
           <CartIcon />
           <button
             type="button"
@@ -55,7 +59,7 @@ export function Header() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
-            Menu
+            {t.common.menu}
           </button>
         </div>
       </div>

@@ -7,6 +7,7 @@ import { purchaseBlocker } from "@/lib/catalog";
 import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { Price } from "@/components/ui/Price";
 import { useCart } from "@/components/cart/CartProvider";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function AddToCartButton({
   product,
@@ -20,6 +21,7 @@ export function AddToCartButton({
   className?: string;
 }) {
   const { add } = useCart();
+  const { t } = useI18n();
   const variant = product.variants.find((v) => v.id === variantId)!;
   const blocker = purchaseBlocker(product, variant);
   return (
@@ -30,7 +32,7 @@ export function AddToCartButton({
       aria-describedby={blocker ? `blocker-${product.slug}` : undefined}
       onClick={() => add(product.slug, variantId, quantity)}
     >
-      Add to cart
+      {t.product.addToCart}
     </button>
   );
 }
@@ -40,12 +42,13 @@ export function PurchasePanel({ product, headingLevel = "h2" }: { product: Produ
   const [qty, setQty] = useState(1);
   const variant = product.variants.find((v) => v.id === variantId)!;
   const blocker = purchaseBlocker(product, variant);
+  const { lang, t, href } = useI18n();
   const H = headingLevel;
   return (
     <div className="flex flex-col gap-8">
       <div>
         <H className="didone text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05]">{product.name}</H>
-        <p className="prose-serif mt-4">{product.tagline}</p>
+        <p className="prose-serif mt-4">{product.tagline[lang]}</p>
       </div>
       <p className="text-2xl tabular-nums">
         <Price minor={variant.priceMinor} currency={product.currency} />
@@ -53,7 +56,7 @@ export function PurchasePanel({ product, headingLevel = "h2" }: { product: Produ
 
       {product.variants.length > 1 && (
         <fieldset>
-          <legend className="meta mb-3">Size</legend>
+          <legend className="meta mb-3">{t.product.size}</legend>
           <div className="flex flex-wrap gap-2">
             {product.variants.map((v) => (
               <label
@@ -68,7 +71,7 @@ export function PurchasePanel({ product, headingLevel = "h2" }: { product: Produ
                   onChange={() => setVariantId(v.id)}
                   className="sr-only"
                 />
-                {v.volume ?? "Size to be announced"}
+                {v.volume ?? t.product.sizeTba}
               </label>
             ))}
           </div>
@@ -81,11 +84,11 @@ export function PurchasePanel({ product, headingLevel = "h2" }: { product: Produ
       </div>
       {blocker && (
         <p id={`blocker-${product.slug}`} className="meta -mt-4">
-          {blocker}. Ordering opens once it&rsquo;s confirmed.
+          {t.product.blockerNote(t.product.blocker[blocker])}
         </p>
       )}
-      <Link href="/shipping-and-returns" className="link-quiet self-start text-sm text-soft hover:text-bone">
-        Delivery and returns
+      <Link href={href("/shipping-and-returns")} className="link-quiet self-start text-sm text-soft hover:text-bone">
+        {t.product.deliveryReturns}
       </Link>
     </div>
   );

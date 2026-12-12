@@ -23,10 +23,13 @@ export function isPurchasable(product: Product, variant: ProductVariant): boolea
   );
 }
 
-export function purchaseBlocker(product: Product, variant: ProductVariant): string | null {
-  if (variant.priceMinor === null || product.currency === null) return "Price to be announced";
-  if (variant.availability === "out_of_stock") return "Sold out";
-  if (variant.availability === "unknown") return "Availability to be announced";
+export type PurchaseBlocker = "price" | "soldOut" | "availability";
+
+/** Why a variant can't be bought yet; the UI maps the key to localized text. */
+export function purchaseBlocker(product: Product, variant: ProductVariant): PurchaseBlocker | null {
+  if (variant.priceMinor === null || product.currency === null) return "price";
+  if (variant.availability === "out_of_stock") return "soldOut";
+  if (variant.availability === "unknown") return "availability";
   return null;
 }
 

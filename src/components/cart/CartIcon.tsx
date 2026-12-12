@@ -1,17 +1,19 @@
 "use client";
 
 import { useCart } from "./CartProvider";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function CartIcon() {
   const { count, openDrawer } = useCart();
+  const { t } = useI18n();
   return (
     <button
       type="button"
       onClick={openDrawer}
+      aria-haspopup="dialog"
       className="group inline-flex min-h-11 items-center gap-2 text-sm"
-      aria-label={`Open bag, ${count} ${count === 1 ? "item" : "items"}`}
     >
-      <span className="link-quiet">Bag</span>
+      <span className="link-quiet">{t.nav.bag}</span>
       <span
         key={count}
         className={`grid size-6 place-items-center rounded-full text-[0.7rem] tabular-nums transition-colors ${
@@ -20,6 +22,7 @@ export function CartIcon() {
       >
         {count}
       </span>
+      <span className="sr-only">{t.cart.itemsWord(count)}</span>
     </button>
   );
 }

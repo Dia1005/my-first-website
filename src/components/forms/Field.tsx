@@ -1,13 +1,17 @@
+"use client";
+
 import { forwardRef } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type BaseProps = { label: string; name: string; error?: string; hint?: string; optional?: boolean; className?: string };
 
 function Wrapper({ label, name, error, hint, optional, className = "", children }: BaseProps & { children: React.ReactNode }) {
+  const { t } = useI18n();
   return (
     <div className={className}>
       <label htmlFor={name} className="text-sm text-soft">
         {label}
-        {optional && <span className="text-ash"> (optional)</span>}
+        {optional && <span className="text-ash"> {t.common.optional}</span>}
       </label>
       {children}
       {hint && !error && (

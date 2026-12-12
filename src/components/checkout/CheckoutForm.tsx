@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { checkoutFormSchema, type CheckoutFormValues } from "@/lib/validation";
-import { countries } from "@/lib/countries";
+import { makeCheckoutFormSchema, type CheckoutFormValues } from "@/lib/validation";
+import { countriesFor } from "@/lib/countries";
+import { useI18n } from "@/i18n/I18nProvider";
 import { formatMoney, sumMinor } from "@/lib/money";
 import { useCart } from "@/components/cart/CartProvider";
 import { TextArea, TextField, SelectField } from "@/components/forms/Field";
@@ -24,6 +25,11 @@ export function CheckoutForm({
   cancelled: boolean;
 }) {
   const cart = useCart();
+  const { lang, t, href } = useI18n();
+  const c = t.checkout;
+  const schema = useMemo(() => makeCheckoutFormSchema(t.validation), [t]);
+  const countries = useMemo(() => countriesFor(lang), [lang]);
+  const money = (minor: number, currency: string) => formatMoney(minor, currency, lang);
   const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
@@ -31,7 +37,7 @@ export function CheckoutForm({
     control,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutFormValues>({
-    resolver: zodResolver(checkoutFormSchema),
+    resolver: zodResolver(schema),
     mode: "onTouched",
     defaultValues: { country: "", shippingMethodId: "", instructions: "" },
   });
@@ -54,25 +60,26 @@ export function CheckoutForm({
         body: JSON.stringify({
           form,
           lines: cart.lines.map((l) => ({ productSlug: l.productSlug, variantId: l.variantId, quantity: l.quantity })),
+          locale: lang,
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { url?: string; code?: keyof typeof c.errors };
       if (!res.ok || !data.url) {
-        setServerError(data.error ?? "Payment couldn't be started. Nothing has been charged. Try again in a moment.");
+        setServerError(c.errors[data.code ?? "failed"] ?? c.errors.failed);
         return;
       }
       window.location.assign(data.url);
     } catch {
-      setServerError("You appear to be offline. Check your connection and try again.");
+      setServerError(t.common.offline);
     }
   }
 
   if (!cart.lines.length) {
     return (
       <div className="mt-16">
-        <p className="prose-serif">Your bag is empty, so there&rsquo;s nothing to check out.</p>
-        <Link href="/product/anatomie-rouge-666" className="btn btn-ghost mt-10">
-          Discover the fragrance
+        <p className="prose-serif">{c.emptyBag}</p>
+        <Link href={href("/product/anatomie-rouge-666")} className="btn btn-ghost mt-10">
+          {t.common.discoverFragrance}
         </Link>
       </div>
     );
@@ -83,48 +90,46 @@ export function CheckoutForm({
       <div className="space-y-16 md:col-span-7">
         {cancelled && (
           <p role="status" className="border-l border-crimson pl-5 text-soft">
-            Payment was cancelled. Nothing was charged, and your bag is unchanged.
+            {c.cancelled}
           </p>
         )}
         {!canOrder && (
           <div role="status" className="border border-iron bg-deep p-6">
-            <p className="text-bone">Orders aren&rsquo;t open yet.</p>
+            <p className="text-bone">{c.closedTitle}</p>
             <p className="mt-2 text-sm text-soft">
-              {cart.subtotalMinor === null
-                ? "Prices haven't been announced. You can fill in your details, but the order can't be placed until they are."
-                : "Online payment and delivery are still being connected. No order can be placed and nothing will be charged."}
+              {cart.subtotalMinor === null ? c.closedPrices : c.closedPayment}
             </p>
           </div>
         )}
 
         <fieldset className="space-y-6">
-          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">Your details</legend>
+          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">{c.details}</legend>
           <div className="grid gap-6 sm:grid-cols-2">
-            <TextField label="First name" autoComplete="given-name" error={errors.firstName?.message} {...register("firstName")} />
-            <TextField label="Last name" autoComplete="family-name" error={errors.lastName?.message} {...register("lastName")} />
+            <TextField label={c.firstName} autoComplete="given-name" error={errors.firstName?.message} {...register("firstName")} />
+            <TextField label={c.lastName} autoComplete="family-name" error={errors.lastName?.message} {...register("lastName")} />
           </div>
           <TextField
-            label="Email"
+            label={c.email}
             type="email"
             autoComplete="email"
-            hint="Your order confirmation is sent here."
+            hint={c.emailHint}
             error={errors.email?.message}
             {...register("email")}
           />
           <TextField
-            label="Phone"
+            label={c.phone}
             type="tel"
             autoComplete="tel"
-            hint="Only used by the courier about your delivery."
+            hint={c.phoneHint}
             error={errors.phone?.message}
             {...register("phone")}
           />
         </fieldset>
 
         <fieldset className="space-y-6">
-          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">Delivery address</legend>
-          <SelectField label="Country" autoComplete="country" error={errors.country?.message} {...register("country")}>
-            <option value="">Choose a country</option>
+          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">{c.address}</legend>
+          <SelectField label={c.country} autoComplete="country" error={errors.country?.message} {...register("country")}>
+            <option value="">{c.chooseCountry}</option>
             {countries.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.name}
@@ -132,31 +137,29 @@ export function CheckoutForm({
             ))}
           </SelectField>
           <div className="grid gap-6 sm:grid-cols-[2fr_1fr]">
-            <TextField label="City" autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
-            <TextField label="Postal code" autoComplete="postal-code" error={errors.postalCode?.message} {...register("postalCode")} />
+            <TextField label={c.city} autoComplete="address-level2" error={errors.city?.message} {...register("city")} />
+            <TextField label={c.postalCode} autoComplete="postal-code" error={errors.postalCode?.message} {...register("postalCode")} />
           </div>
           <div className="grid gap-6 sm:grid-cols-[2fr_1fr]">
-            <TextField label="Street" autoComplete="address-line1" error={errors.street?.message} {...register("street")} />
-            <TextField label="House number" error={errors.houseNumber?.message} {...register("houseNumber")} />
+            <TextField label={c.street} autoComplete="address-line1" error={errors.street?.message} {...register("street")} />
+            <TextField label={c.houseNumber} error={errors.houseNumber?.message} {...register("houseNumber")} />
           </div>
           <TextArea
-            label="Delivery instructions"
+            label={c.instructions}
             optional
-            hint="Door code, floor, a safe place to leave it."
+            hint={c.instructionsHint}
             error={errors.instructions?.message}
             {...register("instructions")}
           />
         </fieldset>
 
         <fieldset>
-          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">Delivery method</legend>
+          <legend className="mb-6 font-[family-name:var(--font-display)] text-3xl">{c.method}</legend>
           {!country ? (
-            <p className="text-sm text-soft">Choose your country to see delivery options.</p>
+            <p className="text-sm text-soft">{c.methodChooseCountry}</p>
           ) : available.length === 0 ? (
             <p className="text-sm text-soft">
-              {shippingMethods.length === 0
-                ? "Delivery options appear here once a delivery partner is connected."
-                : "There's no delivery to this country yet."}
+              {shippingMethods.length === 0 ? c.methodNone : c.methodNoCountry}
             </p>
           ) : (
             <div className="space-y-3">
@@ -172,7 +175,7 @@ export function CheckoutForm({
                       {m.estimate && <span className="meta block">{m.estimate}</span>}
                     </span>
                   </span>
-                  <span className="tabular-nums">{formatMoney(m.priceMinor, m.currency)}</span>
+                  <span className="tabular-nums">{money(m.priceMinor, m.currency)}</span>
                 </label>
               ))}
             </div>
@@ -183,9 +186,9 @@ export function CheckoutForm({
         </fieldset>
 
         <fieldset>
-          <legend className="mb-4 font-[family-name:var(--font-display)] text-3xl">Payment</legend>
+          <legend className="mb-4 font-[family-name:var(--font-display)] text-3xl">{c.payment}</legend>
           <p className="text-sm text-soft">
-            You&rsquo;ll pay on a secure page run by our payment provider. Card details never touch this site.
+            {c.paymentNote}
           </p>
         </fieldset>
       </div>
@@ -193,7 +196,7 @@ export function CheckoutForm({
       <aside aria-labelledby="summary-title" className="md:col-span-4 md:col-start-9">
         <div className="md:sticky md:top-28">
           <h2 id="summary-title" className="font-[family-name:var(--font-display)] text-3xl">
-            Order summary
+            {c.summary}
           </h2>
           <ul className="mt-6 divide-y divide-iron border-y border-iron">
             {cart.lines.map((l) => (
@@ -213,28 +216,31 @@ export function CheckoutForm({
           </ul>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between">
-              <dt className="text-soft">Subtotal</dt>
+              <dt className="text-soft">{c.subtotal}</dt>
               <dd className="tabular-nums">
                 <Price minor={cart.subtotalMinor} currency={cart.currency} />
               </dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-soft">Delivery</dt>
-              <dd className="tabular-nums">{selected ? formatMoney(selected.priceMinor, selected.currency) : <span className="text-ash">Choose a method</span>}</dd>
+              <dt className="text-soft">{c.delivery}</dt>
+              <dd className="tabular-nums">{selected ? money(selected.priceMinor, selected.currency) : <span className="text-ash">{c.chooseMethod}</span>}</dd>
             </div>
             <div className="flex justify-between border-t border-iron pt-4 text-base">
-              <dt>Total</dt>
-              <dd className="tabular-nums">{total !== null && cart.currency ? formatMoney(total, cart.currency) : <span className="text-ash">—</span>}</dd>
+              <dt>{c.total}</dt>
+              <dd className="tabular-nums">{total !== null && cart.currency ? money(total, cart.currency) : <span className="text-ash">—</span>}</dd>
             </div>
           </dl>
           <div className="mt-8 space-y-4">
             {serverError && <ErrorMessage>{serverError}</ErrorMessage>}
             <button type="submit" className="btn btn-primary w-full" disabled={!canOrder || isSubmitting}>
-              {isSubmitting ? <LoadingState label="Opening secure payment" /> : "Continue to payment"}
+              {isSubmitting ? <LoadingState label={c.opening} /> : c.pay}
             </button>
             <p className="meta">
-              By ordering you accept the <Link href="/terms-and-conditions" className="underline underline-offset-4">terms</Link>{" "}
-              and <Link href="/shipping-and-returns" className="underline underline-offset-4">returns policy</Link>.
+              {c.acceptBefore}
+              <Link href={href("/terms-and-conditions")} className="underline underline-offset-4">{c.acceptTerms}</Link>
+              {c.acceptAnd}
+              <Link href={href("/shipping-and-returns")} className="underline underline-offset-4">{c.acceptReturns}</Link>
+              {c.acceptAfter}
             </p>
           </div>
         </div>

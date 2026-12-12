@@ -1,3 +1,5 @@
+import type { Localized } from "@/i18n/config";
+
 /**
  * Product model. Every commercial fact is nullable: `null` means
  * "not yet supplied by the business" and the UI must render it as pending,
@@ -16,7 +18,7 @@ export type ProductVariant = {
 
 export type ProductImage = {
   src: string;
-  alt: string;
+  alt: Localized;
   width: number;
   height: number;
 };
@@ -26,20 +28,20 @@ export type Product = {
   slug: string;
   name: string;
   /** Short brand line. Creative copy, not a product claim. */
-  tagline: string;
-  /** Verified product description. */
-  description: string | null;
+  tagline: Localized;
+  /** Verified product description, in every language. */
+  description: Localized | null;
   /** ISO 4217 code, e.g. "EUR". Null until the business confirms it. */
   currency: string | null;
   /** Real bottle photography only. Empty until supplied. */
   images: ProductImage[];
   variants: ProductVariant[];
-  fragranceFamily: string | null;
-  concentration: string | null;
-  topNotes: string[];
-  heartNotes: string[];
-  baseNotes: string[];
-  ingredients: string | null;
-  usage: string | null;
-  packaging: string | null;
+  fragranceFamily: Localized | null;
+  concentration: Localized | null;
+  topNotes: Localized[];
+  heartNotes: Localized[];
+  baseNotes: Localized[];
+  ingredients: Localized | null;
+  usage: Localized | null;
+  packaging: Localized | null;
 };

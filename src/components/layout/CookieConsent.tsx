@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 
 const KEY = "anatomie.notice.v1";
 
@@ -12,6 +13,7 @@ const KEY = "anatomie.notice.v1";
  */
 export function CookieConsent() {
   const [show, setShow] = useState(false);
+  const { t, href } = useI18n();
   useEffect(() => {
     let seen = true;
     try {
@@ -26,12 +28,12 @@ export function CookieConsent() {
   return (
     <div
       role="region"
-      aria-label="Storage notice"
+      aria-label={t.cookieNotice.label}
       className="page-enter fixed inset-x-3 bottom-3 z-40 flex items-center gap-4 rounded-[2px] border border-iron bg-deep/95 px-4 py-3 text-xs backdrop-blur sm:left-auto sm:max-w-md"
     >
       <p className="text-soft">
-        Your bag is kept on this device. No analytics or advertising cookies.{" "}
-        <Link href="/cookies" className="underline underline-offset-4 hover:text-bone">Read more</Link>
+        {t.cookieNotice.text}{" "}
+        <Link href={href("/cookies")} className="underline underline-offset-4 hover:text-bone">{t.cookieNotice.more}</Link>
       </p>
       <button
         type="button"
@@ -43,7 +45,7 @@ export function CookieConsent() {
           setShow(false);
         }}
       >
-        OK
+        {t.cookieNotice.ok}
       </button>
     </div>
   );

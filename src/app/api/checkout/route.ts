@@ -8,29 +8,32 @@ import { getShippingMethod } from "@/services/shipping";
 import { attachPaymentSession, createPendingOrder, type OrderLine } from "@/services/orders";
 import { supabaseConfigured } from "@/services/supabase";
 import { site } from "@/data/site";
+import { defaultLocale, localePath } from "@/i18n/config";
 
 export const runtime = "nodejs";
 
-const fail = (status: number, message: string) => NextResponse.json({ error: message }, { status });
+/** `code` lets the browser show the message in the visitor's language. */
+const fail = (status: number, code: string, message: string) => NextResponse.json({ code, error: message }, { status });
 
 export async function POST(req: Request) {
   if (!rateLimit(`checkout:${clientIp(req.headers)}`, 10, 60_000)) {
-    return fail(429, "Too many attempts. Wait a minute and try again.");
+    return fail(429, "rate_limited", "Too many attempts. Wait a minute and try again.");
   }
 
   if (!payments.configured || !supabaseConfigured()) {
-    return fail(503, "Online payment isn't available yet. Nothing has been charged.");
+    return fail(503, "unavailable", "Online payment isn't available yet. Nothing has been charged.");
   }
 
   let body: unknown;
   try {
     body = await req.json();
   } catch {
-    return fail(400, "The request couldn't be read.");
+    return fail(400, "invalid", "The request couldn't be read.");
   }
   const parsed = checkoutRequestSchema.safeParse(body);
-  if (!parsed.success) return fail(400, "Some details are missing or invalid. Check the form and try again.");
+  if (!parsed.success) return fail(400, "invalid", "Some details are missing or invalid. Check the form and try again.");
   const { form, lines } = parsed.data;
+  const locale = parsed.data.locale ?? defaultLocale;
 
   // Never trust client prices: rebuild every line from the catalogue.
   const orderLines: OrderLine[] = [];
@@ -39,9 +42,9 @@ export async function POST(req: Request) {
     const product = getProduct(line.productSlug);
     const variant = product && getVariant(product, line.variantId);
     if (!product || !variant || !isPurchasable(product, variant)) {
-      return fail(409, "An item in your bag is no longer available. Review your bag and try again.");
+      return fail(409, "item_unavailable", "An item in your bag is no longer available. Review your bag and try again.");
     }
-    if (currency && currency !== product.currency) return fail(409, "Items with different currencies can't be combined.");
+    if (currency && currency !== product.currency) return fail(409, "currency_mix", "Items with different currencies can't be combined.");
     currency = product.currency!;
     orderLines.push({
       productSlug: product.slug,
@@ -54,7 +57,7 @@ export async function POST(req: Request) {
 
   const shipping = await getShippingMethod(form.shippingMethodId, form.country);
   if (!shipping || shipping.currency !== currency) {
-    return fail(409, "That delivery method isn't available for this address. Choose another.");
+    return fail(409, "shipping_unavailable", "That delivery method isn't available for this address. Choose another.");
   }
 
   const subtotalMinor = sumMinor(orderLines.map((l) => l.unitPriceMinor * l.quantity));
@@ -78,13 +81,14 @@ export async function POST(req: Request) {
       email: form.email,
       items: orderLines.map((l) => ({ name: l.name, unitAmountMinor: l.unitPriceMinor, quantity: l.quantity })),
       shipping: { label: shipping.label, amountMinor: shipping.priceMinor },
-      successUrl: `${site.url}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
-      cancelUrl: `${site.url}/checkout?cancelled=1`,
+      successUrl: `${site.url}${localePath(locale, "/order-confirmation")}?session_id={CHECKOUT_SESSION_ID}`,
+      cancelUrl: `${site.url}${localePath(locale, "/checkout")}?cancelled=1`,
+      locale,
     });
     await attachPaymentSession(order.id, session.id);
     return NextResponse.json({ url: session.url });
   } catch (err) {
     console.error("checkout failed", err);
-    return fail(502, "Payment couldn't be started. Nothing has been charged. Try again in a moment.");
+    return fail(502, "failed", "Payment couldn't be started. Nothing has been charged. Try again in a moment.");
   }
 }

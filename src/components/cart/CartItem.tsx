@@ -5,11 +5,13 @@ import { QuantitySelector } from "@/components/ui/QuantitySelector";
 import { Price } from "@/components/ui/Price";
 import { BottleMark } from "@/components/product/BottleMark";
 import { useCart, type ResolvedLine } from "./CartProvider";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export function CartItem({ line, compact }: { line: ResolvedLine; compact?: boolean }) {
   const { setQuantity, remove } = useCart();
   const { product, variant } = line;
-  const href = `/product/${product.slug}`;
+  const { t, href: localize } = useI18n();
+  const href = localize(`/product/${product.slug}`);
   return (
     <li className="flex gap-5 border-b border-iron py-6">
       <Link href={href} className={`shrink-0 ${compact ? "w-20" : "w-24 sm:w-32"}`} tabIndex={-1} aria-hidden>
@@ -30,7 +32,7 @@ export function CartItem({ line, compact }: { line: ResolvedLine; compact?: bool
         <div className="mt-auto flex items-center justify-between">
           <QuantitySelector
             size="sm"
-            label={`Quantity of ${product.name}`}
+            label={t.quantity.of(product.name)}
             value={line.quantity}
             onChange={(q) => setQuantity(product.slug, variant.id, q)}
           />
@@ -38,9 +40,9 @@ export function CartItem({ line, compact }: { line: ResolvedLine; compact?: bool
             type="button"
             onClick={() => remove(product.slug, variant.id)}
             className="link-quiet min-h-11 text-sm text-ash hover:text-bone"
-            aria-label={`Remove ${product.name} from bag`}
+            aria-label={t.cart.removeLabel(product.name)}
           >
-            Remove
+            {t.cart.remove}
           </button>
         </div>
       </div>
