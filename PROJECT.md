@@ -669,6 +669,14 @@ Decisions taken during the first build (Phases 1–6). Update this log when they
 ### Name
 - The owner confirmed the name is written **ANATOMIE Rouge #666**, as on the bottle (the original brief used “№ 666”). The brand name is never translated.
 
+### Fragrance content
+- At the owner's request, the fragrance story was drafted together with Claude (December 2026): description, family (leather amber), notes and how to wear it, in English and Russian (`src/data/products.ts`).
+  - Top: blood orange, pink pepper, saffron, metallic accord.
+  - Heart: Turkish rose, orris, suede.
+  - Base: oud, labdanum, ambrette seed, benzoin.
+- **Before launch the notes must be checked against the real formula from the perfumer.** Published notes are a product claim.
+- Concentration, the INCI ingredient list, volume, packaging and price are still pending: they must come from the manufacturer, never be written.
+
 ### Languages (English / Russian)
 - Every page exists in both languages under a locale prefix: `/en/...` and `/ru/...` (`src/app/[lang]/`). `src/proxy.ts` sends unprefixed URLs to the visitor's language: the `anatomie.lang` cookie set by the EN / RU switcher, otherwise the browser's `Accept-Language`, otherwise English.
 - Interface copy lives in `src/i18n/dictionaries/{en,ru}.ts`; `ru` is typed against `en`, so a missing Russian string fails the type check. Server Components read the locale with `next/root-params` (`getT()`), Client Components with `useI18n()`.
