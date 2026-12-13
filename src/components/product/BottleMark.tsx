@@ -23,6 +23,28 @@ export function BottleMark({
 }) {
   const { lang, t } = useI18n();
   const img = product.images[0];
+  if (img?.cutout) {
+    // Transparent cut-out: the bottle stands on the page itself, with a soft
+    // contact shadow instead of a backdrop.
+    return (
+      <div className={`relative ${className}`}>
+        {!small && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute bottom-[3%] left-1/2 h-[7%] w-[78%] -translate-x-1/2 rounded-[50%] bg-black/70 blur-2xl"
+          />
+        )}
+        <Image
+          src={img.src}
+          alt={img.alt[lang]}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={`object-contain ${small ? "p-1" : "p-[6%] drop-shadow-[0_28px_22px_rgb(0_0_0/0.5)]"}`}
+        />
+      </div>
+    );
+  }
   if (img) {
     return (
       <div className={`relative overflow-hidden bg-deep ${className}`}>

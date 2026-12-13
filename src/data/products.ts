@@ -30,13 +30,14 @@ export const products: Product[] = [
     currency: null,
     images: [
       {
-        src: "/images/product/anatomie-rouge-666.jpg",
+        src: "/images/product/anatomie-rouge-666.webp",
         alt: {
           en: "ANATOMIE Rouge #666 bottle: a skin-textured cube with stitched seams, an anatomical cross-section on top and a vertebra-shaped cap.",
           ru: "Флакон ANATOMIE Rouge #666: куб с текстурой кожи и хирургическими швами, анатомическим срезом сверху и крышкой в форме позвонка.",
         },
-        width: 896,
-        height: 1120,
+        width: 1090,
+        height: 1302,
+        cutout: true,
       },
     ],
     variants: [

@@ -21,6 +21,8 @@ export type ProductImage = {
   alt: Localized;
   width: number;
   height: number;
+  /** True when the photo is cut out on a transparent background. */
+  cutout?: boolean;
 };
 
 export type Product = {
